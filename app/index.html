@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "dea45d9338", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "ea85c240f2", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -326,6 +326,7 @@ button.num{width:100%;text-align:start;color:var(--ink);cursor:pointer}button.nu
 .qli>.veiled{display:block}
 .veiled{position:relative;flex:1;min-width:0;min-height:62px;overflow:hidden}
 .fog{display:grid;gap:6px;filter:blur(6px);opacity:.6;user-select:none;-webkit-user-select:none;pointer-events:none}
+.hv{display:block;filter:blur(5px);opacity:.6;pointer-events:none}
 .qrec .veiled{margin:8px 0 2px}
 .lk{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 15px/1.3 var(--hd);color:var(--ink)}
 .ar{display:grid;grid-template-columns:22px 52px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 12px;background:var(--card);border:3px solid var(--line);border-radius:16px;animation:pop .35s both;animation-delay:var(--d)}
@@ -1906,7 +1907,7 @@ function openMine(k){
   const st = computeStats(), l = mineList(k, st), P = st.P.find(x => x.p.id === me); if (!l.length) return; LIST = () => openMine(k);
   const sub = x => k === 'asked' ? wonBy(x.t) : k === 'maj' ? `בחרת ב${esc(x.c)}, כמו ${x.t.top} מתוך ${x.t.vs.length}` : k === 'self' || k === 'fav' ? wonBy(x.t) : `בחרת ב${esc(x.c)} · ${wonBy(x.t)}`;
   snd.play('pop', 2);
-  sheet(`<div class="sh-h"><div style="flex:1"><h3>${k === 'fav' ? `הצבעת ל${esc(P.fav[0])}` : MHEAD[k][0]}</h3><p>${MHEAD[k][1](l.length, P.majN)}</p></div>${X}</div>${qItems(l, sub)}`);
+  sheet(`<div class="sh-h"><div style="flex:1"><h3>${k === 'fav' ? `הצבעת ל${esc(P.fav[0])}` : MHEAD[k][0]}</h3><p>${MHEAD[k][1](l.length, P.majN)}</p></div>${X}</div>${qItems(l, sub, k === 'asked')}`);
 }
 // כל השאלות ששנינו ענינו עליהן: קודם מה שהסכמנו עליו
 function openPair(id){
@@ -1924,8 +1925,10 @@ const scram = t => esc([...t].map(c => /\s/.test(c) ? ' ' : HEB[Math.floor(Math.
 const VEIL = {};     // הערפל קבוע לכל שאלה, שלא יתחלף בכל רענון
 const fogText = q => VEIL['t' + q.id] ||= scram(q.text), fogPal = q => VEIL['p' + q.id] ||= shuffle(PAL);
 const veiled = (q, bar = true) => `<div class="veiled"><div class="fog" aria-hidden="true"><b>${fogText(q)}</b>${bar ? `<span class="dist">${fogPal(q).slice(0,4).map((c,i) => `<i style="--c:${c};flex:${4 - i}"></i>`).join('')}</span>` : ''}<small>${scram('ניצח מישהו עם כמה קולות')}</small></div><span class="lk">🔒 עוד לא ענית על השאלה הזאת</span></div>`;
-const qItems = (list, sub) => `<ol class="qlist">${list.map((x,i) => { const rk = `<span class="rk">${i + 1}</span>`;
-  return `<li style="--d:${Math.min(i, 14) * 35}ms">${myVote(x.q.id) ? `<button class="qli" data-act="qopen" data-q="${esc(x.q.id)}">${rk}<div><b>${esc(x.q.text)}</b>${distBar(x.t)}<small>${sub(x)}</small></div></button>` : `<div class="qli">${rk}${veiled(x.q)}</div>`}</li>`; }).join('')}</ol>`;
+// שאלה ששאלתי ועוד לא עניתי עליה: רואים את השאלה, אבל לא מי הצביע ומה. הפס המטושטש אקראי ולא קשור לתוצאה
+const halfVeil = q => `<div><b>${esc(q.text)}</b><span class="hv"><span class="dist" aria-hidden="true">${fogPal(q).slice(0,4).map((c,i) => `<i style="--c:${c};flex:${4 - i}"></i>`).join('')}</span></span><small>🔒 התוצאות ייפתחו אחרי שתענה</small></div>`;
+const qItems = (list, sub, showQ) => `<ol class="qlist">${list.map((x,i) => { const rk = `<span class="rk">${i + 1}</span>`;
+  return `<li style="--d:${Math.min(i, 14) * 35}ms">${myVote(x.q.id) ? `<button class="qli" data-act="qopen" data-q="${esc(x.q.id)}">${rk}<div><b>${esc(x.q.text)}</b>${distBar(x.t)}<small>${sub(x)}</small></div></button>` : `<div class="qli">${rk}${showQ ? halfVeil(x.q) : veiled(x.q)}</div>`}</li>`; }).join('')}</ol>`;
 // כל הניצחונות של אחד מהחבר׳ה. תיקו נספר כניצחון, כמו בטבלה
 function openWins(nm){
   const T = computeStats().T, list = D.questions.map(q => ({q, t:T[q.id]})).filter(x => x.t.winners.some(w => w.nm === nm))
@@ -2177,7 +2180,8 @@ const NEWS = [
     ['📈','50 במקום 20','הרשימות של הכי פה אחד והכי במחלוקת גדלו ל-50 שאלות. יש על מה לריב.'],
     ['📸','נוספו פרצופים חדשים','בהצלחה לכולם.']],
    // small של הגרסה הנוכחית: הפתעות. לא בחלון שקופץ, כן כשפותחים את ״מה חדש״ בעצמך וב״כל הגרסאות״
-   small:[['🪿','שמאלץ אווז','ליד הפין והפינג, למי שמחובר. חייך אכלת אותה.']]},
+   small:[['👀','כל השאלות ששאלת','בסטטיסטיקות, ב״האכלת את התיבה״, רואים גם שאלות שלך שעוד לא ענית עליהן. התוצאות נשארות נעולות עד שתענה.'],
+    ['🪿','שמאלץ אווז','ליד הפין והפינג, למי שמחובר. חייך אכלת אותה.']]},
   {v:6, d:'23.12', plus:[[
     ['🔎','חיפוש בהיסטוריה','שורת חיפוש בראש דף ההיסטוריה. כותבים מילה ומוצאים את השאלה.'],
     ['🔥','סטריק לאיחול היומי','כמה ימים ברצף איחלת. רואים גם את הסטריק של כולם, אז אל תשבור.']],[
