@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "e8d280e035", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "804352ef52", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -2154,17 +2154,19 @@ const NEWS = [
   // פריט עם שם רביעי: בחלון של התוספת השם הראשון הוא הכותרת הגדולה, והרביעי מופיע ברשימה
   {v:7, d:'24.12', gala:true, plus:[[
     ['📌','אין לאן לברוח. נגמר הבית זונות.','השאלה שקיבלת נשארת עד שתענה עליה. ריענון, יציאה או מעבר לשונית כבר לא יעזרו.','אי אפשר יותר לדלג'],
-    ['⏭️','סקיפ אחד ביום','כפתור קטן למעלה בשאלה. פעם אחת ביום, וזהו עד מחר. על שאלות שאתה שאלת הסקיפ חופשי. ומי שדילגת עליה עוד תחזור.'],
-    ['❤️','אפשר גם לב','ליד הלייק והאנלייק: בשאלות, בצ׳ט ובאיחולים.']]], new:[
+    ['⏭️','סקיפ אחד ביום','כפתור קטן למעלה בשאלה. פעם אחת ביום, וזהו עד מחר. ומי שדילגת עליה עוד תחזור.'],
+    ['❤️','אפשר גם לב','ליד הלייק והאנלייק: בשאלות, בצ׳ט ובאיחולים.']],[
+    ['⏭️','סקיפ חופשי על שאלות שלך','קיבלת שאלה שאתה שאלת? אפשר לדלג עליה בלי לבזבז את הסקיפ היומי.'],
+    ['🌞','איחול של היום','בתיבת השאלות מופיע איחול אקראי, רק מהיום. רואים מי סימן, ואפשר לתת לו לייק או לב משם.'],
+    ['🌅','התראה על איחול','כשמישהו מוסיף איחול יומי מקבלים על זה התראה בחדשות.'],
+    ['⏰','תזכורת בשש בערב','מי שעוד לא איחל היום מקבל תזכורת בחדשות.'],
+    ['🧠','כמה שאלות היו בשיא','בשיאי הטריוויה רואים כמה שאלות היו במשחק כשהשיא נעשה. יותר שאלות, יותר קשה.']]], new:[
     ['🌅','הפינה היומית','האיחול היומי והדיון היומי עברו לגור ביחד, בלשונית אחת למעלה. קודם מאחלים, אחר כך רבים.'],
     ['📊','כל מספר נפתח','בסטטיסטיקות לוחצים על כל מלבן ורואים את כל השאלות שמאחוריו: מתי הצבעת לעצמך, מתי היית עם הרוב, מתי היית לבד, ועל מה הסכמת עם כל אחד.'],
     ['📈','50 במקום 20','הרשימות של הכי פה אחד והכי במחלוקת גדלו ל-50 שאלות. יש על מה לריב.'],
     ['📸','נוספו פרצופים חדשים','בהצלחה לכולם.']],
-   small:[['🌅','התראה על איחול','כשמישהו מוסיף איחול יומי מקבלים על זה התראה בחדשות.'],
-    ['⏰','תזכורת בשש בערב','מי שעוד לא איחל היום מקבל תזכורת בחדשות.'],
-    ['🧠','כמה שאלות היו בשיא','בשיאי הטריוויה רואים כמה שאלות היו במשחק כשהשיא נעשה. יותר שאלות, יותר קשה.'],
-    ['🌞','איחול של היום','בתיבת השאלות מופיע איחול אקראי רק מהיום, ואפשר לתת לו לייק או לב משם.'],
-    ['🪿','שמאלץ אווז','ליד הפין והפינג, למי שמחובר. חייך אכלת אותה.']]},
+   // small של הגרסה הנוכחית: הפתעות. לא בחלון שקופץ, כן כשפותחים את ״מה חדש״ בעצמך וב״כל הגרסאות״
+   small:[['🪿','שמאלץ אווז','ליד הפין והפינג, למי שמחובר. חייך אכלת אותה.']]},
   {v:6, d:'23.12', plus:[[
     ['🔎','חיפוש בהיסטוריה','שורת חיפוש בראש דף ההיסטוריה. כותבים מילה ומוצאים את השאלה.'],
     ['🔥','סטריק לאיחול היומי','כמה ימים ברצף איחלת. רואים גם את הסטריק של כולם, אז אל תשבור.']],[
@@ -2236,7 +2238,7 @@ function showNews(force){
   const item = ([e, t, x, u]) => `<li style="--d:${350 + i++ * 90}ms"><span class="e" aria-hidden="true">${e}</span><div><b>${esc(big && u || t)}</b><p>${esc(x)}</p></div></li>`;
   $('#layer').innerHTML = `<div class="veil nveil" data-act="close"><div class="card sheet news ${top.gala ? 'gala' : ''}" role="dialog" aria-modal="true" aria-label="עדכון חדש, גרסה ${top.v}">
     <div class="nhero"><i class="nrays" aria-hidden="true"></i><button class="x" data-act="close" aria-label="סגירה">×</button>${top.gala ? `<div class="flags" aria-hidden="true">${PAL.concat(PAL).slice(0,11).map((c,i) => `<i style="--c:${c};--i:${i}"></i>`).join('')}</div>` : ''}<div class="nchest" aria-hidden="true">${CHEST}</div>${top.gala ? `<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${top.v}!`)}</div>` : big ? `<span class="nver up">עדכון חדש!</span>${big[1].split('. ').map((t, i) => `<div class="trlogo two">${letters(t.replace(/\.$/, '') + '.')}</div>`).join('')}` : `<div class="trlogo">${letters('עדכון חדש!')}</div><span class="nver">גרסה ${top.v}</span>`}</div>
-    <div class="nbody"><p class="nlbl">מה נוסף</p><ul class="nlist">${allNew(top).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
+    <div class="nbody"><p class="nlbl">מה נוסף</p><ul class="nlist">${allNew(top).concat(force === true && top.small || []).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
       ${old.map(o => o.v === 6 && top.v === 7 ? feast(o, item, seen < 6 && !force) : `<p class="nlbl sm">${o.v === top.v - 1 ? 'ובעדכון הקודם' : `ובגרסה ${o.v}`}</p><ul class="nlist sm">${allNew(o).concat(o.fix || []).map(item).join('')}</ul>`).join('')}</div>
     <div class="nfoot"><button class="btn" data-act="close"><span>יאללה, סבבה</span></button></div></div></div>`;
   snd.play(top.gala ? 'tada' : 'fanfare'); confetti(); setTimeout(confetti, 700); if (top.gala) [1500, 2600].forEach(t => setTimeout(confetti, t)); vib([40,60,40]);
