@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "ea85c240f2", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "4c0fc25c84", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -289,7 +289,6 @@ main{max-width:620px;margin:0 auto;padding:12px 16px 170px}
 .brow .chip{width:36px;height:36px;border-radius:11px;background:var(--c);border:3px solid var(--line);display:grid;place-items:center;font:900 16px/1 var(--hd);color:#1b1130}
 .brow.first .chip{background:#fff}
 .brow .nm{font:800 18px/1.15 var(--hd)}
-.lb .nm{min-width:0}.lb .nm small span{display:block;text-wrap:balance}
 .brow .nm small{display:block;font:500 13px/1.3 Fredoka,sans-serif;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brow .w{text-align:center;font:900 24px/1 var(--hd)}
 .brow .w small{display:block;font:600 11px/1.2 Fredoka,sans-serif;opacity:.75}
@@ -1592,14 +1591,13 @@ function trPick(pool, n){
 const trBest = pid => D.trivia.filter(r => r.p === pid).reduce((m, r) => Math.max(m, r.s), 0);
 function trBoard(){
   const m = {};
-  D.trivia.forEach(r => { const b = m[r.p] || (m[r.p] = {p:r.p, s:-1, c:0, n:0, g:0}); b.g++; if (r.s > b.s) { b.s = r.s; b.c = r.c; b.n = r.n; b.ts = r.ts; } });
-  Object.values(m).forEach(b => b.q = D.questions.filter(q => !q._tmp && q.ts <= b.ts).length);   // כמה שאלות היו במשחק כשעשו את השיא: ככל שיש יותר, קשה יותר
+  D.trivia.forEach(r => { const b = m[r.p] || (m[r.p] = {p:r.p, s:-1, c:0, n:0, g:0}); b.g++; if (r.s > b.s) { b.s = r.s; b.c = r.c; b.n = r.n; } });
   return Object.values(m).filter(b => player(b.p)).sort((a,b) => b.s - a.s);
 }
 function boardHTML(){
   const b = trBoard(); if (!b.length) return '';
   return `<p class="lbl">שיאי החבר׳ה</p><ol class="lb">${b.map((x,i) => { const p = player(x.p);
-    return `<li class="${i === 0 ? 'first' : ''} ${x.p === me ? 'me' : ''}" style="--d:${i * 50}ms"><span class="rk">${i === 0 ? CROWN : i + 1}</span>${av(p, 36)}<span class="nm">${nameOf(p)}<small><span>${x.c} מתוך ${x.n} נכון${x.q > 1 ? ` כשהיו ${x.q} שאלות` : ''}</span><span>${x.g === 1 ? 'משחק אחד' : x.g + ' משחקים'}</span></small></span><b>${x.s}</b></li>`; }).join('')}</ol>`;
+    return `<li class="${i === 0 ? 'first' : ''} ${x.p === me ? 'me' : ''}" style="--d:${i * 50}ms"><span class="rk">${i === 0 ? CROWN : i + 1}</span>${av(p, 36)}<span class="nm">${nameOf(p)}<small>${x.c} מתוך ${x.n} נכון · ${x.g === 1 ? 'משחק אחד' : x.g + ' משחקים'}</small></span><b>${x.s}</b></li>`; }).join('')}</ol>`;
 }
 const trLine = r => r === 1 ? 'אתה מכיר אותם יותר מדי. מפחיד.' : r >= .8 ? 'חבר אמיתי. או סטוקר.' : r >= .5 ? 'בסדר, אתה מכיר אותם בערך.' : r >= .3 ? 'אתה בכלל בקבוצה הזאת?' : 'מי אתה? מאיפה הגעת?';
 const tileImg = nm => TR.heads?.[nm] ? `<img class="hd" src="${TR.heads[nm]}" alt="" draggable="false">` : '';
@@ -2173,8 +2171,7 @@ const NEWS = [
     ['⏭️','סקיפ חופשי על שאלות שלך','קיבלת שאלה שאתה שאלת? אפשר לדלג עליה בלי לבזבז את הסקיפ היומי.'],
     ['🌞','איחול של היום','בתיבת השאלות מופיע איחול אקראי, רק מהיום. רואים מי סימן, ואפשר לתת לו לייק או לב משם.'],
     ['🌅','התראה על איחול','כשמישהו מוסיף איחול יומי מקבלים על זה התראה בחדשות.'],
-    ['⏰','תזכורת בשש בערב','מי שעוד לא איחל היום מקבל תזכורת בחדשות.'],
-    ['🧠','כמה שאלות היו בשיא','בשיאי הטריוויה רואים כמה שאלות היו במשחק כשהשיא נעשה. יותר שאלות, יותר קשה.']]], new:[
+    ['⏰','תזכורת בשש בערב','מי שעוד לא איחל היום מקבל תזכורת בחדשות.']]], new:[
     ['🌅','הפינה היומית','האיחול היומי והדיון היומי עברו לגור ביחד, בלשונית אחת למעלה. קודם מאחלים, אחר כך רבים.'],
     ['📊','כל מספר נפתח','בסטטיסטיקות לוחצים על כל מלבן ורואים את כל השאלות שמאחוריו: מתי הצבעת לעצמך, מתי היית עם הרוב, מתי היית לבד, ועל מה הסכמת עם כל אחד.'],
     ['📈','50 במקום 20','הרשימות של הכי פה אחד והכי במחלוקת גדלו ל-50 שאלות. יש על מה לריב.'],
