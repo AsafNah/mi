@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "4c0fc25c84", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "9739651784", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -459,9 +459,11 @@ button.num{width:100%;text-align:start;color:var(--ink);cursor:pointer}button.nu
 .mlist li{animation:pop .35s both;animation-delay:var(--d)}
 .mlist button{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 12px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:start;box-shadow:0 3px 0 var(--line)}
 .mlist button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.mlist button:not(.un){opacity:.72;box-shadow:none}
-.mlist .un{position:relative;background:light-dark(#fff6d6,#3f2a8c)}
-.mlist .un::before{content:"";position:absolute;top:-6px;inset-inline-start:-5px;width:14px;height:14px;border-radius:50%;background:#f0263c;border:2.5px solid var(--line)}
+.mlist button:not(.un,.nw){opacity:.72;box-shadow:none}
+.mlist .un,.mlist .nw{position:relative;background:light-dark(#fff6d6,#3f2a8c)}
+.mlist .bye::before{animation:dotbye .45s ease-in forwards}@keyframes dotbye{to{transform:scale(0);opacity:0}}:root[data-motion=off] .mlist .bye::before{display:none}
+.nmore{display:block;margin:14px auto 4px}
+.mlist .un::before,.mlist .bye::before{content:"";position:absolute;top:-6px;inset-inline-start:-5px;width:14px;height:14px;border-radius:50%;background:#f0263c;border:2.5px solid var(--line)}
 .mlist button.more{display:block;width:auto;margin:10px 0 6px;margin-inline-start:auto;padding:7px 14px;border-width:2.5px;border-radius:999px;background:var(--soft);opacity:1;box-shadow:0 3px 0 var(--line)}
 .mlist .e{flex:none;font-size:24px;line-height:1.2}
 .mlist .who{position:relative;line-height:0;margin-inline-start:-4px}.mlist .who i{position:absolute;bottom:-4px;inset-inline-end:-5px;font:normal 17px/1 sans-serif}
@@ -1337,7 +1339,7 @@ function mergeState(){
     let t = 0; ['votes','comments','reactions','mrx','wishes','dvotes','trivia'].forEach(k => D[k].forEach(x => { if (x.p === me && !x._tmp && x.ts > t) t = x.ts; }));
     if (t) m.start = m.seen = t;
   }
-  delete m.fresh; SYN.merged = true; saveBox(); markSeen(); paintMail();
+  delete m.fresh; SYN.merged = true; tidyBox(); saveBox(); markSeen(); paintMail();
 }
 let pushT = 0;
 function pushState(now){
@@ -1357,10 +1359,11 @@ function mailItems(){
   D.votes.forEach(v => { if (!v._tmp && player(v.p)) (byQ[v.q] ||= []).push(v); });
   D.comments.forEach(c => { if (!c._tmp) { (byC[c.q] ||= []).push(c); msg[c.id] = c; } });
   const toMe = c => c.r && msg[c.r]?.p === me;
+  const thr = (id, key) => Math.max(m.seen, m.rd[key] || 0, m.rd['#' + id] || 0), base = (id, key) => S.view === 'news' && NVIS[id] ? NVIS[id].b : thr(id, key);
   const chat = (key, since, title, go, q) => {
     const cs = (byC[key] || []).filter(c => c.p !== me && c.ts > since && !toMe(c)).sort((a,b) => a.ts - b.ts); if (!cs.length) return;
-    const l = cs[cs.length - 1], n = cs.filter(c => c.ts > Math.max(S.view === 'news' ? S.nseen : m.seen, m.rd[key] || 0)).length;
-    out.push({id:'c' + key, ic:'💬', ts:l.ts, key, go, q, t: n > 1 ? `${n} הודעות חדשות` : n ? 'הודעה חדשה' : 'הודעות בצ׳ט', b:title, x:`${player(l.p)?.name || l.p}: ${l.t}`});
+    const l = cs[cs.length - 1], from = base('c' + key, key), n = cs.filter(c => c.ts > from).length, lo = cs.find(c => c.ts > thr('c' + key, key))?.ts;
+    out.push({id:'c' + key, ic:'💬', ts:l.ts, lo, key, go, q, t: n > 1 ? `${n} הודעות חדשות` : n ? 'הודעה חדשה' : 'הודעות בצ׳ט', b:title, x:`${player(l.p)?.name || l.p}: ${l.t}`});
   };
   const likes = rs => RXK.map(k => [k, rs.filter(r => r.k === k)]).filter(x => x[1].length).map(([k,l]) => `${RXE[k]} ${l.map(r => player(r.p)?.name || r.p).join(', ')}`).join(' · ');
   D.questions.forEach(q => { if (q._tmp) return;
@@ -1384,7 +1387,7 @@ function mailItems(){
     if (ten && ten > m.start && !myWish()) out.push({id:'w' + D.today, ic:'🌞', ts:ten, key:'w:' + D.today, go:'wish', q:'', t:'יום חדש', b:'תן איזה איחול לחבר׳ה.'}); }
   // מישהו הוסיף איחול. בלי הטקסט עצמו, שיישאר מסקרן. איחול מיום קודם נשאר רק עד שרואים אותו
   D.wishes.forEach(w => { if (w._tmp || w.p === me || !player(w.p) || !(w.ts > m.start)) return; const key = 'v:' + w.d;
-    if (w.d === D.today || w.ts > Math.max(S.view === 'news' ? S.nseen : m.seen, m.rd[key] || 0)) out.push({id:'v' + w.id, ic:'🌅', ts:w.ts, key, go:'mywish', q:w.id, who:w.p, t:`${player(w.p).name} הוסיף איחול יומי`, b:'כנס לראות'}); });
+    if (w.d === D.today || w.ts > base('v' + w.id, key)) out.push({id:'v' + w.id, ic:'🌅', ts:w.ts, key, go:'mywish', q:w.id, who:w.p, t:`${player(w.p).name} הוסיף איחול יומי`, b:'כנס לראות'}); });
   // לייקים לאיחול שלי
   D.wishes.forEach(w => { if (w._tmp || w.p !== me) return; const rs = D.mrx.filter(r => r.m === w.id && r.p !== me && r.ts > m.start).sort((a,b) => b.ts - a.ts);
     if (rs.length) out.push({id:'i' + w.id, ic:RXE[rs[0].k], ts:rs[0].ts, key:'i:' + w.id, go:'mywish', q:w.id, t:'תגובות לאיחול שלך', b:w.t, x:likes(rs)}); });
@@ -1397,9 +1400,8 @@ function mailItems(){
   D.comments.forEach(c => { if (!c._tmp && c.p !== me && c.ts > m.start && toMe(c)) out.push({id:'r' + c.id, ic:'↩️', ts:c.ts, key:c.q, ...place(c.q), m:c.id, t:`${player(c.p)?.name || c.p} הגיב לך`, b:c.t, x:`על: ${msg[c.r].t}`}); });
   { const g = {}; D.mrx.forEach(r => { const c = msg[r.m]; if (c && c.p === me && r.p !== me && r.ts > m.start) (g[r.m] ||= []).push(r); });
     for (const id in g) { const rs = g[id].sort((a,b) => b.ts - a.ts), c = msg[id]; out.push({id:'k' + id, ic:RXE[rs[0].k], ts:rs[0].ts, key:c.q, ...place(c.q), m:id, t:'תגובות להודעה שלך', b:c.t, x:likes(rs)}); } }
-  const seen = S.view === 'news' ? S.nseen : m.seen;
-  out.forEach(e => e.un = e.ts > Math.max(seen, m.rd[e.key] || 0));
-  return out.sort((a,b) => b.ts - a.ts).slice(0, 40);
+  out.forEach(e => e.un = e.ts > thr(e.id, e.key));
+  return out.sort((a,b) => b.ts - a.ts);
 }
 // מה שכבר מול העיניים לא נספר כחדשות
 function markSeen(){
@@ -1413,13 +1415,34 @@ function markSeen(){
 }
 function paintMail(){
   const b = $('#mailBtn .mbadge'); if (!b || !me || !player(me) || !loaded || S.view === 'title') return;
-  const n = S.view === 'news' ? 0 : mailItems().filter(e => e.un).length;
+  const n = mailItems().filter(e => e.un).length;
   b.hidden = !n; b.textContent = n > 99 ? '99+' : n; $('#mailBtn').setAttribute('aria-label', n ? `חדשות, ${n} חדשות` : 'חדשות'); $('#mailBtn').classList.toggle('has', !!n);
 }
-const sawAll = m => { m.seen = Math.max(m.seen, lastTs(), ...mailItems().map(e => e.ts)); saveBox(); };
+/* הודעה נחשבת נקראה רק כשהיא הייתה מול העיניים. כל הודעה נשמרת לבד (rd['#מזהה']), וכשכל מה שישן יותר כבר נקרא מקדמים את seen ומנקים */
+let NVIS = {}, NLIM = 40, NMAX = 0, NEYE = {};   // NVIS: מה נקרא בביקור הזה בעמוד, NLIM: כמה מציגים, NEYE: כמה זמן כל הודעה על המסך
+function sawItems(ids){
+  const m = mbox(), l = mailItems(); let any = false;
+  l.forEach(e => { if (!e.un || !ids.includes(e.id)) return; any = true;
+    const b = Math.max(m.seen, m.rd[e.key] || 0, m.rd['#' + e.id] || 0); NVIS[e.id] = {b: NVIS[e.id] ? NVIS[e.id].b : b, at:Date.now()}; m.rd['#' + e.id] = e.ts; });
+  if (any) { tidyBox(); saveBox(); paintMail(); }
+}
+function tidyBox(){
+  const m = mbox(), l = mailItems(), un = l.filter(e => e.un), full = Object.keys(m.rd).filter(k => k[0] === '#').length > 400;
+  const lim = un.length && !full ? Math.min(...un.map(e => e.lo || e.ts)) : Infinity;
+  m.seen = Math.max(m.seen, ...l.filter(e => e.ts < lim).map(e => e.ts));
+  for (const k in m.rd) if (m.rd[k] <= m.seen) delete m.rd[k];
+}
+// בעמוד החדשות: העיגול האדום נעלם אחרי שההודעה הייתה על המסך כמעט שנייה
+setInterval(() => {
+  if (S.view !== 'news' || document.hidden || $('#layer').innerHTML) { NEYE = {}; return; }
+  const top = $('#top').getBoundingClientRect().bottom, mb = $('#mainBtn'), r0 = mb && mb.getBoundingClientRect(), bot = r0 && r0.height ? r0.top : innerHeight, now = {}, ids = [];
+  document.querySelectorAll('#mlist .un').forEach(b => { const r = b.getBoundingClientRect(), y = r.top + r.height / 2, id = b.dataset.nid; if (y < top || y > bot) return;
+    now[id] = (NEYE[id] || 0) + 1; if (now[id] >= 4) { ids.push(id); b.classList.remove('un'); b.classList.add('nw', 'bye'); } });
+  NEYE = now; if (ids.length) sawItems(ids);
+}, 200);
 function openMail(keep){
-  const m = mbox(); if (!keep || S.nseen == null) S.nseen = m.seen;
-  S = {...S, view:'news', from:'play', fresh:false}; sawAll(m); pushState(true);
+  mbox(); if (!keep) { NVIS = {}; NLIM = 40; }
+  S = {...S, view:'news', from:'play', fresh:false}; pushState(true);
   NSPOT = null; render(); if (keep) goSpot('news');
 }
 function mailPop(){
@@ -1432,7 +1455,8 @@ function mailPop(){
 const decBtn = () => { const n = computeStats().sList.length; return n ? `<button class="more" data-act="qlist" data-k="s">לכל השאלות שהוכרעו (${n}) ←</button>` : ''; };
 const galaPin = () => D.today >= AGAIN.day && VER === AGAIN.v ? `<button class="vpin" data-act="news"><span class="e" aria-hidden="true">🎉</span><span class="tx"><b>התחילה גרסה 7!</b><small>לחצו לראות מה חדש, ומה גרסה 6 הביאה לשולחן</small></span><i aria-hidden="true">←</i></button>` : '';
 const mailList = () => galaPin() + mailRows();
-const mailRows = () => { const l = mailItems(), dec = l.findIndex(e => e.key === 's:' + e.q && e.go === 'q'); return l.length ? `<ul class="mlist">${l.map((e,i) => `<li style="--d:${Math.min(i,12) * 35}ms"><button class="${e.un ? 'un' : ''}" data-act="nopen" data-nid="${esc(e.id)}" data-go="${e.go}" data-q="${esc(e.q)}" ${e.m ? `data-m="${esc(e.m)}"` : ''}>${e.who ? `<span class="e who" aria-hidden="true">${av(player(e.who), 42)}<i>${e.ic}</i></span>` : `<span class="e" aria-hidden="true">${e.ic}</span>`}<span class="tx"><b>${esc(e.t)}</b><span>${esc(e.b)}</span>${e.x ? `<small>${esc(e.x)}</small>` : ''}</span><time>${hhmm(e.ts)}</time></button>${i === dec ? decBtn() : ''}</li>`).join('')}</ul>` : `<div class="card mnone"><b>אין חדשות</b><p>כששאלה שענית עליה תוכרע, או שמישהו יכתוב בצ׳ט שלה, זה יופיע כאן.</p></div>`; };
+const mailRows = () => { const all = mailItems(), last = all.reduce((n, e, i) => e.un ? i + 1 : n, 0);   // כל מה שלא נקרא תמיד מוצג, גם אם זה יותר מהרגיל
+  NLIM = Math.max(NLIM, last); NMAX = all.length ? all[0].ts : 0; const l = all.slice(0, NLIM), rest = all.length - l.length, dec = l.findIndex(e => e.key === 's:' + e.q && e.go === 'q'); return l.length ? `<ul class="mlist">${l.map((e,i) => `<li style="--d:${Math.min(i % 40,12) * 35}ms"><button class="${e.un ? 'un' : NVIS[e.id] ? 'nw' + (Date.now() - NVIS[e.id].at < 700 ? ' bye' : '') : ''}" data-act="nopen" data-nid="${esc(e.id)}" data-go="${e.go}" data-q="${esc(e.q)}" ${e.m ? `data-m="${esc(e.m)}"` : ''}>${e.who ? `<span class="e who" aria-hidden="true">${av(player(e.who), 42)}<i>${e.ic}</i></span>` : `<span class="e" aria-hidden="true">${e.ic}</span>`}<span class="tx"><b>${esc(e.t)}</b><span>${esc(e.b)}</span>${e.x ? `<small>${esc(e.x)}</small>` : ''}</span><time>${hhmm(e.ts)}</time></button>${i === dec ? decBtn() : ''}</li>`).join('')}</ul>${rest ? `<button class="more nmore" data-act="nmore">הצג עוד (${rest})</button>` : ''}` : `<div class="card mnone"><b>אין חדשות</b><p>כששאלה שענית עליה תוכרע, או שמישהו יכתוב בצ׳ט שלה, זה יופיע כאן.</p></div>`; };
 
 /* ===== האיחול היומי ===== */
 /* סטריק: כמה ימים ברצף מישהו איחל. מי שעוד לא איחל היום לא מאבד אותו עד חצות */
@@ -1483,8 +1507,7 @@ const wishCard = () => `<section class="card wcard"><div class="trlogo sm">${let
 // עדכון במקום, בלי למחוק איחול שנמצא באמצע כתיבה
 function paintMailPage(){
   if (S.view !== 'news' || !$('#mlist')) return;
-  sawAll(mbox());
-  morph($('#mlist'), mailList());
+  morph($('#mlist'), mailList()); paintMail();
 }
 function paintWishes(){
   if (!$('#wtoday')) return;
@@ -2177,7 +2200,8 @@ const NEWS = [
     ['📈','50 במקום 20','הרשימות של הכי פה אחד והכי במחלוקת גדלו ל-50 שאלות. יש על מה לריב.'],
     ['📸','נוספו פרצופים חדשים','בהצלחה לכולם.']],
    // small של הגרסה הנוכחית: הפתעות. לא בחלון שקופץ, כן כשפותחים את ״מה חדש״ בעצמך וב״כל הגרסאות״
-   small:[['👀','כל השאלות ששאלת','בסטטיסטיקות, ב״האכלת את התיבה״, רואים גם שאלות שלך שעוד לא ענית עליהן. התוצאות נשארות נעולות עד שתענה.'],
+   small:[['📬','לא מפספסים חדשות','כל מה שעוד לא ראית מופיע בחדשות עם עיגול אדום, והוא נעלם רק אחרי שההודעה הייתה מולך על המסך. למטה יש ״הצג עוד״ להודעות ישנות יותר.'],
+    ['👀','כל השאלות ששאלת','בסטטיסטיקות, ב״האכלת את התיבה״, רואים גם שאלות שלך שעוד לא ענית עליהן. התוצאות נשארות נעולות עד שתענה.'],
     ['🪿','שמאלץ אווז','ליד הפין והפינג, למי שמחובר. חייך אכלת אותה.']]},
   {v:6, d:'23.12', plus:[[
     ['🔎','חיפוש בהיסטוריה','שורת חיפוש בראש דף ההיסטוריה. כותבים מילה ומוצאים את השאלה.'],
@@ -2553,13 +2577,14 @@ const acts = {
   pingx(b){ if (b.classList.contains('pinpop') && Date.now() - (b._at || 0) < 1200) return; snd.play('tap'); hidePing(); },     // לא נסגר מלחיצה שהייתה כבר באוויר
   mail(){
     if (trRunning() || S.view === 'news') { if (S.view === 'news') scrollTo({top:0, behavior: motion ? 'smooth' : 'auto'}); return; }
-    snd.play('tap'); const k = NSPOT, m = mbox(); NSPOT = null;
+    snd.play('tap'); const k = NSPOT; NSPOT = null;
     // חוזרים מדבר שנפתח מהחדשות: לאותו מקום. אם הגיע בינתיים משהו חדש, או עבר זמן, מתחילים מלמעלה
-    if (k && Date.now() - k.at < 6e5 && !mailItems().some(e => e.un && e.ts > m.seen)) { BACK = k; openMail(true); } else { openMail(); scrollTo({top:0}); }
+    if (k && Date.now() - k.at < 6e5 && !mailItems().some(e => e.un && e.ts > NMAX)) { BACK = k; openMail(true); } else { openMail(); scrollTo({top:0}); }
   },
   mailgo(){ afterClose = null; closeLayer(); if (trRunning()) return; snd.play('whoosh'); openMail(); scrollTo({top:0}); },
+  nmore(){ snd.play('tap'); NLIM += 40; paintMailPage(); },
   nopen(b){
-    const {q, go, m} = b.dataset;
+    const {q, go, m} = b.dataset; sawItems([b.dataset.nid]);
     if (go === 'mywish') {   // איחול מסוים, שלי או של חבר: של היום בעמוד עצמו, ישן יותר בארכיון
       const w = D.wishes.find(x => x.id === q); if (!w) return; if (w.d === D.today) { keepSpot(b, 'news', `[data-nid="${b.dataset.nid}"]`); NSPOT = {...BACK, at:Date.now()}; BACK = null; snd.play('tap'); openDaily(); scrollTo({top:0}); } else openWishes();
       setTimeout(() => { const li = document.querySelector(`${w.d === D.today ? '#wtoday' : '.sheet'} [data-wrx="${q}"]`)?.closest('li'); if (!li) return; li.scrollIntoView({behavior: motion ? 'smooth' : 'auto', block:'center'}); li.classList.add('hit'); setTimeout(() => li.classList.remove('hit'), 1800); }, 60); return; }
