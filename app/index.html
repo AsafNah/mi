@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "ff9d793caa", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "03c3ba93cc", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -334,6 +334,7 @@ button.award{width:100%;text-align:start;color:var(--ink);cursor:pointer;justify
 .or{position:relative;z-index:1;display:grid;place-items:center;width:62px;height:62px;margin:-14px 0 -22px;border:4px solid var(--line);border-radius:50%;background:#fff;color:#1b1130;font:900 24px/1 var(--hd);transform:rotate(-8deg)}
 .mres{display:grid;gap:12px;margin:14px 0}.mro{position:relative;overflow:hidden;display:grid;gap:9px;padding:15px 16px;border:3px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line)}.mro>*{position:relative}.mro .fill{position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);background:var(--c);opacity:light-dark(1,1)}.mres.go .fill{animation:mfill .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*90ms)}@keyframes mfill{from{width:0}}
 .mrt{display:flex;align-items:center;justify-content:space-between;gap:12px}.mrt b{font:900 21px/1.25 var(--hd);overflow-wrap:anywhere}.mrt strong{flex:none;font:900 28px/1 var(--hd)}.mro .mine-tag{justify-self:start;margin:0}.mro .voters{margin:0}
+.mlead{margin:0 0 14px;max-width:100%;padding:9px 18px;border:3px solid var(--line);border-radius:16px;background:#ffd23f;color:#1b1130;box-shadow:0 4px 0 var(--line);font:900 clamp(20px,6vw,27px)/1.2 var(--hd);text-align:center;overflow-wrap:anywhere;text-wrap:balance;transform:rotate(-1.5deg)}#ml{width:100%;height:50px;margin:0 0 12px;padding:0 14px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 16.5px/1 Fredoka,sans-serif}
 .mgf{display:grid;justify-items:center;margin:14px 0}.mgf textarea{width:100%;font-size:18px}.mgf textarea[style]{border-color:var(--c)}.mgf .or{width:50px;height:50px;font-size:19px;margin:-8px 0}
 .mgh .seg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.mro .fill{opacity:1;background:var(--c);background:light-dark(color-mix(in srgb,var(--c) 62%,#fff),color-mix(in srgb,var(--c) 48%,#1b1130))}
 .rly{margin:0 auto 14px}
@@ -1174,7 +1175,7 @@ const api = GAS ? {
   trivia: (pid,sc,c,n) => call('trivia', pid, sc, c, n),
   dvote: (pid,day,c) => call('dailyvote', pid, day, c),
   wish: (pid,t) => call('wish', pid, t),
-  mini: (pid,g,a,b,cid) => call('mini', pid, g, a, b, cid),
+  mini: (pid,g,a,b,cid,l) => call('mini', pid, g, a, b, cid, l || ''),
   minivote: (pid,id,c) => call('minivote', pid, id, c),
   help: (pid,t,cid) => call('help', pid, t, cid),
   helpset: (pid,id,w) => call('helpset', pid, id, w),
@@ -1208,7 +1209,7 @@ const api = GAS ? {
   trivia: async (pid,sc,c,n) => { await wait(250); const d = db(); d.trivia.push({p:pid, s:sc, c, n, ts:Date.now()}); save(); return {trivia: d.trivia}; },
   wish: async (pid,t) => { await wait(250); const d = db(), t0 = dayOf(Date.now()); if (d.wishes.some(w => w.d === t0 && w.p === pid)) throw new Error('כבר איחלת היום'); d.wishes.push({id:uid(), d:t0, p:pid, t, ts:Date.now()}); save(); return {wishes: d.wishes}; },
   skip: async (pid,q) => { await wait(200); const d = db(); d.skips.push({d: ownQ(q) ? 'free' : D.today, p:pid, q, ts:Date.now()}); save(); return {skips:d.skips}; },
-  mini: async (pid,g,a,b,cid) => { await wait(250); const d = db(); (d.mini ||= []).push({id:cid, g, p:pid, a, b, ts:Date.now()}); save(); return {mini:d.mini}; },
+  mini: async (pid,g,a,b,cid,l) => { await wait(250); const d = db(); (d.mini ||= []).push({id:cid, g, p:pid, a, b, l, ts:Date.now()}); save(); return {mini:d.mini}; },
   minivote: async (pid,id,c) => { await wait(250); const d = db(); (d.mv ||= []).push({i:id, p:pid, c, ts:Date.now()}); save(); return {mv:d.mv}; },
   help: async (pid,t,cid) => { await wait(250); const d = db(); (d.helps ||= []).push({id:cid, p:pid, t, ts:Date.now(), done:0}); save(); return {helps:d.helps}; },
   helpset: async (pid,id,w) => { await wait(200); const d = db(); d.helps = (d.helps || []).filter(h => !(w === 'del' && h.id === id)).map(h => h.id === id ? {...h, done: w === 'done' ? 1 : 0} : h); save(); return {helps:d.helps}; },
@@ -1978,7 +1979,8 @@ const MG = {
   wr:{t:'מתמעדיף', e:'⚖️', s:'קדימה תבחר', o:['a','b'], c:{a:'#5b86ff', b:'#ff9a2e'}}
 };
 const MSK = {};   // דילגתי: עובר לסוף התור עד שיוצאים מהמשחק
-const mTitle = x => x.g === 'wr' ? `${x.a} או ${x.b}` : x.a, mOpt = (x, k) => x.g === 'wr' ? x[k] : MG.yn.nm[k];
+const mLead = x => x.l ? x.l + (/[:?!.,…]$/.test(x.l) ? '' : ':') : '';   // המשפט שמלווה את הבחירה: ״אחת ולתמיד:״
+const mTitle = x => x.g === 'wr' ? `${x.l ? mLead(x) + ' ' : ''}${x.a} או ${x.b}` : x.a, mOpt = (x, k) => x.g === 'wr' ? x[k] : MG.yn.nm[k];
 const mPend = g => D.mini.filter(x => x.g === g && player(x.p) && !myMv(x.id)).sort((a,b) => (MSK[a.id] || 0) - (MSK[b.id] || 0) || a.ts - b.ts);
 const mDone = g => D.mini.filter(x => x.g === g && myMv(x.id)).sort((a,b) => myMv(b.id).ts - myMv(a.id).ts);
 function mSplit(x){
@@ -2021,7 +2023,7 @@ function vMg(){
   const by = `<div class="who">${av(player(x.p), 26)}<span>${x.p === me ? 'אתה הוספת' : `${nameOf(player(x.p))} שואל`}</span></div>`;
   if (S.mres) return `${head}<section class="card qmini">${by}${esc(mTitle(x))}${rxHTML(key)}</section>${mResHTML(x, S.mfresh)}${mVerdict(x)}<p class="hint">בחרו ${mSplit(x).n} מתוך ${D.players.length} שחקנים</p>${cmtBtn(key)}${S.mfrom ? '' : mAddBtn(g)}`;
   const n = mvOf(x.id).length, note = `<p class="hint">${n ? `${n === 1 ? 'אחד כבר בחר' : n + ' כבר בחרו'}. מה? תבחר ותגלה.` : 'עוד אף אחד לא בחר. תהיה הראשון.'}</p>`;
-  return g === 'wr' ? `${head}<section class="mgw">${logo}${by}<button class="mwr a" data-act="mpick" data-c="a" style="--c:${G.c.a}">${esc(x.a)}</button><span class="or" aria-hidden="true">או</span><button class="mwr b" data-act="mpick" data-c="b" style="--c:${G.c.b}">${esc(x.b)}</button></section>${note}${mAddBtn(g)}`
+  return g === 'wr' ? `${head}<section class="mgw">${logo}${by}${x.l ? `<p class="mlead" dir="auto">${esc(mLead(x))}</p>` : ''}<button class="mwr a" data-act="mpick" data-c="a" style="--c:${G.c.a}">${esc(x.a)}</button><span class="or" aria-hidden="true">או</span><button class="mwr b" data-act="mpick" data-c="b" style="--c:${G.c.b}">${esc(x.b)}</button></section>${note}${mAddBtn(g)}`
     : `${head}<section class="card panel"><div class="strip"><span>כן ולא</span></div><div class="pbody">${by}<h2 class="q">${esc(x.a)}</h2>${rxHTML(key)}</div></section><div class="myn">${G.o.map(k => `<button data-act="mpick" data-c="${k}" style="--c:${G.c[k]}"><span aria-hidden="true">${G.em[k]}</span>${G.nm[k]}</button>`).join('')}</div>${note}${mAddBtn(g)}`;
 }
 function mgMain(){
@@ -2038,7 +2040,7 @@ const mgOld = g => { const l = mDone(g); return l.length ? `<p class="lbl">ענ�
 function openMadd(g){
   if (!MG[g]) return; snd.play('pop', 5);
   sheet(`<div class="sh-h"><span class="mga" aria-hidden="true">${MART[g]}</span><div style="flex:1"><h3>${g === 'wr' ? 'קדימה תבחר' : 'שאלה של כן או לא'}</h3><p>${g === 'wr' ? 'שתי אפשרויות. כולם חייבים לבחור אחת.' : 'משהו שאפשר לענות עליו רק כן או לא.'}</p></div>${X}</div>
-    <div class="mgf">${g === 'wr' ? `<textarea id="ma" rows="2" maxlength="160" placeholder="אפשרות אחת" aria-label="אפשרות אחת" style="--c:${MG.wr.c.a}"></textarea><span class="or">או</span><textarea id="mb" rows="2" maxlength="160" placeholder="אפשרות שנייה" aria-label="אפשרות שנייה" style="--c:${MG.wr.c.b}"></textarea>` : `<textarea id="ma" rows="3" maxlength="160" placeholder="האם…" aria-label="השאלה"></textarea>`}</div>
+    <div class="mgf">${g === 'wr' ? `<input id="ml" type="text" maxlength="80" autocomplete="off" placeholder="משפט פתיחה, מה שבא לך (לא חובה)" aria-label="משפט פתיחה, לא חובה"><textarea id="ma" rows="2" maxlength="160" placeholder="אפשרות אחת" aria-label="אפשרות אחת" style="--c:${MG.wr.c.a}"></textarea><span class="or">או</span><textarea id="mb" rows="2" maxlength="160" placeholder="אפשרות שנייה" aria-label="אפשרות שנייה" style="--c:${MG.wr.c.b}"></textarea>` : `<textarea id="ma" rows="3" maxlength="160" placeholder="האם…" aria-label="השאלה"></textarea>`}</div>
     <button class="btn" data-act="msend"><span>${g === 'wr' ? 'שיסבלו' : 'להוסיף למשחק'}</span></button>`);
   setTimeout(() => $('#ma')?.focus(), 60);
 }
@@ -2640,6 +2642,7 @@ const NEWS = [
     ['⏱️','כמה זמן על הכיסא','מי בילה הכי הרבה זמן בתור בוס, ומי בתור פאקינג לוזר. חישבנו אחורה מהיום שהטבלה עלתה.'],
     ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['🤔','תגובה חדשה','אחרי לייק, אנלייק ולב הגיע גם 🤔. לשאלות, להודעות ולאיחולים.'],
     ['🦅','השקה עם נשר','חצי דקה של ראשים עפים, פיצוצים, פסקול מקורי ונשר אחד עצבני. לראות שוב: הכפתור הצהוב בראש החדשות.'],
+    ['✍️','משפט פתיחה למתמעדיף','כשמוסיפים בחירה אפשר לכתוב מעליה משפט, מה שבא לך. למשל ״אחת ולתמיד״.'],
     ['📣','הצהרה','ליד הפינג, הפין והשמאלץ אווז, למי שמחובר. כותבים מה שרוצים, וזה קופץ לו על כל המסך עם הפרצוף שלך וזיקוקים.'],
     ['🫡','הוקרה לגרסה 7','כרטיס קטן בחדשות, מתחת לגרסה החדשה.']]},
   {v:7, d:'24.12', gala:true, plus:[[
@@ -2855,7 +2858,7 @@ function resend(){
     if (o.fn === 'wish' && dayOf(o.ts) !== D.today) { OUT = OUT.filter(x => x !== o); saveOut(); return; }
     if (o.fn === 'vote' && !D.votes.some(v => v.q === a && v.p === p)) D.votes.push({q:a, p, c:b, ts:o.ts, _tmp:true});
     if (o.fn === 'ask' && !qById(b)) D.questions.push({id:b, text:a, author:p, ts:o.ts, _tmp:true});
-    if (o.fn === 'mini' && !D.mini.some(x => x.id === d)) D.mini.push({id:d, g:a, a:b, b:c, p, ts:o.ts, _tmp:true});
+    if (o.fn === 'mini' && !D.mini.some(x => x.id === d)) D.mini.push({id:d, g:a, a:b, b:c, l:o.args[5] || '', p, ts:o.ts, _tmp:true});
     if (o.fn === 'minivote' && !D.mv.some(v => v.i === a && v.p === p)) D.mv.push({i:a, p, c:b, ts:o.ts, _tmp:true});
     if (o.fn === 'help' && !D.helps.some(h => h.id === b)) D.helps.push({id:b, t:a, p, ts:o.ts, done:0, _tmp:true});
     if (o.fn === 'comment' && !D.comments.some(x => x.id === d)) D.comments.push({id:'tmp_' + d, q:a, p, t:b, r:c, ts:o.ts, _tmp:true});
@@ -3150,11 +3153,11 @@ const acts = {
   madd(b){ openMadd(S.g); },
   mga(b){ openMga(b.dataset.g, b.dataset.k); },
   msend(){
-    const g = S.g, cl = x => (x || '').replace(/\s+/g, ' ').trim(), a = cl($('#ma').value), c = g === 'wr' ? cl($('#mb').value) : '';
+    const g = S.g, cl = x => (x || '').replace(/\s+/g, ' ').trim(), a = cl($('#ma').value), c = g === 'wr' ? cl($('#mb').value) : '', l = g === 'wr' ? cl($('#ml')?.value) : '';
     if (g === 'wr' ? !a || !c : a.length < 3) { snd.play('nope'); toast(g === 'wr' ? 'צריך שתי אפשרויות' : 'קצת קצר, לא?'); return; }
     if (g === 'wr' && a === c) { snd.play('nope'); toast('זה אותו דבר, אין פה מה לבחור'); return; }
-    const x = {id:newId(), g, p:me, a, b:c, ts:Date.now(), _tmp:true}; D.mini.push(x); closeLayer(); snd.play('chomp'); vib(12); toast('נכנס למשחק. תענה גם אתה'); if (!S.mres) { S.gt = 'play'; S.mc = x.id; } render();
-    sure('mini', [me, g, a, c, x.id], {keep:true}).then(() => { const y = miniOf(x.id); if (y) delete y._tmp; }, () => { D.mini = D.mini.filter(y => y !== x); D.mv = D.mv.filter(v => v.i !== x.id); if (S.view === 'mg') { S.mc = null; S.mres = false; render(); } snd.play('nope'); toast('זה לא נשמר, נסו שוב'); });
+    const x = {id:newId(), g, p:me, a, b:c, l, ts:Date.now(), _tmp:true}; D.mini.push(x); closeLayer(); snd.play('chomp'); vib(12); toast('נכנס למשחק. תענה גם אתה'); if (!S.mres) { S.gt = 'play'; S.mc = x.id; } render();
+    sure('mini', [me, g, a, c, x.id, l], {keep:true}).then(() => { const y = miniOf(x.id); if (y) delete y._tmp; }, () => { D.mini = D.mini.filter(y => y !== x); D.mv = D.mv.filter(v => v.i !== x.id); if (S.view === 'mg') { S.mc = null; S.mres = false; render(); } snd.play('nope'); toast('זה לא נשמר, נסו שוב'); });
   },
   async relaunch(){ afterClose = null; closeLayer(); await launch(); showNews(true); },
   hsend(){
