@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "9739651784", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "bf1f108b3e", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -96,6 +96,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ic .av{border:0;border-radius:0;width:100%;height:100%}
 .tabs{max-width:620px;margin:12px auto 0;display:flex;gap:2px;padding:4px;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line)}
 .tabs button{position:relative;flex:1 1 auto;min-height:40px;padding:0 clamp(3px,1.2vw,10px);border:0;border-radius:12px;background:none;font:800 clamp(12px,3.4vw,15px)/1 var(--hd);letter-spacing:-.3px;white-space:nowrap}
+.tabs button[data-v=daily],.tabs button[data-v=mini]{line-height:1.08}
 .tabs button[aria-pressed=true]{background:var(--line);color:#fff}
 .badge{position:absolute;top:-10px;inset-inline-start:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--pink);color:#1b1130;border:2px solid var(--line);font-size:12px;line-height:18px}
 </style>
@@ -110,8 +111,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   </div>
   <div class="tabs" id="tabs" hidden>
     <button data-act="tab" data-v="play" aria-pressed="true">לשחק</button>
-    <button data-act="tab" data-v="trivia" aria-pressed="false">טריוויה</button>
-    <button data-act="tab" data-v="daily" aria-pressed="false">הפינה היומית</button>
+    <button data-act="tab" data-v="mini" aria-pressed="false">מיני<br>גיימז</button>
+    <button data-act="tab" data-v="daily" aria-pressed="false">הפינה<br>היומית</button>
+    <button data-act="tab" data-v="help" aria-pressed="false">עזרה</button>
     <button data-act="tab" data-v="stats" aria-pressed="false">סטטיסטיקות</button>
     <button data-act="tab" data-v="archive" aria-pressed="false">היסטוריה</button>
   </div>
@@ -301,11 +303,64 @@ main{max-width:620px;margin:0 auto;padding:12px 16px 170px}
 .mrow .pc small{display:block;white-space:nowrap;font:600 11px/1.3 Fredoka,sans-serif;color:var(--mute)}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .num{padding:12px 14px;border-radius:18px;box-shadow:0 4px 0 var(--line)}
-button.num{width:100%;text-align:start;color:var(--ink);cursor:pointer}button.num:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.mrow[role=button]{cursor:pointer}.mrow[role=button]:active{transform:translateY(2px)}
+button.num{display:flex;flex-direction:column;width:100%;text-align:start;color:var(--ink);cursor:pointer}button.num:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.mrow[role=button]{cursor:pointer}.mrow[role=button]:active{transform:translateY(2px)}
 .num u,.mrow .pc u{display:block;font:700 12px/1.2 Fredoka,sans-serif;text-underline-offset:2px;opacity:.85}.num u{margin-top:6px}.mrow .pc u{margin-top:2px;font-size:11px;white-space:nowrap}
 .num small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
 .num b{display:block;font:900 26px/1.15 var(--hd);margin-top:2px}
 .num span{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.nums>:last-child:nth-child(odd),.awards>:last-child:nth-child(odd){grid-column:1/-1}
+button.award{width:100%;text-align:start;color:var(--ink);cursor:pointer;justify-items:start}button.award:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.award .ap{font-size:13px;color:var(--mute);font-weight:500;line-height:1.35}.award u{font:700 12px/1.2 Fredoka,sans-serif;text-underline-offset:2px;opacity:.85;margin-top:4px;align-self:end}
+.awe{font-size:38px;line-height:1}
+.awr{list-style:none;margin:0;padding:0;display:grid;gap:7px}.awr button,.awr li>div{width:100%;display:flex;align-items:center;gap:8px;min-height:50px;padding:7px 12px;border:2.5px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);text-align:start}
+.awr .on{background:light-dark(#fff1b8,#4a329c);box-shadow:0 3px 0 var(--line)}.awr .rk{flex:none;min-width:20px;font:900 15px/1 var(--hd);color:var(--mute)}.awr b{flex:1;min-width:0;font:800 16px/1.2 var(--hd);overflow-wrap:anywhere}.awr .v{flex:none;font:900 18px/1 var(--hd);direction:ltr}
+.byl{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 0;font-size:14px;font-weight:600;color:var(--mute)}
+.dhead .nxj{margin:12px auto 0}
+.star{position:relative;flex:none;margin-inline-start:auto;width:44px;height:44px;margin-block:-8px;margin-inline-end:-6px;padding:8px;border:0;background:none;color:var(--ink);opacity:.55}.star svg{display:block;width:100%;height:100%;fill:none;overflow:visible}
+.star.on{opacity:1;color:light-dark(#1b1130,#ffd23f)}.star.on svg{fill:#ffd23f}.star.pow svg{animation:starpow .5s cubic-bezier(.3,1.6,.5,1)}@keyframes starpow{0%{transform:scale(.4) rotate(-70deg)}60%{transform:scale(1.35) rotate(8deg)}100%{transform:none}}
+.stb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stb button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:10px 13px;text-align:start;color:var(--ink);background:light-dark(#fff6d6,#3f2a8c)}.stb b{font:800 15px/1.2 var(--hd)}.stb i,.stw i{font:900 14px/1 var(--hd);font-style:normal}.stb i{flex:none;min-width:26px;padding:5px 6px;border:2px solid var(--line);border-radius:99px;background:#ffd23f;color:#1b1130;text-align:center}
+.stw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;margin:14px 0 18px}.stw button{position:relative;display:grid;justify-items:center;gap:5px;min-width:0;padding:7px 2px;border:2.5px solid transparent;border-radius:15px;background:none;color:var(--ink)}.stw .on{border-color:var(--line);background:light-dark(#fff1b8,#4a329c)}.stw button>span:not(.av,.all){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12.5px/1.2 var(--hd)}.stw .all{display:grid;place-items:center;width:40px;height:40px;border:2.5px solid var(--line);border-radius:50%;background:#ffd23f;font-size:20px!important}
+.stw i{position:absolute;top:-1px;left:calc(50% - 33px);min-width:20px;padding:3px 5px;border:2px solid var(--line);border-radius:99px;background:var(--card)}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:13px}.hcard{padding:14px 15px;display:grid;gap:10px}.hcard .who em{margin-inline-start:auto;padding:4px 9px;border:2px solid var(--line);border-radius:99px;background:#2fd9a0;color:#1b1130;font:800 12px/1 var(--hd)}.hcard .who b{color:var(--ink)}
+.hcard .ht{margin:0;font:800 19px/1.35 var(--hd);overflow-wrap:anywhere}.hcard.dn .ht{font-size:16px;opacity:.75}
+.hch{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:8px 12px;border:2.5px solid var(--line);border-radius:15px;background:var(--soft);color:var(--ink);text-align:start;font-size:15px}.hch svg{flex:none;width:22px;height:22px}.hch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hch i{flex:none;min-width:24px;padding:4px 7px;border:2px solid var(--line);border-radius:99px;background:#ffd23f;color:#1b1130;font:900 13px/1 var(--hd);text-align:center}
+.hop{display:flex;justify-content:space-between;gap:10px}.hop button{min-height:40px;padding:0 13px;border:2.5px solid var(--line);border-radius:13px;background:#2fd9a0;color:#1b1130;font:800 14px/1 var(--hd)}.hcard.dn .hop button,.hop .del{background:none;color:var(--ink)}.hop .del{border-color:transparent;text-decoration:underline;text-underline-offset:3px;opacity:.75}
+.mgl{display:grid;gap:14px;margin-top:14px}.mgc{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:16px;text-align:start;color:var(--ink);overflow:visible}.mgc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.mgc .art{flex:none;display:grid;place-items:center;width:86px;height:86px;padding:9px;border:3px solid var(--line);border-radius:22px;background:var(--c)}.mgc .art svg{width:100%;height:100%}
+.mgc .tx{display:grid;gap:4px;min-width:0}.mgc .tx b{font:900 26px/1.05 var(--hd)}.mgc .tx span{font-size:15px;font-weight:600;line-height:1.3}.mgc .tx small{font-size:13px;font-weight:600;color:var(--mute)}.mgc .n{position:absolute;top:-10px;inset-inline-end:12px;min-width:30px;padding:6px 8px;border:3px solid var(--line);border-radius:99px;background:var(--pink);color:#1b1130;font:900 15px/1 var(--hd);text-align:center}
+.mgh{display:flex;align-items:center;gap:10px;margin:0 0 14px}.mgh .seg{flex:1;margin:0}.mgb{flex:none;width:46px;height:46px;padding:10px;border:3px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}.mgb svg{display:block;width:100%;height:100%}
+.mgz .art{width:120px;margin:14px auto 4px}.mgz .art svg{display:block;width:100%}.mga{flex:none;width:52px}.mga svg{display:block;width:100%}
+.myn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.myn button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:148px;border:4px solid var(--line);border-radius:28px;background:var(--c);box-shadow:0 8px 0 var(--line);color:#1b1130;font:900 40px/1 var(--hd)}.myn span{font-size:46px;line-height:1}.myn button:active,.mwr:active{transform:translateY(6px);box-shadow:0 2px 0 var(--line)}
+.mgw{display:grid;justify-items:center;gap:0}.mgw .trlogo{margin:4px 0 8px}.mgw .who{margin-bottom:12px;padding:5px 12px;border-radius:99px;background:var(--card);color:var(--ink)}.mwr{width:100%;min-height:138px;padding:20px 18px;border:4px solid var(--line);border-radius:28px;background:var(--c);box-shadow:0 8px 0 var(--line);color:#1b1130;font:900 clamp(21px,6.4vw,30px)/1.2 var(--hd);overflow-wrap:anywhere;text-wrap:balance}.mwr.a{animation:mgin .4s cubic-bezier(.3,1.5,.5,1) both;--fx:60px}.mwr.b{animation:mgin .4s cubic-bezier(.3,1.5,.5,1) both;--fx:-60px}@keyframes mgin{from{opacity:0;transform:translateX(var(--fx))}}
+.or{position:relative;z-index:1;display:grid;place-items:center;width:62px;height:62px;margin:-14px 0 -22px;border:4px solid var(--line);border-radius:50%;background:#fff;color:#1b1130;font:900 24px/1 var(--hd);transform:rotate(-8deg)}
+.mres{display:grid;gap:12px;margin:14px 0}.mro{position:relative;overflow:hidden;display:grid;gap:9px;padding:15px 16px;border:3px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line)}.mro>*{position:relative}.mro .fill{position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);background:var(--c);opacity:light-dark(1,1)}.mres.go .fill{animation:mfill .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*90ms)}@keyframes mfill{from{width:0}}
+.mrt{display:flex;align-items:center;justify-content:space-between;gap:12px}.mrt b{font:900 21px/1.25 var(--hd);overflow-wrap:anywhere}.mrt strong{flex:none;font:900 28px/1 var(--hd)}.mro .mine-tag{justify-self:start;margin:0}.mro .voters{margin:0}
+.mgf{display:grid;justify-items:center;margin:14px 0}.mgf textarea{width:100%;font-size:18px}.mgf textarea[style]{border-color:var(--c)}.mgf .or{width:50px;height:50px;font-size:19px;margin:-8px 0}
+.mgh .seg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.mro .fill{opacity:1;background:var(--c);background:light-dark(color-mix(in srgb,var(--c) 62%,#fff),color-mix(in srgb,var(--c) 48%,#1b1130))}
+.rly{margin:0 auto 14px}
+#show{position:fixed;inset:0;z-index:400;overflow:hidden;background:#140833;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .25s}#show.bye{opacity:0}
+#show *{box-sizing:border-box}.shk{position:absolute;inset:0}.shk.q{animation:shq .42s linear}@keyframes shq{0%,100%{transform:none}15%{transform:translate(var(--k),calc(var(--k)*-.8)) rotate(.8deg)}35%{transform:translate(calc(var(--k)*-.9),var(--k)) rotate(-.9deg)}55%{transform:translate(calc(var(--k)*.6),calc(var(--k)*.5)) rotate(.5deg)}75%{transform:translate(calc(var(--k)*-.4),calc(var(--k)*-.4))}}
+#show canvas{position:absolute;inset:0;width:100%;height:100%}
+.srays{position:absolute;inset:-60vmax;opacity:0;background:repeating-conic-gradient(#7b3ff2 0 12deg,#ff4f8b 12deg 24deg,#5b2fd0 24deg 36deg);transition:opacity .3s}.boom .srays{opacity:1;animation:srot 14s linear infinite}.fin .srays{animation-duration:26s}@keyframes srot{to{transform:rotate(360deg)}}
+.ssir{position:absolute;inset:-40vmax;opacity:0;background:conic-gradient(from 0deg,transparent 0 40deg,rgb(255 60 90/.55) 60deg 90deg,transparent 110deg);transition:opacity .4s}.alarm .ssir{opacity:1;animation:srot 1.7s linear infinite}.alarm .ssir.b{animation-direction:reverse;animation-duration:2.3s}
+.sch{position:absolute;left:50%;top:50%;width:min(46vw,210px);margin-left:calc(min(46vw,210px)/-2);margin-top:calc(min(46vw,210px)/-2.3);transform:scale(var(--z,1));transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.sch svg{display:block;width:100%;height:auto}.sch.shiver svg{animation:shiv .13s linear infinite}@keyframes shiv{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg) translateY(-2px)}}.sch.off{transform:scale(0)}.sch.eat svg{animation:eatz .28s ease-in-out infinite}@keyframes eatz{50%{transform:scale(1.13,.86)}}
+.fin .sch{top:23%;width:150px;margin-left:-75px;margin-top:-65px}.fin .sch svg{animation:bob 1.2s ease-in-out infinite}
+.stx{position:absolute;inset:0;pointer-events:none;text-align:center}.w1{position:absolute;inset-inline:20px;top:20%;font:900 clamp(24px,7.4vw,38px)/1.2 var(--hd);animation:swd .35s cubic-bezier(.3,1.8,.5,1)}@keyframes swd{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.cnt{position:absolute;inset:0;display:grid;place-items:center;font:900 72vmin/1 var(--hd);-webkit-text-stroke:14px #1b1130;paint-order:stroke fill;color:#ffd23f;animation:cnt .7s cubic-bezier(.2,1.2,.4,1) both}@keyframes cnt{0%{transform:scale(5) rotate(22deg);opacity:0}35%{transform:scale(1) rotate(-6deg);opacity:1}75%{transform:scale(1.04) rotate(-4deg);opacity:1}100%{transform:scale(.5) rotate(-14deg);opacity:0}}
+#show[data-n="2"] .cnt{color:#29d3e6}#show[data-n="1"] .cnt{color:#ff5c9a}
+.big8{position:absolute;inset:0;display:grid;place-items:center}.big8 b{font:900 104vmin/1 var(--hd);color:#ffd23f;-webkit-text-stroke:20px #1b1130;paint-order:stroke fill;filter:drop-shadow(0 14px 0 #1b1130);animation:big8 1.95s cubic-bezier(.2,1.1,.4,1) both}@keyframes big8{0%{transform:scale(.05) rotate(-540deg);opacity:1}28%{transform:scale(1.18) rotate(9deg)}42%{transform:scale(.94) rotate(-7deg)}56%{transform:scale(1.05) rotate(4deg)}84%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(7) rotate(30deg);opacity:0}}
+.sst{position:absolute;inset:0;pointer-events:none;transition:transform 1.3s cubic-bezier(.6,-.2,.9,.4)}.sst.sucked{transform:scale(0) rotate(420deg)}.stk{position:absolute;display:flex;align-items:center;gap:7px;padding:9px 14px;border:4px solid #1b1130;border-radius:18px;background:var(--c);color:#1b1130;font:900 clamp(17px,5.2vw,26px)/1 var(--hd);white-space:nowrap;box-shadow:0 6px 0 #1b1130;transform:rotate(var(--r));animation:stk .34s cubic-bezier(.2,1.5,.5,1)}.stk span{font-size:1.25em}@keyframes stk{from{transform:scale(4.5) rotate(calc(var(--r)*-3));opacity:0}}
+.xpc,.sky{pointer-events:none}.sky{position:absolute;inset:0;overflow:hidden}.egl{position:absolute;left:0;width:min(86vw,430px);animation:egl var(--d) linear both}.egl>div{animation:eglb .42s ease-in-out infinite alternate}.egl.rtl{animation-name:eglr}.egl.rtl svg{transform:scaleX(-1)}.egl svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 0 rgb(27 17 48/.35))}@keyframes egl{from{transform:translateX(-105%)}to{transform:translateX(102vw)}}@keyframes eglr{from{transform:translateX(102vw)}to{transform:translateX(-105%)}}@keyframes eglb{from{transform:translateY(10px) rotate(-4deg)}to{transform:translateY(-16px) rotate(5deg)}}
+.wg{transform-origin:140px 88px;animation:wg .21s ease-in-out infinite alternate}.wg.far{transform-origin:138px 88px;animation-delay:-.05s}@keyframes wg{from{transform:scaleY(1.06) rotate(4deg)}to{transform:scaleY(-.72) rotate(-6deg)}}.jaw{transform-origin:206px 98px;animation:jaw .5s ease-in-out infinite alternate}@keyframes jaw{from{transform:rotate(0)}40%,to{transform:rotate(17deg)}}
+.giant{position:absolute;top:18%;left:0;height:58vh;animation:giant 1.65s linear both}.giant.rtl{animation-direction:reverse}@keyframes giant{from{transform:translateX(-90vw) rotate(-50deg)}to{transform:translateX(120vw) rotate(60deg)}}
+.fin8{position:absolute;inset-inline:16px;top:33%;display:grid;justify-items:center;gap:12px;animation:swd .5s cubic-bezier(.3,1.7,.5,1)}.fin8 .trlogo{font-size:clamp(48px,15.5vw,92px);white-space:nowrap}.fin8 .btn{pointer-events:auto;width:min(320px,86vw);margin-top:10px}.fin8 small{font-weight:600;opacity:.9;text-shadow:0 1px 0 #1b1130}
+.skps{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top));left:14px;min-height:42px;padding:0 16px;border:2.5px solid rgb(255 255 255/.75);border-radius:99px;background:rgb(20 8 50/.6);color:#fff;font:800 15px/1 var(--hd)}.skps[hidden]{display:none}
+.nxh{display:flex;align-items:center;gap:12px}.nxh h3{margin:0}.nxh p{margin:2px 0 0;font-size:14px;font-weight:600;color:var(--mute);line-height:1.35}
+.hat{flex:none;width:76px}.hat svg{display:block;width:100%;height:auto;overflow:visible}.hat .slip{transform:translateY(-4px) rotate(8deg);transform-origin:60px 15px}.hat.in .slip{transform:translateY(9px)}.hat.drop .slip{animation:slip .55s cubic-bezier(.4,0,.6,1)}
+@keyframes slip{0%{transform:translateY(-46px) rotate(-24deg)}70%{transform:translateY(20px)}100%{transform:translateY(9px)}}
+.nxl{display:grid;gap:8px;margin:14px 0 10px}.nxq{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;padding:9px 13px;border:2.5px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);font:700 16px/1.3 var(--hd);text-align:start}
+.nxq i{flex:none;width:22px;height:22px;border:2.5px solid var(--line);border-radius:50%;background:var(--card)}.nxq.on{background:#ffd23f;color:#1b1130;box-shadow:0 4px 0 var(--line)}.nxq.on i{background:radial-gradient(circle,#ff4f8b 0 45%,#fff 50%)}.nxq:active{transform:translateY(2px)}.nxt .note{margin:0;text-align:center}
+body{touch-action:pan-y pinch-zoom}
+.still,.still .sheet,.still .qlist li,.still .awr li{animation:none!important}
 .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .award{padding:12px;border-radius:18px;box-shadow:0 4px 0 var(--line);display:grid;gap:4px;align-content:start;animation:pop .4s both;animation-delay:var(--d)}
 .award .e{font-size:30px;line-height:1}
@@ -343,6 +398,9 @@ button.num{width:100%;text-align:start;color:var(--ink);cursor:pointer}button.nu
 .ar.boss{color:#fff;background:linear-gradient(120deg,#6a35f0,#b04bff);padding:26px 12px 10px}
 .ar.loser{background:linear-gradient(120deg,#dbe98a,#aac94e);padding:34px 12px 10px;margin-top:4px}
 .ar.boss .fh,.ar.loser .fh{max-width:62px;max-height:62px}
+.rgns{display:grid;gap:12px}.rgn{padding:14px 16px;border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);color:#fff;background:linear-gradient(120deg,#6a35f0,#b04bff)}.rgn.l{color:#1b1130;background:linear-gradient(120deg,#d8a565,#f0cf8e)}.rgh{display:flex;align-items:center;gap:9px;font:900 19px/1.15 var(--hd)}.rgh svg{width:38px;height:auto;flex:none}.rgn ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}.rgn li>i{display:block;height:11px;margin-top:4px;border:2px solid #1b1130;border-radius:9px;background:linear-gradient(#ffd23f,#ffd23f) right/var(--p) 100% no-repeat,rgb(27 17 48/.28)}.rgn.l li>i{background:linear-gradient(#8a5a2b,#8a5a2b) right/var(--p) 100% no-repeat,rgb(255 255 255/.5)}
+.rgn-n{display:flex;align-items:center;gap:8px;font:800 16px/1.2 var(--hd)}.rgn-n b{flex:1;min-width:0;overflow-wrap:anywhere}.rgn-n small{font:700 14px/1.2 Fredoka,sans-serif;white-space:nowrap}.rgn-n .fh{width:auto;height:auto;max-width:44px;max-height:44px;margin:-6px 0 -4px}.rgn p{margin:11px 0 0;font:600 14px/1.3 Fredoka,sans-serif}
+.pks{display:grid;gap:8px}.pks .sw{min-height:52px;font-size:16px}.pks .sw small{display:block;margin-top:4px;font:500 13px/1.3 Fredoka,sans-serif;color:var(--mute)}.pks.dim{opacity:.45;pointer-events:none}.pcta{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;margin:0 0 12px;border:3px solid var(--line);border-radius:18px;background:#2fd9a0;color:#1b1130;box-shadow:0 5px 0 var(--line);text-align:start;font:900 18px/1.2 var(--hd)}.pcta small{display:block;margin-top:3px;font:600 14px/1.3 Fredoka,sans-serif}.pcta .e{font-size:30px;line-height:1}.phelp{margin:10px 0;padding:12px 14px;border:2.5px dashed var(--line);border-radius:14px;font-size:15px;line-height:1.45}
 .ar.boss em{background:#ffd23f}.ar.loser em{background:#8a5a2b;color:#fff}
 .ar .crown{position:absolute;top:-22px;left:50%;width:42px;height:35px;margin-left:-21px;z-index:1;transform:rotate(-8deg);animation:crownb 1.6s ease-in-out infinite}
 .ar .poop{position:absolute;top:-29px;left:50%;width:42px;height:37px;margin-left:-21px;z-index:1;animation:poopw 1.4s ease-in-out infinite;transform-origin:50% 100%}
@@ -688,7 +746,7 @@ textarea{width:100%;font-size:19px;padding:12px 14px;border:3px solid var(--line
 .rxp{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px 0 8px;border:2.5px solid var(--line);border-radius:999px;background:var(--soft);font:800 15px/1 var(--hd);color:var(--ink);animation:pop .3s cubic-bezier(.3,1.8,.5,1) both}
 .rxp .e{font-size:17px;line-height:1}
 .rxp.mine{background:var(--pink);color:#1b1130;box-shadow:0 3px 0 var(--line)}
-.rxp.mine[data-k=heart],.mp.mine[data-k=heart]{background:#ffd23f;color:#1b1130}   /* לב אדום על ורוד לא רואים */
+.rxp.mine[data-k=heart],.mp.mine[data-k=heart],.rxp.mine[data-k=hmm],.mp.mine[data-k=hmm]{background:#ffd23f;color:#1b1130}   /* לב אדום על ורוד לא רואים */
 .rxp .stack .av{border-width:2px;margin-inline-start:-7px;animation:none}
 .rxp .stack .av:first-child{margin-inline-start:0}
 .rxp:active,.rxadd:active{transform:scale(.9)}
@@ -896,7 +954,7 @@ const BUBBLE = '<svg class="bub" viewBox="0 0 72 64" aria-hidden="true"><path d=
 const SMILE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="13.5" r="8"/><path d="M7.5 16q3 2.6 6 0"/><circle cx="7.8" cy="11.2" r=".9" fill="currentColor" stroke="none"/><circle cx="13.2" cy="11.2" r=".9" fill="currentColor" stroke="none"/><path d="M19.5 1.5v6M16.5 4.5h6"/></svg>';
 const SENDI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>';
 const SKIPI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 9 12l11 8zM4 4h3.4v16H4z" fill="currentColor"/></svg>';
-const RXE = {up:'👍', down:'👎', heart:'❤️'}, RXK = ['up','down','heart'], RXN = {up:'לייק', down:'אנלייק', heart:'לב'};
+const RXE = {up:'👍', down:'👎', heart:'❤️', hmm:'🤔'}, RXK = ['up','down','heart','hmm'], RXN = {up:'לייק', down:'אנלייק', heart:'לב', hmm:'חושב'};
 const letters = s => [...s].map((c,i)=>c===' '?' ':`<span class="l" style="--i:${i}">${esc(c)}</span>`).join('');
 const SPARKS = [[6,18,22,1.6,0],[86,12,18,1.9,.3],[12,70,16,1.4,.6],[88,64,24,2.1,.2],[48,6,14,1.7,.9],[70,84,16,1.5,.5]].map(([x,y,z,t,d])=>`<span class="spk" aria-hidden="true" style="--x:${x}%;--y:${y}%;--z:${z}px;--t:${t}s;--dl:${d}s">✦</span>`).join('');
 const POOP = '<svg class="poop" viewBox="0 0 48 42" aria-hidden="true"><g stroke="#1b1130" stroke-width="3" stroke-linejoin="round"><path d="M8 39q-6-1-6-7t7-7h30q7 1 7 7t-6 7z" fill="#8a5a2b"/><path d="M12 26q-4-1-4-6t6-6h20q6 1 6 6t-4 6z" fill="#9c6833"/><path d="M17 15q-3-1-2-5 1-3 6-4 4-1 4-5 7 3 7 9 0 4-3 5z" fill="#ad773d"/></g><circle cx="19" cy="24" r="3.6" fill="#fff"/><circle cx="29" cy="24" r="3.6" fill="#fff"/><circle cx="19.6" cy="24.6" r="1.6" fill="#1b1130"/><circle cx="28.4" cy="24.6" r="1.6" fill="#1b1130"/><path d="M18 31q6 5 12 0" fill="none" stroke="#1b1130" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -1033,11 +1091,20 @@ const snd = (() => {
     yay(){ [67,71,74,79].forEach((m,i)=>tone(mtof(m), .14, {type:'square', v:.07, at:i * .06})); },
     nope(){ tone(220, .25, {type:'sawtooth', v:.08, to:150}); },
     chomp(){ [0,.13,.26].forEach(at => { noise(.07, {f:500, ft:'lowpass', v:.35, at}); tone(140, .07, {type:'square', v:.1, to:70, at}); }); },
+    fart(){ const L = [[.42,96,58],[.7,118,50],[.26,150,84],[.55,74,104]], [d, f, to] = L[Math.floor(Math.random() * 4)], n = Math.round(d / .045); for (let i = 0; i < n; i++) { const k = i / n, w = (f + (to - f) * k) * (.9 + Math.random() * .22); tone(w, .055, {type:'sawtooth', v:.3 * (1 - k * .45), to:w * .8, lp:520 + Math.random() * 380, at:i * d / n}); noise(.05, {f:300 + Math.random() * 260, q:2.5, v:.2 * (1 - k * .4), at:i * d / n}); } tone(to, .09, {type:'sawtooth', v:.16, to:to * 1.7, lp:600, at:d}); },
     burp(){ tone(95, .45, {type:'sawtooth', v:.22, to:62, vib:28, vd:.15, lp:600, at:.45}); },
     tick(k = 0){ const f = [1150, 820, 1600][k]; noise(.025, {f:5200, ft:'highpass', v:.3}); tone(f, .05, {type:'square', v:k === 2 ? .1 : .055}); },
     buzz(){ tone(98, .75, {type:'sawtooth', v:.2, lp:900}); tone(104, .75, {type:'sawtooth', v:.15, lp:900}); },
     schmaltz(){ goo(); flock(); }, click(){ if (!camBuf) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = camBuf; g.gain.value = 1.25; s.connect(g).connect(fx); s.start(); },
     party(){ pinPlay(); }, tada(){ pinBuf[0] ? pinPlay(0) : SFX.fanfare(); },
+    boom(k = 1){ tone(95 * k, .9, {to:30, v:.5}); noise(.55, {f:700, fto:70, ft:'lowpass', v:.5}); noise(.25, {f:3500, ft:'highpass', v:.12}); },
+    thud(){ tone(70, .28, {to:38, v:.42}); noise(.1, {f:180, ft:'lowpass', v:.35}); },
+    horn(){ [[0,.13],[.17,.13],[.34,.75]].forEach(([at, d]) => [466,470,588].forEach(f => tone(f, d, {type:'sawtooth', v:.07, at, lp:2800}))); },
+    eagle(){ [[0,.7],[.78,.4]].forEach(([at, d]) => { tone(3100, d, {type:'sawtooth', to:1800, vib:74, vd:.05, v:.09, at}); noise(d, {f:3200, q:4, v:.12, at}); }); },
+    slide(up = 1){ tone(up ? 260 : 1500, .55, {to: up ? 1900 : 180, v:.15, type:'triangle'}); },
+    rise(sec = 1){ tone(110, sec, {to:880, v:.1, type:'sawtooth', lp:1800}); noise(sec, {f:300, fto:5000, q:.6, v:.16, atk:sec * .8}); },
+    slam(i = 0){ tone(120 + i * 14, .22, {to:50, v:.35, type:'square', lp:900}); noise(.14, {f:1600, fto:300, v:.3}); tone(520 + i * 60, .16, {to:900 + i * 80, v:.12, type:'square', at:.05}); },
+    crowd(sec = 2.5){ noise(sec, {f:1100, fto:1700, q:.5, v:.2, atk:.35}); for (let i = 0; i < 9; i++) tone(420 + Math.random() * 500, .3 + Math.random() * .4, {to:700 + Math.random() * 700, vib:9, vd:.04, v:.035, at:.1 + Math.random() * sec * .6}); },
     ding(){ tone(1568, .45, {v:.17}); tone(2093, .6, {v:.12, at:.08}); },
     babble(n = 8){ for (let i = 0; i < n; i++) { const f = 170 + Math.random() * 240; tone(f, .09, {type:'sawtooth', v:.09, to:f * (Math.random() < .5 ? .7 : 1.4), lp:1400, at:1 + i * .1}); } }
   };
@@ -1047,6 +1114,10 @@ const snd = (() => {
     set(k, v){ pref[k] = v; ls.set('mmh-snd', pref); if (k === 'music') v ? (ensure(), startMusic()) : stopMusic(); },
     play(name, arg){ if (!pref.sfx || !ensure()) return; try { SFX[name]?.(arg); } catch(e){} },
     duck(sec){ try { duck(sec); } catch(e){} },
+    // פסקול שיושב בקובץ (ההשקה). clip = להביא ולפענח, run = לנגן ולתת שעון שהתמונה הולכת לפיו
+    async clip(url){ try { if (!(pref.music || pref.sfx) || !ensure()) return null; const r = await fetch(url, {credentials:'omit'}); if (!r.ok) return null; const b = await r.arrayBuffer(); return await new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); } catch(e) { return null; } },
+    run(buf){ if (!buf || !ensure() || ctx.state !== 'running') return null; const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime + .06; s.buffer = buf; s.connect(g).connect(out); s.start(t); return {now:() => ctx.currentTime - t - Math.min(.4, ctx.outputLatency || 0), stop(f){ const n = ctx.currentTime; g.gain.setValueAtTime(1, n); g.gain.linearRampToValueAtTime(0, n + f + .02); try { s.stop(n + f + .05); } catch(e){} }}; },
+    hush(on){ if (!ctx) return; const t = ctx.currentTime; mus.gain.cancelScheduledValues(t); mus.gain.setValueAtTime(mus.gain.value, t); mus.gain.linearRampToValueAtTime(on ? 0 : .5, t + (on ? .3 : 1.2)); },
     charge(){
       if (!pref.sfx || !ensure()) return () => {};
       const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
@@ -1091,19 +1162,26 @@ const api = GAS ? {
   mystate: (pid,news,mail) => news == null ? call('mystate', pid) : call('mystate', pid, news, mail),
   nudge: (pid,to,k) => call('nudge', pid, to, k || ''),
   nudged: (pid,from,ts) => call('nudged', pid, from, ts),
-  bye: pid => call('bye', pid),
+  bye: pid => call('bye', pid), pushkey: () => call('pushkey'), pushset: (p,s,o) => call('pushset', p, s, o), pushoff: e => call('pushoff', e), pushtest: (p,e) => call('pushtest', p, e),
   react: (pid,q,k) => call('react', pid, q, k),
   trivia: (pid,sc,c,n) => call('trivia', pid, sc, c, n),
   dvote: (pid,day,c) => call('dailyvote', pid, day, c),
   wish: (pid,t) => call('wish', pid, t),
+  mini: (pid,g,a,b,cid) => call('mini', pid, g, a, b, cid),
+  minivote: (pid,id,c) => call('minivote', pid, id, c),
+  help: (pid,t,cid) => call('help', pid, t, cid),
+  helpset: (pid,id,w) => call('helpset', pid, id, w),
+  star: (pid,q,on) => call('star', pid, q, on),
   claim: (pid,q,on) => call('claim', pid, q, on),
-  skip: (pid,q) => call('skip', pid, q)
+  skip: (pid,q) => call('skip', pid, q),
+  next: (pid,day,q) => call('nextvote', pid, day, q || '')
 } : {
   load: async () => {
     const d = db(), t = dayOf(Date.now()); d.today = t;
     if (!d.daily.some(x => x.d === t)) { const used = d.daily.map(x => x.q);
       const ok = d.questions.filter(q => { const c = NAMES.map(n => d.votes.filter(v => v.q === q.id && v.c === n).length).sort((a,b) => b - a); return c.reduce((a,b) => a + b, 0) >= 5 && c[0] - c[1] <= 1 && !used.includes(q.id); });
       if (ok.length) { d.daily.push({d:t, q:rnd(ok).id}); save(); } }
+    { const t2 = new Date(Date.parse(t + 'T12:00:00Z') + 864e5).toISOString().slice(0,10); if (!d.next || d.next.d !== t2) d.next = {d:t2, o:shuffle(d.questions.map(q => q.id)).slice(0,8)}; }
     return JSON.parse(JSON.stringify(d));
   },
   register: async (f,n,p) => { const d = db(); let pl = d.players.find(x => x.id === f); if (pl) { pl.name = n; if (p) pl.photo = p; } else { pl = {id:f,name:n,photo:p||''}; d.players.push(pl); } save(); return pl; },
@@ -1117,17 +1195,23 @@ const api = GAS ? {
   nudge: async () => { await wait(300); return {ts:Date.now()}; },
   nudged: async () => ({}),
   bye: async () => ({}),
+  next: async (pid,day,q) => { await wait(250); const d = db(); d.nxv ||= {}; if (q) { d.nxv[day + pid] = q; save(); } return {d:day, q:d.nxv[day + pid] || ''}; },
   comment: async (pid,q,t,r) => { await wait(250); const d = db(); d.comments.push({id:uid(), q, p:pid, t, ts:Date.now(), r:r || ''}); save(); return api.comments(q); },
   react: async (pid,q,k) => { await wait(200); const d = db(); d.reactions = d.reactions.filter(r => !(r.q === q && r.p === pid)); if (k) d.reactions.push({q, p:pid, k}); save(); return {reactions: d.reactions.filter(r => r.q === q)}; },
   trivia: async (pid,sc,c,n) => { await wait(250); const d = db(); d.trivia.push({p:pid, s:sc, c, n, ts:Date.now()}); save(); return {trivia: d.trivia}; },
   wish: async (pid,t) => { await wait(250); const d = db(), t0 = dayOf(Date.now()); if (d.wishes.some(w => w.d === t0 && w.p === pid)) throw new Error('כבר איחלת היום'); d.wishes.push({id:uid(), d:t0, p:pid, t, ts:Date.now()}); save(); return {wishes: d.wishes}; },
   skip: async (pid,q) => { await wait(200); const d = db(); d.skips.push({d: ownQ(q) ? 'free' : D.today, p:pid, q, ts:Date.now()}); save(); return {skips:d.skips}; },
+  mini: async (pid,g,a,b,cid) => { await wait(250); const d = db(); (d.mini ||= []).push({id:cid, g, p:pid, a, b, ts:Date.now()}); save(); return {mini:d.mini}; },
+  minivote: async (pid,id,c) => { await wait(250); const d = db(); (d.mv ||= []).push({i:id, p:pid, c, ts:Date.now()}); save(); return {mv:d.mv}; },
+  help: async (pid,t,cid) => { await wait(250); const d = db(); (d.helps ||= []).push({id:cid, p:pid, t, ts:Date.now(), done:0}); save(); return {helps:d.helps}; },
+  helpset: async (pid,id,w) => { await wait(200); const d = db(); d.helps = (d.helps || []).filter(h => !(w === 'del' && h.id === id)).map(h => h.id === id ? {...h, done: w === 'done' ? 1 : 0} : h); save(); return {helps:d.helps}; },
+  star: async (pid,q,on) => { await wait(200); const d = db(); d.stars = (d.stars || []).filter(c => !(c.q === q && c.p === pid)); if (on) d.stars.push({q, p:pid, ts:Date.now()}); save(); return {stars: d.stars}; },
   claim: async (pid,q,on) => { await wait(200); const d = db(); d.claims = d.claims.filter(c => !(c.q === q && c.p === pid)); if (on) d.claims.push({q, p:pid}); save(); return {claims: d.claims}; },
   dvote: async (pid,day,c) => { await wait(250); const d = db(); d.dvotes = d.dvotes.filter(v => !(v.d === day && v.p === pid)); d.dvotes.push({d:day, p:pid, c, ts:Date.now()}); save(); return {dvotes: d.dvotes.filter(v => v.d === day)}; }
 };
 
 /* ===== מצב ===== */
-let D = {players:[],questions:[],votes:[],comments:[],reactions:[],trivia:[],daily:[],dvotes:[],mrx:[],wishes:[],claims:[],skips:[],today:''};
+let D = {players:[],questions:[],votes:[],comments:[],reactions:[],trivia:[],daily:[],dvotes:[],mrx:[],wishes:[],claims:[],skips:[],stars:[],helps:[],mini:[],mv:[],today:''};
 let me = ls.get('mmh-me');
 let S = {view:'title', cur:null, sel:null, order:[], from:'play', fresh:false};
 let busy = false, hold = null, sayTimer = null;
@@ -1142,6 +1226,14 @@ const cmtsOf = qid => D.comments.filter(c => c.q === qid).sort((a,b) => a.ts - b
 const rxOf = qid => D.reactions.filter(r => r.q === qid);
 const myRx = qid => (D.reactions.find(r => r.q === qid && r.p === me) || {}).k || '';
 let DVP = null;   // שינוי דעה שעוד בדרך לשרת
+const mKey = id => 'mini:' + id, miniOf = id => D.mini.find(x => x.id === id), mvOf = id => D.mv.filter(v => v.i === id && player(v.p)), myMv = id => D.mv.find(v => v.i === id && v.p === me);
+const HLP = {};   // סגירה, פתיחה או מחיקה של בקשת עזרה שעוד בדרך לשרת
+const hKey = id => 'help:' + id, helpOf = key => key.startsWith('help:') ? D.helps.find(h => h.id === key.slice(5)) : null;
+const STP = {};   // כוכבים שעוד בדרך לשרת
+const starred = (q, p = me) => D.stars.some(s => s.q === q && s.p === p);
+const STARI = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 2.800l2.850 5.950 6.500.850-4.750 4.550 1.200 6.500L12 17.500l-5.800 3.150 1.200-6.500L2.650 9.600l6.500-.850z"/></svg>';
+const starBtn = q => { const on = starred(q); return `<button class="star ${on ? 'on' : ''}" data-act="star" data-star="${esc(q)}" aria-pressed="${on}" aria-label="${on ? 'להוריד את הכוכב' : 'לסמן בכוכב'}">${STARI}</button>`; };
+const paintStars = q => document.querySelectorAll('[data-star]').forEach(b => { if (q && b.dataset.star !== q) return; const on = starred(b.dataset.star); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'להוריד את הכוכב' : 'לסמן בכוכב'); });
 const CLP = {};   // לקיחת בעלות שעוד בדרך לשרת
 const MXP = {};   // לייקים להודעות שעוד בדרך לשרת
 const withMine = list => { let l = list; for (const m in MXP) { l = l.filter(r => !(r.m === m && r.p === me)); if (MXP[m]) l = l.concat({m, p:me, k:MXP[m]}); } return l; };
@@ -1221,7 +1313,7 @@ function vPlay(){
   const already = votesOf(q.id).map(v=>player(v.p)).filter(Boolean);
   const dots = total <= 24 ? `<span class="dots">${D.questions.map((x,i)=>`<i class="${myVote(x.id)?'d':''}"></i>`).join('').replace(/<i class=""><\/i>/, '<i class="c"></i>')}</span>` : '<span class="dots"></span>';
   return `<section class="card panel"><div class="strip"><span>שאלה ${done+1} מתוך ${total}</span>${dots}${skipHTML(q.id)}</div>
-    <div class="pbody"><div class="who">${authorOf(q)}</div><h2 class="q">${q.text.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ')}</h2>
+    <div class="pbody"><div class="who">${authorOf(q)}${starBtn(q.id)}</div><h2 class="q">${q.text.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ')}</h2>
     ${rxHTML(q.id)}
     <div class="already">${already.length ? `<span class="stack">${already.slice(0,6).map((p,i)=>av(p,28).replace('style="','style="--i:'+i+';')).join('')}</span><span>${already.length === 1 ? 'אחד כבר ענה' : already.length + ' כבר ענו'}. מה הם ענו? תענה ותגלה.</span>` : '<span>עוד אף אחד לא ענה. תהיה הראשון.</span>'}</div></div></section>
   <p class="lbl">נו מי?...</p>
@@ -1258,7 +1350,7 @@ function vReveal(){
   S._seq = {rows: rest.map((r,i)=>({i:rest.length-1-i, at:dRow(i)})), hero:dHero};
   const row = (r, d) => `<li class="row" style="--c:${COL[r.nm]};--d:${d}ms"><div class="rh"><span class="chip"></span><span class="nm">${esc(r.nm)}${mine&&mine.c===r.nm?'<span class="mine-tag">הבחירה שלך</span>':''}</span><b class="cnt">${r.who.length}</b></div>
     <div class="bar"><i style="width:${Math.round(r.who.length/t.top*100)}%"></i></div><div class="voters">${chips(r.who)}</div></li>`;
-  return `<section class="card qmini"><div class="who">${authorOf(q)}</div>${esc(q.text)}${rxHTML(q.id)}</section>
+  return `<section class="card qmini"><div class="who">${authorOf(q)}${starBtn(q.id)}</div>${esc(q.text)}${rxHTML(q.id)}</section>
   ${w.length ? `<section class="stage" style="--c:${w.length === 1 ? COL[w[0].nm] : '#fff'};--d:${dHero}ms">
     <div class="t">${w.length > 1 ? 'תיקו!' : 'החבר׳ה החליטו'}</div><div class="whs ${w.length > 1 ? 'many' : ''}">${w.map((r,i) => { const s = headOf(r.nm); return `<div class="wh" style="--i:${i}">${CROWN}${s ? `<img src="${s}" alt="" draggable="false">` : ''}</div>`; }).join('')}</div>
     <h2>${letters(w.map(r=>r.nm).join(' & '))}</h2>${SPARKS}
@@ -1276,7 +1368,7 @@ function vReveal(){
 
 /* ===== לייק / אנלייק ===== */
 function rxHTML(qid){
-  const rs = rxOf(qid), mine = myRx(qid), seen = !!myVote(qid);
+  const rs = rxOf(qid), mine = myRx(qid), seen = qid.startsWith('mini:') ? !!myMv(qid.slice(5)) : !!myVote(qid);
   const pill = k => {
     const who = rs.filter(r => r.k === k); if (!who.length) return '';   // בלי אפס: אם אין, לא מראים
     const ps = who.map(r => player(r.p)).filter(Boolean);
@@ -1375,11 +1467,13 @@ function mailItems(){
     if (mv) chat(q.id, Math.max(m.start, mv.ts), q.text, 'chat', q.id);
     if (!mv && q.author === me && sa > m.start) out.push({id:'m' + q.id, ic:'🔨', ts:sa, key:'s:' + q.id, go:'play', q:q.id, t:'השאלה שלך הוכרעה', b:q.text, x:'תענה כדי לראות מי ניצח'});
     if (q.author === me) { const rs = rxOf(q.id).filter(r => r.p !== me && r.ts > m.start); if (rs.length) out.push({id:'l' + q.id, ic:RXE[rs.sort((a,b) => b.ts - a.ts)[0].k], ts:rs[0].ts, key:'x:' + q.id, go: mv ? 'q' : 'play', q:q.id, t:'תגובות לשאלה שלך', b:q.text, x:likes(rs)}); }
+    if (q.author === me) { const rs = D.stars.filter(s => s.q === q.id && s.p !== me && player(s.p) && s.ts > m.start).sort((a,b) => b.ts - a.ts), nm = rs.map(s => player(s.p).name);
+      if (rs.length) out.push({id:'z' + q.id, ic:'⭐', ts:rs[0].ts, key:'z:' + q.id, go: mv ? 'q' : 'play', q:q.id, who: rs.length === 1 ? rs[0].p : '', t: rs.length === 1 ? `${nm[0]} סימן את השאלה שלך בכוכב` : `${nm.slice(0,-1).join(', ')} ו${nm[nm.length-1]} סימנו את השאלה שלך בכוכב`, b:q.text}); }
   });
   D.daily.forEach(x => { const mv = myVote(x.q), q = qById(x.q); if (!q) return;
     if (mv) chat(dKey(x.d), Math.max(m.start, mv.ts), `דיון יומי: ${q.text}`, 'day', x.d);
     const ten = x.d === D.today && x.d === dayOf(Date.now()) ? tenAM() : 0;
-    if (ten && Math.max(ten, x.ts) > m.start) out.push({id:'d' + x.d, ic:'🗣️', ts:Math.max(ten, x.ts), key:'d:' + x.d, go:'day', q:x.d, t:'דיון יומי חדש', b: mv ? q.text : 'בואו נדבר על זה'});
+    if (ten && Math.max(ten, x.ts) > m.start) out.push({id:'d' + x.d, ic:'🗣️', ts:Math.max(ten, x.ts), key:'d:' + x.d, go:'day', q:x.d, t:'עלה הדיון היומי של היום', b:q.text, x:byLine(x, 1)});
   });
   // כל בוקר ב-10:00: תזכורת לאיחול היומי, עד שמאחלים. ב-18:00 מי שעוד לא איחל מקבל עוד אחת, והבוקר נשארת
   { const now = D.today === dayOf(Date.now()), ten = now ? tenAM() : 0, eve = now ? tenAM(18) : 0;
@@ -1395,8 +1489,18 @@ function mailItems(){
   let rec = null; D.trivia.filter(r => !r._tmp && player(r.p)).sort((a,b) => a.ts - b.ts).forEach(r => {
     if (rec && r.s > rec.s && r.p !== me && r.ts > m.start) out.push({id:'t' + r.ts, ic:'🧠', ts:r.ts, key:'t', go:'trivia', q:'', t:`${player(r.p).name} שבר את שיא הטריוויה!`, b:`${r.s} נקודות`, x:`השיא הקודם: ${rec.s}, ${rec.p === me ? 'שלך' : player(rec.p).name}`});
     if (!rec || r.s > rec.s) rec = r; });
+  // מיני גיימז: מי הוסיף שאלות (הודעה אחת לכל אחד ביום), הצ׳ט, והתגובות למה שאני הוספתי
+  { const g = {}; D.mini.forEach(x => { if (x._tmp || !player(x.p) || !MG[x.g]) return;
+      if (x.p !== me && x.ts > m.start) (g[x.g + x.p + dayOf(x.ts)] ||= []).push(x);
+      const mv = myMv(x.id); if (mv) chat(mKey(x.id), Math.max(m.start, mv.ts), mTitle(x), 'minic', x.id);
+      if (x.p === me) { const rs = rxOf(mKey(x.id)).filter(r => r.p !== me && r.ts > m.start).sort((a,b) => b.ts - a.ts); if (rs.length) out.push({id:'l' + x.id, ic:RXE[rs[0].k], ts:rs[0].ts, key:'x:' + mKey(x.id), go:'mini', q:x.id, t:`תגובות למה שהוספת ל${MG[x.g].t}`, b:mTitle(x), x:likes(rs)}); } });
+    for (const k in g) { const l = g[k], x = l[0]; out.push({id:'g' + k, ic:MG[x.g].e, ts:Math.max(...l.map(y => y.ts)), key:'g:' + x.g, go:'mg', q:x.g, who:x.p, t:`${player(x.p).name} הוסיף ${l.length === 1 ? 'שאלה' : l.length + ' שאלות'} ל${MG[x.g].t}`, b:'קדימה, תענה'}); } }
+  // עזרה מהחבר׳ה: מישהו צריך עצה, וההודעות בצ׳ט של כל בקשה
+  D.helps.forEach(h => { if (h._tmp || !player(h.p)) return;
+    if (h.p !== me && h.ts > m.start) out.push({id:'h' + h.id, ic:'🙏', ts:h.ts, key:'h:' + h.id, go:'help', q:h.id, who:h.p, t:`${player(h.p).name} צריך עצה`, b:h.t});
+    chat(hKey(h.id), m.start, `${h.p === me ? 'העזרה שביקשת' : `עזרה ל${player(h.p).name}`}: ${h.t}`, 'help', h.id); });
   // תגובות ולייקים להודעות שלי
-  const place = key => key.startsWith('daily:') ? {go:'day', q:key.slice(6)} : {go:'chat', q:key};
+  const place = key => key.startsWith('mini:') ? {go:'minic', q:key.slice(5)} : key.startsWith('help:') ? {go:'help', q:key.slice(5)} : key.startsWith('daily:') ? {go:'day', q:key.slice(6)} : {go:'chat', q:key};
   D.comments.forEach(c => { if (!c._tmp && c.p !== me && c.ts > m.start && toMe(c)) out.push({id:'r' + c.id, ic:'↩️', ts:c.ts, key:c.q, ...place(c.q), m:c.id, t:`${player(c.p)?.name || c.p} הגיב לך`, b:c.t, x:`על: ${msg[c.r].t}`}); });
   { const g = {}; D.mrx.forEach(r => { const c = msg[r.m]; if (c && c.p === me && r.p !== me && r.ts > m.start) (g[r.m] ||= []).push(r); });
     for (const id in g) { const rs = g[id].sort((a,b) => b.ts - a.ts), c = msg[id]; out.push({id:'k' + id, ic:RXE[rs[0].k], ts:rs[0].ts, key:c.q, ...place(c.q), m:id, t:'תגובות להודעה שלך', b:c.t, x:likes(rs)}); } }
@@ -1408,14 +1512,17 @@ function markSeen(){
   if (!me || !loaded) return;
   const onScr = q => { const e = $(q); return !!e && e.getBoundingClientRect().top < innerHeight - 120; }, dl = S.view === 'daily' && !S.day;
   if (S.chat && $('#chat') && (!dl || onScr('#chat'))) { const ids = new Set(cmtsOf(S.chat).map(c => c.id)); let t = 0; cmtsOf(S.chat).forEach(c => { if (!c._tmp && c.ts > t) t = c.ts; }); D.mrx.forEach(r => { if (ids.has(r.m) && r.ts > t) t = r.ts; }); readKey(S.chat, t); }
-  if (S.view === 'reveal') { readKey('s:' + S.cur, settledAt(votesOf(S.cur).filter(v => !v._tmp && player(v.p)))); readKey('x:' + S.cur, Math.max(0, ...rxOf(S.cur).map(r => r.ts || 0))); }
+  if (S.view === 'reveal') { readKey('s:' + S.cur, settledAt(votesOf(S.cur).filter(v => !v._tmp && player(v.p)))); readKey('x:' + S.cur, Math.max(0, ...rxOf(S.cur).map(r => r.ts || 0))); readKey('z:' + S.cur, Math.max(0, ...D.stars.filter(s => s.q === S.cur).map(s => s.ts || 0))); }
+  if (S.view === 'mg' && S.mres && S.mc) readKey('x:' + mKey(S.mc), Math.max(0, ...rxOf(mKey(S.mc)).map(r => r.ts || 0)));
+  { const h = S.chat && helpOf(S.chat); if (h) readKey('h:' + h.id, h.ts); }
   if (dl && onScr('#disc')) readKey('d:' + D.today, (dOf(D.today)?.ts || 0) + 864e5);
   if (dl) { readKey('v:' + D.today, Math.max(0, ...D.wishes.filter(w => w.d === D.today && !w._tmp).map(w => w.ts || 0))); readKey('w:' + D.today, Date.now()); const w = myWish(); if (w) readKey('i:' + w.id, Math.max(0, ...D.mrx.filter(r => r.m === w.id).map(r => r.ts || 0))); }
   if (S.view === 'trivia' && TR.phase !== 'go') readKey('t', Math.max(0, ...D.trivia.map(r => r.ts || 0)));
 }
+let FNEW = 0;   // החדשה האחרונה שכבר השמיעה פלוץ
 function paintMail(){
   const b = $('#mailBtn .mbadge'); if (!b || !me || !player(me) || !loaded || S.view === 'title') return;
-  const n = mailItems().filter(e => e.un).length;
+  const un = mailItems().filter(e => e.un), n = un.length, top = Math.max(0, ...un.map(e => e.ts)); if (FNEW && top > FNEW && Date.now() - top < 12e4 && push.st.fart && !document.hidden && !$('#show')) snd.play('fart'); FNEW = Math.max(FNEW, top, 1);
   b.hidden = !n; b.textContent = n > 99 ? '99+' : n; $('#mailBtn').setAttribute('aria-label', n ? `חדשות, ${n} חדשות` : 'חדשות'); $('#mailBtn').classList.toggle('has', !!n);
 }
 /* הודעה נחשבת נקראה רק כשהיא הייתה מול העיניים. כל הודעה נשמרת לבד (rd['#מזהה']), וכשכל מה שישן יותר כבר נקרא מקדמים את seen ומנקים */
@@ -1453,7 +1560,7 @@ function mailPop(){
 }
 // מתחת לשאלה האחרונה שהוכרעה: קיצור לרשימה המלאה, אותה רשימה כמו בסטטיסטיקות
 const decBtn = () => { const n = computeStats().sList.length; return n ? `<button class="more" data-act="qlist" data-k="s">לכל השאלות שהוכרעו (${n}) ←</button>` : ''; };
-const galaPin = () => D.today >= AGAIN.day && VER === AGAIN.v ? `<button class="vpin" data-act="news"><span class="e" aria-hidden="true">🎉</span><span class="tx"><b>התחילה גרסה 7!</b><small>לחצו לראות מה חדש, ומה גרסה 6 הביאה לשולחן</small></span><i aria-hidden="true">←</i></button>` : '';
+const galaPin = () => VER === PINV ? `<button class="vpin" data-act="news"><span class="e" aria-hidden="true">🎉</span><span class="tx"><b>התחילה גרסה ${VER}!</b><small>לחצו לראות מה חדש, ומה גרסה ${VER - 1} הביאה לשולחן</small></span><i aria-hidden="true">←</i></button>` : '';
 const mailList = () => galaPin() + mailRows();
 const mailRows = () => { const all = mailItems(), last = all.reduce((n, e, i) => e.un ? i + 1 : n, 0);   // כל מה שלא נקרא תמיד מוצג, גם אם זה יותר מהרגיל
   NLIM = Math.max(NLIM, last); NMAX = all.length ? all[0].ts : 0; const l = all.slice(0, NLIM), rest = all.length - l.length, dec = l.findIndex(e => e.key === 's:' + e.q && e.go === 'q'); return l.length ? `<ul class="mlist">${l.map((e,i) => `<li style="--d:${Math.min(i % 40,12) * 35}ms"><button class="${e.un ? 'un' : NVIS[e.id] ? 'nw' + (Date.now() - NVIS[e.id].at < 700 ? ' bye' : '') : ''}" data-act="nopen" data-nid="${esc(e.id)}" data-go="${e.go}" data-q="${esc(e.q)}" ${e.m ? `data-m="${esc(e.m)}"` : ''}>${e.who ? `<span class="e who" aria-hidden="true">${av(player(e.who), 42)}<i>${e.ic}</i></span>` : `<span class="e" aria-hidden="true">${e.ic}</span>`}<span class="tx"><b>${esc(e.t)}</b><span>${esc(e.b)}</span>${e.x ? `<small>${esc(e.x)}</small>` : ''}</span><time>${hhmm(e.ts)}</time></button>${i === dec ? decBtn() : ''}</li>`).join('')}</ul>${rest ? `<button class="more nmore" data-act="nmore">הצג עוד (${rest})</button>` : ''}` : `<div class="card mnone"><b>אין חדשות</b><p>כששאלה שענית עליה תוכרע, או שמישהו יכתוב בצ׳ט שלה, זה יופיע כאן.</p></div>`; };
@@ -1587,11 +1694,11 @@ function putChat(q, r, drop){
   if (r.mrx) D.mrx = withMine(D.mrx.filter(x => !gone.has(x.m)).concat(r.mrx));
 }
 function openChat(qid){
-  const q = qById(qid); if (!q) return;
+  const h = helpOf(qid), mi = qid.startsWith('mini:') && miniOf(qid.slice(5)), q = h ? {text:h.t} : mi ? {text:mTitle(mi)} : qById(qid); if (!q) return;
   S.chat = qid; S.rep = S.mop = null; snd.play('pop', 4);
-  sheet(`<div class="sh-h">${BUBBLE}<div style="flex:1"><h3>תיבת ההערות</h3><p class="cq">${esc(q.text)}</p></div>${X}</div>
+  sheet(`<div class="sh-h">${BUBBLE}<div style="flex:1"><h3>${h ? (h.p === me ? 'מה החבר׳ה אומרים' : `לעזור ל${nameOf(player(h.p))}`) : 'תיבת ההערות'}</h3><p class="cq">${esc(q.text)}</p></div>${X}</div>
     <div class="chat" id="chat">${chatList(qid)}</div>
-    <div id="crep"></div><div class="cin"><textarea id="ct" rows="1" maxlength="300" placeholder="ישך משהו להגיד על זה?" enterkeyhint="send"></textarea><button class="send" data-act="csend" aria-label="לשלוח">${SENDI}</button></div>`);
+    <div id="crep"></div><div class="cin"><textarea id="ct" rows="1" maxlength="300" placeholder="${h ? 'תן עצה' : 'ישך משהו להגיד על זה?'}" enterkeyhint="send"></textarea><button class="send" data-act="csend" aria-label="לשלוח">${SENDI}</button></div>`);
   paintChat(true);
 }
 
@@ -1620,7 +1727,7 @@ function trBoard(){
 function boardHTML(){
   const b = trBoard(); if (!b.length) return '';
   return `<p class="lbl">שיאי החבר׳ה</p><ol class="lb">${b.map((x,i) => { const p = player(x.p);
-    return `<li class="${i === 0 ? 'first' : ''} ${x.p === me ? 'me' : ''}" style="--d:${i * 50}ms"><span class="rk">${i === 0 ? CROWN : i + 1}</span>${av(p, 36)}<span class="nm">${nameOf(p)}<small>${x.c} מתוך ${x.n} נכון · ${x.g === 1 ? 'משחק אחד' : x.g + ' משחקים'}</small></span><b>${x.s}</b></li>`; }).join('')}</ol>`;
+    return `<li class="${i === 0 ? 'first' : ''} ${x.p === me ? 'me' : ''}" style="--d:${i * 50}ms"><span class="rk">${i === 0 ? CROWN : i + 1}</span>${av(p, 36)}<span class="nm">${nameOf(p)}<small>${x.c} מתוך ${x.n} נכון</small></span><b>${x.s}</b></li>`; }).join('')}</ol>`;
 }
 const trLine = r => r === 1 ? 'אתה מכיר אותם יותר מדי. מפחיד.' : r >= .8 ? 'חבר אמיתי. או סטוקר.' : r >= .5 ? 'בסדר, אתה מכיר אותם בערך.' : r >= .3 ? 'אתה בכלל בקבוצה הזאת?' : 'מי אתה? מאיפה הגעת?';
 const tileImg = nm => TR.heads?.[nm] ? `<img class="hd" src="${TR.heads[nm]}" alt="" draggable="false">` : '';
@@ -1628,13 +1735,14 @@ const tileImg = nm => TR.heads?.[nm] ? `<img class="hd" src="${TR.heads[nm]}" al
 function vTrivia(){
   if (TR.phase === 'intro') {
     const n = Math.min(TRN, trPool().length), best = trBest(me);
-    return `<section class="card trintro"><div class="trlogo">${letters('טריוויה')}</div><span class="trsub">בוא נראה כמה אתה מכיר תחבר׳ה</span>
+    if (S.gt === 'stat') return mgHead('trivia') + trStats();
+    return `${mgHead('trivia')}<section class="card trintro"><div class="trlogo">${letters('טריוויה')}</div><span class="trsub">בוא נראה כמה אתה מכיר תחבר׳ה</span>
       <div class="rules"><div style="--i:0"><span>👀</span>3 שניות לקרוא את השאלה</div><div style="--i:1"><span>⏱️</span>10 שניות לנחש מה אחד מהחבר׳ה ענה עליה</div><div style="--i:2"><span>⚡</span>ככה שעונים יותר מהר, ככה יותר נקודות</div></div>
       ${n < 3 ? `<p class="warn" style="margin:16px 0 0">צריך עוד כמה שאלות שענית עליהן יחד עם החבר׳ה. לך תענה קצת ותחזור.</p>` : `<p class="trmeta">${n} סיבובים${best ? ` · השיא שלך: <b>${best}</b>` : ''}</p>`}</section>${boardHTML()}`;
   }
   if (TR.phase === 'end') {
     const N = TR.rounds.length;
-    return `<section class="card trend"><div class="trlogo sm">${letters('טריוויה')}</div>${TR.record ? '<br><span class="rec">שיא אישי חדש! 🏆</span>' : ''}
+    return `${mgHead('trivia')}<section class="card trend"><div class="trlogo sm">${letters('טריוויה')}</div>${TR.record ? '<br><span class="rec">שיא אישי חדש! 🏆</span>' : ''}
       <div class="big"><b data-count="${TR.score}">${TR.score}</b><span>נקודות</span></div>
       <p class="trline">${TR.ok} מתוך ${N} נכון. ${esc(trLine(TR.ok / N))}</p></section>
       <p class="lbl">איך הלך</p><ul class="recap">${TR.ans.map((a,i) => { const q = qById(a.q), x = player(a.x);
@@ -1757,14 +1865,14 @@ function archHTML(){
     const t = tally(q.id), m = myVote(q.id);
     return `<li><button class="card" data-act="open" data-q="${esc(q.id)}"><span>${mark(q.text, ws)}</span>
       <span class="dist">${t.rows.filter(r=>r.who.length).map(r=>`<i style="--c:${COL[r.nm]};flex:${r.who.length}"></i>`).join('')}</span>
-      <small><span>${t.winners.length>1?'תיקו':'ניצח'}: ${t.winners.map(r=>esc(r.nm)).join(' & ')}</span><span>ענית: ${esc(m.c)}${t.winners.some(w=>w.nm===m.c)?' ✓':''}</span><span>${t.vs.length === 1 ? 'הצבעה אחת' : t.vs.length + ' הצבעות'}</span>${miniCounts(q.id)}</small></button></li>`;
+      <small><span>${t.winners.length>1?'תיקו':'ניצח'}: ${t.winners.map(r=>esc(r.nm)).join(' & ')}</span><span>ענית: ${esc(m.c)}${t.winners.some(w=>w.nm===m.c)?' ✓':''}</span><span>${t.vs.length === 1 ? 'הצבעה אחת' : t.vs.length + ' הצבעות'}</span>${miniCounts(q.id)}${starred(q.id) ? '<span class="sm" aria-label="סימנת בכוכב">⭐</span>' : ''}</small></button></li>`;
   }).join('')}</ul>${more}`;
 }
-const paintArch = () => { const el = $('#alist'); if (el) { morph(el, archHTML()); $('#aqx').hidden = !AQ; } };
+const paintArch = () => { const el = $('#alist'); if (el) { morph(el, archHTML()); $('#aqx').hidden = !AQ; if ($('#stbar')) morph($('#stbar'), starBar()); } };
 function vArchive(){
-  if (!D.questions.some(q => myVote(q.id))) return `<section class="empty"><h2>עוד לא ענית על כלום</h2><p>השאלות שתענה עליהן יחכו לך כאן.</p></section>`;
+  if (!D.questions.some(q => myVote(q.id))) return `${D.stars.length ? starBar() : ''}<section class="empty"><h2>עוד לא ענית על כלום</h2><p>השאלות שתענה עליהן יחכו לך כאן.</p></section>`;
   return `<div class="srch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-    <input id="aq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="חיפוש שאלה" aria-label="חיפוש בשאלות שענית עליהן" value="${esc(AQ)}"><button id="aqx" data-act="aqx" aria-label="לנקות את החיפוש" ${AQ ? '' : 'hidden'}>×</button></div><div id="alist">${archHTML()}</div>`;
+    <input id="aq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="חיפוש שאלה" aria-label="חיפוש בשאלות שענית עליהן" value="${esc(AQ)}"><button id="aqx" data-act="aqx" aria-label="לנקות את החיפוש" ${AQ ? '' : 'hidden'}>×</button></div><div id="stbar">${starBar()}</div><div id="alist">${archHTML()}</div>`;
 }
 
 /* ===== דיון יומי: בואו נדבר על זה ===== */
@@ -1797,8 +1905,29 @@ function dMindHTML(d){
     ? `<div class="dmini">${NAMES.map(n => `<button data-act="dset" data-n="${esc(n)}" aria-pressed="${n === d.mine.b}" style="--c:${COL[n]}">${esc(n)}</button>`).join('')}</div><p class="note">אפשר לשנות עד חצות. ההצבעה המקורית והסטטיסטיקות לא זזות.</p>`
     : `<button class="btn" data-act="dmind"><span>שיניתי את דעתי</span></button>`}</div>`;
 }
+/* ===== הדיון של מחר: כל אחד שם פתק בכובע, ובחצות שולפים אחד. סודי עד אז ===== */
+let nextpickN = 0, NX = {};            // הפתק שלי: {d, p, q}
+const byNames = x => (x.by || []).map(n => player(n)).filter(Boolean);
+const byLine = (x, plain) => !x || !x.by ? '' : byNames(x).length ? `הצביעו לה: ${byNames(x).map(p => plain ? p.name : nameOf(p)).join(', ')}` : 'נבחרה ברנדום';
+const byHTML = x => !x || !x.by ? '' : `<p class="byl">🎩 ${byNames(x).map(p => av(p, 24)).join('')}<span>${byLine(x)}</span></p>`;
+const HAT = '<svg viewBox="0 0 120 92" aria-hidden="true" stroke="#1b1130" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g class="slip"><path d="M46 2h28v26H46z" fill="#fff"/><path d="M53 11h14M53 19h9" fill="none" stroke-width="3.5"/></g><path d="M26 30h68l-7 46H33z" fill="#3a2478"/><path d="M31 56h58l-2.400 13H33.400z" fill="#ff4f8b"/><ellipse cx="60" cy="78" rx="55" ry="10" fill="#3a2478"/><path d="M26 30q34 10 68 0-34-9-68 0z" fill="#1b1130"/></svg>';
+const nextOn = () => { const n = D.next; return n && n.d > D.today && n.o.map(qById).filter(Boolean).length > 1 ? n : null; };
+const nextMine = () => { const n = nextOn(), k = NX.p === me ? NX : ls.get('mmh-next') || {}; return n && k.d === n.d && k.p === me ? k.q : ''; };
+function nextBody(){
+  const n = nextOn(); if (!n) return ''; const m = nextMine(), row = (id, t) => `<button class="nxq ${m === id ? 'on' : ''}" role="radio" aria-checked="${m === id}" data-act="nextpick" data-q="${esc(id)}"><i aria-hidden="true"></i><span>${t}</span></button>`;
+  return `<div class="nxh"><div class="hat ${m ? 'in' : ''}">${HAT}</div><div><h3>הדיון של מחר</h3><p>${m ? 'הפתק שלך בכובע. אפשר להחליף עד חצות.' : 'בוחרים שאלה ושמים פתק בכובע. בחצות שולפים אחד.'}</p></div></div>
+    <div class="nxl" role="radiogroup" aria-label="השאלות של מחר">${n.o.map(qById).filter(Boolean).map(q => row(q.id, esc(q.text))).join('')}${row('random', '🎲 רנדום')}</div>
+    <p class="note">הכול סודי עד ההגרלה. מי שלא בחר, הפתק שלו הולך על רנדום.</p>`;
+}
+const nextHTML = () => nextOn() ? `<section class="card dcard nxt" id="dnext">${nextBody()}</section>` : '';
+let nxAsk = '';
+async function pullNext(){      // הטלפון שכח, או שבחרתי ממכשיר אחר
+  const n = nextOn(), k = n && n.d + me; if (!n || nxAsk === k) return; nxAsk = k; const id = me;
+  try { const r = await api.next(id, n.d); if (me !== id) return; NX = {d:r.d, p:id, q:r.q}; ls.set('mmh-next', NX); if ($('#dnext')) morph($('#dnext'), nextBody()); } catch(e) { nxAsk = ''; }
+}
 function paintDaily(){
-  paintWishes(); { const j = $('#djump'); if (j) morph(j, jumpHTML()); }
+  paintWishes(); { const x = $('#dnext'); if (x && nextOn()) morph(x, nextBody()); }
+  { const j = $('#djump'); if (j) morph(j, jumpHTML()); }
   const day = dNow(), d = day && dState(day); if (!d || !$('#dbal')) return;
   morph($('#dbal'), dBalHTML(d)); morph($('#dmind'), dMindHTML(d));
 }
@@ -1822,19 +1951,152 @@ let dScr = 0;
 addEventListener('scroll', () => { if (S.view !== 'daily' || dScr) return; dScr = setTimeout(() => { dScr = 0; if (S.view !== 'daily') return; markSeen(); paintMail(); dailyMain(); const j = $('#djump'); if (j) morph(j, jumpHTML()); }, 250); }, {passive:true});
 function vDaily(){
   const day = dNow(), today = day === D.today, d = dState(day);
-  const head = `${today ? `<button class="djump" id="djump" data-act="djump">${jumpHTML()}</button>${wishCard()}` : ''}<section class="card dhead" id="disc"><div class="trlogo">${letters('בואו נדבר על זה')}</div><span class="trsub">דיון יומי · ${day ? `${esc(dayName(day))} ${dayShort(day)}` : ''}</span>${today ? '' : '<p>הדיון הזה נגמר. אפשר רק לקרוא.</p>'}</section>`;
-  if (!d) return `${head}<section class="card dcard"><h3>אין על מה לריב היום</h3><p style="margin:0;font-weight:600">צריך שאלה שלפחות שלושה ענו עליה ויצאה צמודה.</p></section>${dHistHTML()}`;
+  const head = `${today ? `<button class="djump" id="djump" data-act="djump">${jumpHTML()}</button>${wishCard()}` : ''}<section class="card dhead" id="disc"><div class="trlogo">${letters('בואו נדבר על זה')}</div><span class="trsub">דיון יומי · ${day ? `${esc(dayName(day))} ${dayShort(day)}` : ''}</span>${today ? (nextOn() ? '<button class="more nxj" data-act="nxjump">🎩 לבחור את הדיון של מחר ↓</button>' : '') : '<p>הדיון הזה נגמר. אפשר רק לקרוא.</p>'}</section>`;
+  if (!d) return `${head}<section class="card dcard"><h3>אין על מה לריב היום</h3><p style="margin:0;font-weight:600">צריך שאלה שלפחות שלושה ענו עליה ויצאה צמודה.</p></section>${nextHTML()}${dHistHTML()}`;
   const q = d.q;
-  if (!myVote(q.id)) return `${head}<section class="card panel dq"><div class="strip"><span>השאלה של היום</span></div><div class="pbody"><div class="who">${authorOf(q)}</div><h2 class="q">${esc(q.text)}</h2></div></section>
+  if (!myVote(q.id)) return `${head}<section class="card panel dq"><div class="strip"><span>השאלה של היום</span></div><div class="pbody"><div class="who">${authorOf(q)}${starBtn(q.id)}</div><h2 class="q">${esc(q.text)}</h2>${byHTML(dOf(day))}</div></section>
     <p class="lbl">קודם עונים, אחר כך מדברים</p>
     <div class="tiles ${S.sel ? 'picked' : ''}" role="group" aria-label="תשובות">${S.order.map((nm,i) => `<button class="tile ${S.sel === nm ? 'on' : ''}" data-act="pick" data-i="${i}" data-n="${esc(nm)}" aria-pressed="${S.sel === nm}" style="--c:${COL[nm]};--d:${i*40}ms">${hd(nm)}${esc(nm)}${OK}</button>`).join('')}</div>
-    <p class="hint">${S.sel ? 'להחזיק את הכפתור למטה עד שהוא מתמלא.' : 'זאת הצבעה רגילה, והיא נספרת בשאלה המקורית.'}</p>${dHistHTML()}`;
-  return `${head}<section class="card panel dq"><div class="strip"><span>${today ? 'השאלה של היום' : 'השאלה של אותו יום'}</span></div><div class="pbody"><div class="who">${authorOf(q)}</div><h2 class="q">${esc(q.text)}</h2></div></section>
+    <p class="hint">${S.sel ? 'להחזיק את הכפתור למטה עד שהוא מתמלא.' : 'זאת הצבעה רגילה, והיא נספרת בשאלה המקורית.'}</p>${nextHTML()}${dHistHTML()}`;
+  return `${head}<section class="card panel dq"><div class="strip"><span>${today ? 'השאלה של היום' : 'השאלה של אותו יום'}</span></div><div class="pbody"><div class="who">${authorOf(q)}${starBtn(q.id)}</div><h2 class="q">${esc(q.text)}</h2>${byHTML(dOf(day))}</div></section>
     <section class="card dcard" id="dbal">${dBalHTML(d)}</section>
     <section class="card dcard" id="dchat"><h3>הדיון</h3><div class="chat" id="chat">${chatList(dKey(day))}</div>
       ${today ? `<div id="crep"></div><div class="cin"><textarea id="ct" rows="1" maxlength="300" placeholder="נו, תסביר את עצמך" enterkeyhint="send"></textarea><button class="send" data-act="csend" aria-label="לשלוח">${SENDI}</button></div>` : ''}<div id="dmind">${dMindHTML(d)}</div></section>
-    ${today ? dHistHTML() : ''}`;
+    ${today ? nextHTML() + dHistHTML() : ''}`;
 }
+
+/* ===== מיני גיימז: טריוויה, כן ולא, מתמעדיף. לכל משחק נתונים משלו, והסטטיסטיקה הראשית לא יודעת עליהם ===== */
+const MG = {
+  yn:{t:'כן ולא', e:'👍', s:'שאלה אחת, שתי תשובות, אפס תירוצים', o:['y','n'], nm:{y:'כן', n:'לא'}, em:{y:'👍', n:'👎'}, c:{y:'#2fd9a0', n:'#ff6a5a'}},
+  wr:{t:'מתמעדיף', e:'⚖️', s:'קדימה תבחר', o:['a','b'], c:{a:'#5b86ff', b:'#ff9a2e'}}
+};
+const MSK = {};   // דילגתי: עובר לסוף התור עד שיוצאים מהמשחק
+const mTitle = x => x.g === 'wr' ? `${x.a} או ${x.b}` : x.a, mOpt = (x, k) => x.g === 'wr' ? x[k] : MG.yn.nm[k];
+const mPend = g => D.mini.filter(x => x.g === g && player(x.p) && !myMv(x.id)).sort((a,b) => (MSK[a.id] || 0) - (MSK[b.id] || 0) || a.ts - b.ts);
+const mDone = g => D.mini.filter(x => x.g === g && myMv(x.id)).sort((a,b) => myMv(b.id).ts - myMv(a.id).ts);
+function mSplit(x){
+  const vs = mvOf(x.id), [o1, o2] = MG[x.g].o, A = vs.filter(v => v.c === o1), B = vs.filter(v => v.c === o2), n = vs.length, my = vs.find(v => v.p === me)?.c;
+  return {n, w:{[o1]:A.map(v => player(v.p)), [o2]:B.map(v => player(v.p))}, d:Math.abs(A.length - B.length), top: A.length === B.length ? '' : A.length > B.length ? o1 : o2, my, mine: my ? (my === o1 ? A : B).length : 0};
+}
+function mgOpen(g, id, from){
+  trAbort(); if (g === 'trivia') { S = {...S, view:'trivia', gt:'play', from:'play'}; render(); return; }
+  const seen = id && !!myMv(id); S = {...S, view:'mg', g, gt:'play', mc:id || null, mres:seen, mfrom: seen ? from || '' : '', from:'play', fresh:false}; render();
+}
+const mgHead = g => { const n = g === 'trivia' ? 0 : mPend(g).length, t = (v, l) => `<button data-act="mtab" data-v="${v}" aria-pressed="${(S.gt || 'play') === v}">${l}</button>`;
+  return `<div class="mgh"><button class="mgb" data-act="tab" data-v="mini" aria-label="חזרה למיני גיימז"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="seg" role="group" aria-label="${g === 'trivia' ? 'טריוויה' : MG[g].t}">${t('play', `לשחק${n ? ` (${n})` : ''}`)}${g === 'trivia' ? '' : t('old', 'שענית')}${t('stat', 'נתונים')}</div></div>`; };
+const MART = {
+  trivia:'<svg viewBox="0 0 96 96" aria-hidden="true" stroke="#1b1130" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="48" cy="52" r="34" fill="#fff"/><path d="M48 52V30M48 52l14 9" fill="none"/><path d="M40 8h16M48 8v9M77 21l6 6" fill="none"/><circle cx="48" cy="52" r="4" fill="#ff4f8b"/></svg>',
+  yn:'<svg viewBox="0 0 96 96" aria-hidden="true" stroke="#1b1130" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="20" width="46" height="46" rx="13" fill="#2fd9a0" transform="rotate(-9 28 43)"/><rect x="45" y="32" width="46" height="46" rx="13" fill="#ff6a5a" transform="rotate(8 68 55)"/><path d="M17 45l8 8 15-19M59 46l17 17M77 45L59 64" fill="none" stroke-width="7"/></svg>',
+  wr:'<svg viewBox="0 0 96 96" aria-hidden="true" stroke="#1b1130" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M48 86V48M48 48L22 26M48 48l26-22" fill="none" stroke-width="15"/><path d="M48 86V48M48 48L22 26M48 48l26-22" fill="none" stroke="#fff" stroke-width="6"/><circle cx="19" cy="23" r="15" fill="#5b86ff"/><circle cx="77" cy="23" r="15" fill="#ff9a2e"/></svg>'};
+function vMini(){
+  const card = (g, t, s, c, n, x) => `<button class="card mgc" data-act="mgo" data-g="${g}" style="--c:${c}"><span class="art">${MART[g]}</span><span class="tx"><b>${t}</b><span>${s}</span><small>${x}</small></span>${n ? `<i class="n">${n}</i>` : ''}</button>`;
+  const best = trBest(me), line = g => { const p = mPend(g).length, d = D.mini.filter(x => x.g === g).length; return p ? (p === 1 ? 'שאלה אחת מחכה לך' : `${p} שאלות מחכות לך`) : d ? 'ענית על הכול. תוסיף עוד' : 'עוד ריק. תהיה הראשון שמוסיף'; };
+  return `<section class="card dcard dhead"><h2 class="trlogo">${letters('מיני גיימז')}</h2><span class="trsub">למי שהשאלות לא מספיקות לו</span></section>
+    <div class="mgl">${card('trivia', 'טריוויה', 'כמה אתה מכיר תחבר׳ה?', '#b77bff', 0, best ? `השיא שלך: ${best}` : 'עוד לא שיחקת')}${card('yn', 'כן ולא', MG.yn.s, '#2fd9a0', mPend('yn').length, line('yn'))}${card('wr', 'מתמעדיף', MG.wr.s, '#ff9a2e', mPend('wr').length, line('wr'))}</div>`;
+}
+const mAddBtn = g => `<button class="more nmore" data-act="madd">+ ${g === 'wr' ? 'להוסיף מתמעדיף' : 'להוסיף שאלה'}</button>`;
+function mResHTML(x, go){
+  const r = mSplit(x), G = MG[x.g];
+  return `<div class="mres ${go ? 'go' : ''}">${G.o.map((k, i) => { const w = r.w[k], p = r.n ? w.length / r.n : 0; return `<div class="mro ${r.top === k ? 'top' : ''}" style="--c:${G.c[k]};--p:${Math.round(p * 100)}%;--i:${i}"><i class="fill" aria-hidden="true"></i><div class="mrt"><b>${x.g === 'yn' ? G.em[k] + ' ' : ''}${esc(mOpt(x, k))}</b><strong>${pc(p)}</strong></div>${r.my === k ? '<span class="mine-tag">הבחירה שלך</span>' : ''}<div class="voters">${w.length ? chips(w) : '<small>אף אחד</small>'}</div></div>`; }).join('')}</div>`;
+}
+function mVerdict(x){
+  const r = mSplit(x), l = r.n === 1 ? ['🥇', 'אתה הראשון', 'נראה מה יגידו האחרים'] : !r.top ? ['⚔️', 'חצי חצי', 'החבורה מפולגת. קחו את זה לצ׳ט'] : r.mine === r.n ? ['🤝', 'פה אחד', 'כולם איתך. חשוד'] : r.mine === 1 ? ['🦄', 'לבד נגד כולם', 'אבל אולי דווקא אתה צודק'] : r.my === r.top ? ['😎', 'אתה עם הרוב', `${r.mine} מתוך ${r.n} בחרו כמוך`] : ['🤷', 'אתה במיעוט', `רק ${r.mine} מתוך ${r.n} בחרו כמוך`];
+  return `<div class="card verdict" style="--d:${S.mfresh ? 700 : 0}ms"><span class="e" aria-hidden="true">${l[0]}</span><div><b>${l[1]}</b><span>${l[2]}</span></div></div>`;
+}
+function vMg(){
+  const g = S.g; if (!MG[g]) { S.view = 'mini'; return vMini(); } const head = mgHead(g);
+  if (S.gt === 'old' && !S.mres) return head + mgOld(g);
+  if (S.gt === 'stat' && !S.mres) return head + mgStats(g);
+  if (!S.mres && (!S.mc || !miniOf(S.mc) || myMv(S.mc))) S.mc = mPend(g)[0]?.id || null;
+  const x = S.mc && miniOf(S.mc), G = MG[g], key = x && mKey(x.id);
+  const logo = g === 'wr' ? `<h2 class="trlogo sm mgq">${letters('קדימה תבחר')}</h2>` : '';
+  if (!x) return `${head}<section class="card dcard dhead mgz">${logo || `<h2 class="trlogo sm">${letters('כן ולא')}</h2>`}<div class="art">${MART[g]}</div><p>${D.mini.some(y => y.g === g) ? 'ענית על הכול. עכשיו תורך להמציא.' : g === 'wr' ? 'עוד אין פה כלום. תן לחבר׳ה שתי אפשרויות נוראיות ותן להם לסבול.' : 'עוד אין פה כלום. תשאל משהו שאפשר לענות עליו רק כן או לא.'}</p></section>`;
+  const by = `<div class="who">${av(player(x.p), 26)}<span>${x.p === me ? 'אתה הוספת' : `${nameOf(player(x.p))} שואל`}</span></div>`;
+  if (S.mres) return `${head}<section class="card qmini">${by}${esc(mTitle(x))}${rxHTML(key)}</section>${mResHTML(x, S.mfresh)}${mVerdict(x)}<p class="hint">בחרו ${mSplit(x).n} מתוך ${D.players.length} שחקנים</p>${cmtBtn(key)}${S.mfrom ? '' : mAddBtn(g)}`;
+  const n = mvOf(x.id).length, note = `<p class="hint">${n ? `${n === 1 ? 'אחד כבר בחר' : n + ' כבר בחרו'}. מה? תבחר ותגלה.` : 'עוד אף אחד לא בחר. תהיה הראשון.'}</p>`;
+  return g === 'wr' ? `${head}<section class="mgw">${logo}${by}<button class="mwr a" data-act="mpick" data-c="a" style="--c:${G.c.a}">${esc(x.a)}</button><span class="or" aria-hidden="true">או</span><button class="mwr b" data-act="mpick" data-c="b" style="--c:${G.c.b}">${esc(x.b)}</button></section>${note}${mAddBtn(g)}`
+    : `${head}<section class="card panel"><div class="strip"><span>כן ולא</span></div><div class="pbody">${by}<h2 class="q">${esc(x.a)}</h2>${rxHTML(key)}</div></section><div class="myn">${G.o.map(k => `<button data-act="mpick" data-c="${k}" style="--c:${G.c[k]}"><span aria-hidden="true">${G.em[k]}</span>${G.nm[k]}</button>`).join('')}</div>${note}${mAddBtn(g)}`;
+}
+function mgMain(){
+  const g = S.g, n = mPend(g).length;
+  if (S.mres && S.mfrom === 'news') setMain('tab', 'חזרה לחדשות', {v:'news', ghost:true});
+  else if (S.mres && S.mfrom) setMain('mback', 'חזרה', {ghost:true});
+  else if (S.gt === 'play' && !S.mres && S.mc) n > 1 ? setMain('mskip', 'לדלג לבאה', {ghost:true}) : setMain('madd', g === 'wr' ? 'להוסיף מתמעדיף' : 'להוסיף שאלה', {ghost:true});
+  else if (n) setMain('mnext', S.mres ? `הבאה (${n})` : `לשחק (${n})`);
+  else setMain('madd', g === 'wr' ? 'להוסיף מתמעדיף' : 'להוסיף שאלה');
+}
+const mBar = x => { const r = mSplit(x), G = MG[x.g]; return `<span class="dist">${G.o.map(k => r.w[k].length ? `<i style="--c:${G.c[k]};flex:${r.w[k].length}"></i>` : '').join('')}</span>`; };
+const mRow = (x, i) => { const r = mSplit(x), G = MG[x.g]; return r.my ? `<li style="--d:${Math.min(i, 14) * 30}ms"><button class="qli" data-act="mopen" data-id="${esc(x.id)}"><div><b>${esc(mTitle(x))}</b>${mBar(x)}<small>${G.o.map(k => `${esc(mOpt(x, k))}: ${r.w[k].length}`).join(' · ')} · בחרת ${esc(mOpt(x, r.my))}</small></div></button></li>` : `<li style="--d:0ms"><div class="qli"><div class="veiled"><div class="fog" aria-hidden="true"><b>${esc('ששש… עוד לא בחרת')}</b></div><span class="lk">🔒 עוד לא ענית על זה</span></div></div></li>`; };
+const mgOld = g => { const l = mDone(g); return l.length ? `<p class="lbl">ענית על ${l.length}</p><ol class="qlist">${l.map(mRow).join('')}</ol>` : `<div class="card mnone"><b>עוד לא ענית על כלום</b><p>מה שתענה יחכה לך כאן.</p></div>`; };
+function openMadd(g){
+  if (!MG[g]) return; snd.play('pop', 5);
+  sheet(`<div class="sh-h"><span class="mga" aria-hidden="true">${MART[g]}</span><div style="flex:1"><h3>${g === 'wr' ? 'קדימה תבחר' : 'שאלה של כן או לא'}</h3><p>${g === 'wr' ? 'שתי אפשרויות. כולם חייבים לבחור אחת.' : 'משהו שאפשר לענות עליו רק כן או לא.'}</p></div>${X}</div>
+    <div class="mgf">${g === 'wr' ? `<textarea id="ma" rows="2" maxlength="160" placeholder="אפשרות אחת" aria-label="אפשרות אחת" style="--c:${MG.wr.c.a}"></textarea><span class="or">או</span><textarea id="mb" rows="2" maxlength="160" placeholder="אפשרות שנייה" aria-label="אפשרות שנייה" style="--c:${MG.wr.c.b}"></textarea>` : `<textarea id="ma" rows="3" maxlength="160" placeholder="האם…" aria-label="השאלה"></textarea>`}</div>
+    <button class="btn" data-act="msend"><span>${g === 'wr' ? 'שיסבלו' : 'להוסיף למשחק'}</span></button>`);
+  setTimeout(() => $('#ma')?.focus(), 60);
+}
+// הנתונים של כל משחק: מספרים שלי, פרסים (עם דירוג מלא) ושיאים
+function mgData(g){
+  const it = D.mini.filter(x => x.g === g).map(x => ({x, r:mSplit(x)})), [o1] = MG[g].o, P = D.players.map(p => {
+    const mine = it.filter(z => mvOf(z.x.id).some(v => v.p === p.id)).map(z => ({...z, c:mvOf(z.x.id).find(v => v.p === p.id).c})), big = mine.filter(z => z.r.n >= 3), dec = big.filter(z => z.r.top);
+    return {a:p, ch:Object.fromEntries(mine.map(z => [z.x.id, z.c])), n:mine.length, one: mine.length ? mine.filter(z => z.c === o1).length / mine.length : 0, dn:dec.length, maj: dec.length ? dec.filter(z => z.c === z.r.top).length / dec.length : 0, lone:big.filter(z => z.r.w[z.c].length === 1).length, asked:it.filter(z => z.x.p === p.id).length};
+  });
+  const pairs = []; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const sh = Object.keys(P[i].ch).filter(k => k in P[j].ch); if (sh.length >= 3) pairs.push({a:P[i].a, b:P[j].a, sh:sh.length, r:sh.filter(k => P[i].ch[k] === P[j].ch[k]).length / sh.length}); }
+  return {it, P, pairs, me:P.find(p => p.a.id === me)};
+}
+function mgAwards(g){
+  const two = x => `${nameOf(x.a)} ו${nameOf(x.b)}`;
+  if (g === 'trivia') { const P = trPlayers(), by = (f, l = P) => l.filter(x => f(x) != null).sort((a,b) => f(b) - f(a));
+    return [
+      {k:'best', e:'👑', t:'שיאן כל הזמנים', l:by(x => x.best), v:x => x.best, d:x => `${x.best} נקודות בסיבוב אחד`},
+      {k:'acc', e:'🎯', t:'הצלף', l:by(x => x.acc), v:x => pc(x.acc), d:x => `קולע ב-${pc(x.acc)} מהניחושים`},
+      {k:'avg', e:'📈', t:'הכי יציב למעלה', l:by(x => x.avg), v:x => x.avg, d:x => `${x.avg} נקודות בממוצע`},
+      {k:'hot', e:'🔥', t:'בכושר', l:by(x => x.hot), v:x => x.hot, d:x => `${x.hot} נקודות בממוצע בשלושת האחרונים`},
+      {k:'perf', e:'💯', t:'המושלם', l:by(x => x.perf || null), v:x => x.perf, d:x => `ענה נכון על הכול ${times(x.perf)}`},
+      {k:'low', e:'🥶', t:'הנפילה הגדולה', l:by(x => -x.low), v:x => x.low, d:x => `${x.low} נקודות בסיבוב. קורה`}].filter(x => x.l.length); }
+  const {P, pairs} = mgData(g), act = P.filter(x => x.n >= 3), by = (f, l = act) => l.slice().sort((a,b) => f(b) - f(a)), pos = f => by(f, P.filter(x => f(x) > 0)), maj = act.filter(x => x.dn >= 3), pr = pairs.slice().sort((a,b) => b.r - a.r || b.sh - a.sh), fo = pairs.slice().sort((a,b) => a.r - b.r || b.sh - a.sh);
+  const duo = [{k:'pair', e:'💞', t: g === 'yn' ? 'אותו ראש' : 'אותו טעם', l:pr, v:x => pc(x.r), d:x => `${two(x)}: ${pc(x.r)} התאמה`}, {k:'foes', e:'🥊', t:'שמיים וארץ', l: fo.length > 1 ? fo : [], v:x => pc(x.r), d:x => `${two(x)}: רק ${pc(x.r)} התאמה`}];
+  const lone = {k:'lone', e:'🦄', t: g === 'yn' ? 'לבד נגד כולם' : 'הטעם המוזר', l:pos(x => x.lone), v:x => x.lone, d:x => `היה היחיד שבחר ככה ${times(x.lone)}`}, ask = {k:'ask', e:'✍️', t: g === 'yn' ? 'החקרן' : 'שר הדילמות', l:pos(x => x.asked), v:x => x.asked, d:x => `הוסיף ${x.asked === 1 ? 'שאלה אחת' : x.asked + ' שאלות'}`};
+  return (g === 'yn' ? [{k:'yes', e:'👍', t:'מר כן', l:by(x => x.one), v:x => pc(x.one), d:x => `אמר כן ב-${pc(x.one)} מהשאלות`}, {k:'no', e:'👎', t:'מר לא', l: act.length > 1 ? by(x => -x.one) : [], v:x => pc(1 - x.one), d:x => `אמר לא ב-${pc(1 - x.one)} מהשאלות`}, lone, ask, ...duo]
+    : [{k:'maj', e:'🐑', t:'הולך עם הזרם', l:by(x => x.maj, maj), v:x => pc(x.maj), d:x => `עם הרוב ב-${pc(x.maj)} מהפעמים`}, lone, ...duo, ask, {k:'act', e:'⚡', t:'הבררן', l:pos(x => x.n), v:x => x.n, d:x => `כבר בחר ${times(x.n)}`}]).filter(x => x.l.length);
+}
+function trPlayers(){
+  const m = {}; D.trivia.slice().sort((a,b) => a.ts - b.ts).forEach(r => { if (player(r.p) && r.n) (m[r.p] ||= []).push(r); });
+  const avg = l => Math.round(l.reduce((a, r) => a + r.s, 0) / l.length);
+  return Object.entries(m).map(([p, l]) => ({a:player(p), best:Math.max(...l.map(r => r.s)), low:Math.min(...l.map(r => r.s)), avg:avg(l), hot:avg(l.slice(-3)), acc:l.reduce((a, r) => a + r.c, 0) / l.reduce((a, r) => a + r.n, 0), perf:l.filter(r => r.n >= 5 && r.c === r.n).length}));
+}
+const mNum = (l, v, s) => `<div class="card num"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+const mAwHTML = g => { const l = mgAwards(g); return l.length ? `<p class="lbl">פרסי ${g === 'trivia' ? 'הטריוויה' : MG[g].t}</p><div class="awards">${l.map((w, i) => { const x = w.l[0]; return `<button class="card award" data-act="mga" data-g="${g}" data-k="${w.k}" style="--d:${i * 50}ms"><span class="e" aria-hidden="true">${w.e}</span><h4>${w.t}</h4><span class="wn">${x.b ? av(x.a, 26) + av(x.b, 26) : av(x.a, 26) + nameOf(x.a)}</span><span class="ap">${w.d(x)}</span><u>הצג הכל ←</u></button>`; }).join('')}</div>` : ''; };
+function trStats(){
+  const P = trPlayers(), m = P.find(x => x.a.id === me), rank = P.slice().sort((a,b) => b.best - a.best).findIndex(x => x.a.id === me) + 1;
+  if (!P.length) return `<div class="card mnone"><b>עוד אין נתונים</b><p>תשחקו סיבוב ונדבר.</p></div>`;
+  return `${m ? `<p class="lbl">אתה בטריוויה</p><div class="nums">${mNum('השיא שלך', m.best, 'נקודות')}${mNum('מקום בטבלה', rank, `מתוך ${P.length}`)}${mNum('דיוק', pc(m.acc), 'מהניחושים שלך')}${mNum('ממוצע', m.avg, 'נקודות לסיבוב')}</div>` : ''}${mAwHTML('trivia')}`;
+}
+function mgStats(g){
+  const d = mgData(g), m = d.me, G = MG[g], fr = d.pairs.filter(x => x.a.id === me || x.b.id === me).sort((a,b) => b.r - a.r || b.sh - a.sh)[0];
+  if (!d.it.some(z => z.r.n)) return `<div class="card mnone"><b>עוד אין נתונים</b><p>ברגע שיתחילו לענות, כל הלכלוך יופיע כאן.</p></div>`;
+  const split = d.it.filter(z => z.r.n >= 4).sort((a,b) => a.r.d - b.r.d || b.r.n - a.r.n).slice(0, 5), all = d.it.filter(z => z.r.n >= 3 && z.r.d === z.r.n).sort((a,b) => b.r.n - a.r.n).slice(0, 5);
+  return `${m && m.n ? `<p class="lbl">אתה ב${G.t}</p><div class="nums">${mNum('ענית על', m.n, `מתוך ${d.it.length}`)}${g === 'yn' ? mNum('אמרת כן', pc(m.one), 'מהפעמים') : mNum('לבד נגד כולם', m.lone, m.lone === 1 ? 'פעם אחת' : 'פעמים')}${mNum('עם הרוב', m.dn ? pc(m.maj) : '–', m.dn ? 'מהפעמים' : 'עוד מוקדם לדעת')}${mNum('הכי מסכים איתך', fr ? nameOf(duoOf(fr)) : '–', fr ? `${pc(fr.r)} התאמה` : 'צריך עוד תשובות')}</div>` : ''}
+    ${mAwHTML(g)}${split.length ? `<p class="lbl">הכי חילק את החבורה</p><ol class="qlist">${split.map((z, i) => mRow(z.x, i)).join('')}</ol>` : ''}${all.length ? `<p class="lbl">פה אחד</p><ol class="qlist">${all.map((z, i) => mRow(z.x, i)).join('')}</ol>` : ''}`;
+}
+function openMga(g, k){
+  const w = mgAwards(g).find(x => x.k === k); if (!w) return; snd.play('pop', 2);
+  sheet(`<div class="sh-h"><span class="awe" aria-hidden="true">${w.e}</span><div style="flex:1"><h3>${w.t}</h3><p>${w.d(w.l[0])}</p></div>${X}</div><p class="lbl">הדירוג</p><ol class="awr">${w.l.map((y, j) => `<li><div class="${j ? '' : 'on'}"><span class="rk">${j + 1}</span>${av(y.a, 32)}${y.b ? av(y.b, 32) : ''}<b>${nameOf(y.a)}${y.b ? ` ו${nameOf(y.b)}` : ''}</b><span class="v">${w.v(y)}</span></div></li>`).join('')}</ol>`);
+}
+
+/* ===== עזרה מהחבר׳ה: שאלה חופשית לחבר׳ה, בלי הצבעות, וצ׳ט לכל בקשה ===== */
+const HELPI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.500a8.500 8.500 0 0 1-12.400 7.500L3.500 20.500 5 16A8.500 8.500 0 1 1 20.500 11.500z"/></svg>';
+function helpList(){
+  const last = h => Math.max(h.ts, ...cmtsOf(hKey(h.id)).map(c => c.ts)), l = D.helps.filter(h => player(h.p)).sort((a,b) => last(b) - last(a)), open = l.filter(h => !h.done), done = l.filter(h => h.done);
+  const card = h => { const p = player(h.p), cs = cmtsOf(hKey(h.id)), c = cs[cs.length - 1], mine = h.p === me;
+    return `<li class="card hcard ${h.done ? 'dn' : ''}" data-h="${esc(h.id)}"><div class="who">${av(p, 34)}<span><b>${mine ? 'אתה' : nameOf(p)}</b> · ${h._tmp ? 'נשלח…' : hhmm(h.ts)}</span>${h.done ? '<em>קיבל עצה ✓</em>' : ''}</div><p class="ht">${esc(h.t)}</p>
+      <button class="hch" data-act="hchat" data-q="${esc(hKey(h.id))}">${HELPI}<span>${c ? `<b>${c.p === me ? 'אתה' : nameOf(player(c.p))}:</b> ${esc(c.t)}` : mine ? 'עוד אף אחד לא ענה' : 'יש לך עצה?'}</span>${cs.length ? `<i>${cs.length}</i>` : ''}</button>
+      ${mine && !h._tmp ? `<div class="hop"><button data-act="hset" data-h="${esc(h.id)}" data-w="${h.done ? 'open' : 'done'}">${h.done ? 'לפתוח שוב' : 'קיבלתי עצה ✓'}</button><button class="del" data-act="hdel" data-h="${esc(h.id)}">${S.hdel === h.id ? 'בטוח? למחוק' : 'למחוק'}</button></div>` : ''}</li>`; };
+  return (open.length ? `<p class="lbl">מחכים לעצה</p><ul class="hl">${open.map(card).join('')}</ul>` : `<div class="card mnone"><b>אף אחד לא צריך עזרה כרגע</b><p>או שכולם מתביישים. תהיה הראשון.</p></div>`) + (done.length ? `<p class="lbl">כבר קיבלו עצה</p><ul class="hl">${done.map(card).join('')}</ul>` : '');
+}
+const vHelp = () => `<section class="card dcard dhead"><h2 class="trlogo">${letters('עזרה מהחבר׳ה')}</h2><p>צריך עצה? פה לא מצביעים, פה עוזרים.</p>
+    <div class="wform"><textarea id="ht" rows="2" maxlength="400" placeholder="במה אתה צריך עצה?" aria-label="במה אתה צריך עצה?"></textarea><button class="btn" data-act="hsend"><span>לשגר לחבר׳ה</span></button></div></section><div id="hlist">${helpList()}</div>`;
+const paintHelp = () => { const el = S.view === 'help' && $('#hlist'); if (el) morph(el, helpList()); };
 
 /* ===== סטטיסטיקות ===== */
 function settled(t){
@@ -1863,6 +2125,15 @@ function computeStats(){
   // זוגות
   const pairs = [];
   for (let i = 0; i < D.players.length; i++) for (let j = i + 1; j < D.players.length; j++) { const r = pair(D.players[i].id, D.players[j].id); if (r.sh >= 3) pairs.push({a:D.players[i], b:D.players[j], ...r}); }
+  // מאצ׳: באותה שאלה אתה הצבעת לו והוא הצביע לך. aim: כמה פעמים אחד הצביע לשני, רק בשאלות ששניהם ענו
+  const duo = [], aims = [];
+  for (let i = 0; i < D.players.length; i++) for (let j = i + 1; j < D.players.length; j++) {
+    const a = D.players[i], b = D.players[j], A = byP[a.id], B = byP[b.id], sh = Object.keys(A).filter(q => q in B && T[q]), ab = sh.filter(q => A[q] === b.id), ba = sh.filter(q => B[q] === a.id);
+    duo.push({a, b, sh:sh.length, qs:ab.filter(q => B[q] === a.id)});
+    aims.push({a, b, qs:ab, back:ba.length}, {a:b, b:a, qs:ba, back:ab.length});
+  }
+  duo.sort((x,y) => y.qs.length - x.qs.length || x.sh - y.sh); aims.sort((x,y) => (y.qs.length - y.back) - (x.qs.length - x.back) || y.qs.length - x.qs.length);
+  const fans = D.players.filter(p => p.id !== me).map(p => ({p, qs:Object.keys(byP[p.id]).filter(q => byP[p.id][q] === me && T[q])})).filter(x => x.qs.length).sort((x,y) => y.qs.length - x.qs.length);
   // שאלות שיא
   const qs = D.questions.map(q => ({q, t:T[q.id]})).filter(x => x.t.vs.length >= 3);
   const spread = x => x.t.rows.filter(r => r.who.length).length / x.t.vs.length;
@@ -1872,9 +2143,9 @@ function computeStats(){
   const sList = D.questions.map(q => ({q, t:T[q.id]})).filter(x => settled(x.t))
     .sort((a,b) => b.t.vs.length - a.t.vs.length || b.t.top - a.t.top);
   // הכי אהובות / שנואות: לפי מספר הלייקים, ובשוויון לפי מי שקיבל פחות מהסוג השני
-  const rc = {}; D.reactions.forEach(r => { const c = rc[r.q] || (rc[r.q] = {up:0, down:0, heart:0, pos:0}); if (r.k in c) c[r.k]++; if (r.k !== 'down') c.pos++; });   // לב נחשב כמו לייק
+  const rc = {}; D.reactions.forEach(r => { const c = rc[r.q] || (rc[r.q] = {up:0, down:0, heart:0, hmm:0, pos:0}); if (r.k in c) c[r.k]++; if (r.k === 'up' || r.k === 'heart') c.pos++; });   // לב נחשב כמו לייק
   const by = (k, o) => D.questions.filter(q => rc[q.id]?.[k]).map(q => ({q, t:T[q.id], r:rc[q.id]})).sort((a,b) => b.r[k] - a.r[k] || a.r[o] - b.r[o]).slice(0, 20);
-  return {T, sList, lList:by('pos','down'), hList:by('down','pos'), pair, wins: Object.values(wins).sort((a,b) => b.wins - a.wins || b.votes - a.votes), P, pairs,
+  return {T, byP, duo, aims, fans, myDuo:duo.find(x => x.qs.length && (x.a.id === me || x.b.id === me)), sList, lList:by('pos','down'), hList:by('down','pos'), pair, wins: Object.values(wins).sort((a,b) => b.wins - a.wins || b.votes - a.votes), P, pairs,
     divisive: dList[0], unanimous: uList[0], dList, uList};
 }
 
@@ -1892,6 +2163,24 @@ function rankHTML(){
       <span class="nm">${esc(x.n)}${boss ? '<em>איזה בוס</em>' : loser ? '<em>פאקינג לוזר</em>' : ''}<small>${!x.c ? 'עוד לא ענה על כלום' : left <= 0 ? 'סיים הכל' : left === 1 ? 'חסרה לו שאלה אחת' : `חסרות לו ${left} שאלות`}</small></span>
       <span class="w">${x.c}<small>מתוך ${all}</small></span></li>`; }).join('')}</ol>`;
 }
+/* כמה זמן כל אחד היה בוס וכמה זמן פאקינג לוזר. לכל תשובה יש שעה, אז משחזרים את הטבלה מהרגע שהיא עלתה למשחק */
+const REIGN0 = Date.parse('2026-12-23T12:00:00+02:00');
+function reigns(){
+  const now = Date.now(), live = new Set(D.questions.filter(q => !q._tmp).map(q => q.id)), m = NAMES.map(n => ({n, c:0, ts:0})), by = Object.fromEntries(m.map(x => [x.n, x])), top = {}, low = {}, vs = D.votes.filter(v => !v._tmp && by[v.p] && live.has(v.q)).sort((a,b) => a.ts - b.ts);
+  let at = REIGN0, A = '', Z = '', sA = 0, sZ = 0;
+  const lead = () => { const l = m.slice().sort((a,b) => b.c - a.c || a.ts - b.ts); return [l[0].c ? l[0].n : '', l[l.length - 1].n]; }, pass = t => { if (t <= at) return; if (A) top[A] = (top[A] || 0) + t - at; if (Z) low[Z] = (low[Z] || 0) + t - at; at = t; };
+  let i = 0; for (; i < vs.length && vs[i].ts <= REIGN0; i++) { const x = by[vs[i].p]; x.c++; x.ts = vs[i].ts; }
+  [A, Z] = lead(); sA = sZ = REIGN0;
+  for (; i < vs.length; i++) { pass(vs[i].ts); const x = by[vs[i].p]; x.c++; x.ts = vs[i].ts; const [a, z] = lead(); if (a !== A) { A = a; sA = at; } if (z !== Z) { Z = z; sZ = at; } }
+  pass(now); const l = o => Object.entries(o).filter(x => x[1] > 0).map(([n, t]) => ({n, t})).sort((a,b) => b.t - a.t);
+  return {top:l(top), low:l(low), A, Z, sA, sZ, all:now - REIGN0};
+}
+const span = ms => { const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), n = m % 60, D1 = d === 1 ? 'יום' : d === 2 ? 'יומיים' : `${d} ימים`, H1 = h === 1 ? 'שעה' : h === 2 ? 'שעתיים' : `${h} שעות`, M1 = n === 1 ? 'דקה' : `${n} דקות`; return d ? D1 + (h ? ` ו${/^\d/.test(H1) ? '-' : ''}${H1}` : '') : h ? H1 + (n && h < 10 ? ` ו${n === 1 ? '' : '-'}${M1}` : '') : m ? M1 : 'פחות מדקה'; };
+function reignHTML(){
+  if (Date.now() - REIGN0 < 6e4) return ''; const g = reigns();
+  const box = (k, t, art, l, cur, since) => l.length ? `<div class="rgn ${k}"><div class="rgh">${art}<b>${t}</b></div><ol>${l.map((x,i) => `<li><span class="rgn-n">${i ? '' : hd(x.n, 'fh') || ''}<b>${nameOf(player(x.n) || {name:x.n})}</b><small>${span(x.t)}</small></span><i style="--p:${(x.t / g.all * 100).toFixed(1)}%"></i></li>`).join('')}</ol><p>${nameOf(player(cur) || {name:cur})} שם כבר ${span(Date.now() - since)}</p></div>` : '';
+  return `<p class="lbl">כמה זמן על הכיסא</p><div class="rgns">${box('b', 'זמן בתור בוס', CROWN, g.top, g.A, g.sA)}${box('l', 'זמן בתור פאקינג לוזר', POOP, g.low, g.Z, g.sZ)}</div><p class="note">נספר מ-23.12, מאז שהטבלה עלתה למשחק.</p>`;
+}
 const QSUB = {
   u: x => `${pc(x.t.top / x.t.vs.length)} בחרו ב${x.t.winners.map(w => esc(w.nm)).join(' & ')}`,
   d: x => `${x.t.rows.filter(r => r.who.length).length} תשובות שונות מתוך ${x.t.vs.length} קולות`,
@@ -1899,8 +2188,8 @@ const QSUB = {
     return `${x.t.winners.length > 1 ? `תיקו סופי: ${w}` : `ניצח: ${w}`} · ${x.t.top} מתוך ${x.t.vs.length} קולות · ${all ? 'כולם הצביעו' : `הצביעו ${x.t.vs.length} מתוך ${NAMES.length}, כבר סגור`}`; }
 };
 const rxSub = (r, ks) => ks.filter(k => r[k]).map(k => `${RXE[k]} ${r[k]}`).join(' · ');
-QSUB.l = x => rxSub(x.r, ['up','heart','down']);
-QSUB.h = x => rxSub(x.r, ['down','up','heart']);
+QSUB.l = x => rxSub(x.r, ['up','heart','hmm','down']);
+QSUB.h = x => rxSub(x.r, ['down','hmm','up','heart']);
 const QHEAD = {
   l: ['השאלות האהובות ביותר', n => n === 1 ? 'שאלה אחת שקיבלה לייק' : `${n} השאלות עם הכי הרבה לייקים`],
   h: ['השאלות השנואות ביותר', n => n === 1 ? 'שאלה אחת שקיבלה אנלייק' : `${n} השאלות עם הכי הרבה אנלייקים`],
@@ -1913,7 +2202,8 @@ function mineList(k, st = computeStats()){
   const c = Object.fromEntries(D.votes.filter(v => v.p === me).map(v => [v.q, v])), all = D.questions.map(q => ({q, t:st.T[q.id], c:c[q.id]?.c, ts:c[q.id]?.ts || 0})), my = all.filter(x => x.c).sort((a,b) => b.ts - a.ts);
   const big = my.filter(x => x.t.vs.length >= 3), fav = st.P.find(x => x.p.id === me)?.fav?.[0];
   return k === 'n' ? my : k === 'maj' ? big.filter(x => x.t.winners.some(w => w.nm === x.c)) : k === 'fav' ? my.filter(x => x.c === fav)
-    : k === 'asked' ? all.filter(x => x.q.author === me).reverse() : k === 'self' ? my.filter(x => x.c === me) : k === 'lone' ? big.filter(x => x.t.rows.find(r => r.nm === x.c).who.length === 1) : [];
+    : k === 'asked' ? all.filter(x => x.q.author === me).reverse() : k === 'self' ? my.filter(x => x.c === me) : k === 'lone' ? big.filter(x => x.t.rows.find(r => r.nm === x.c).who.length === 1)
+    : k === 'match' ? my.filter(x => st.myDuo?.qs.includes(x.q.id)) : k === 'fan' ? all.filter(x => st.fans[0]?.qs.includes(x.q.id)).reverse() : [];
 }
 const MHEAD = {
   n: ['כל מה שענית', n => n === 1 ? 'שאלה אחת' : `${n} שאלות, מהאחרונה לראשונה`],
@@ -1921,14 +2211,17 @@ const MHEAD = {
   fav: ['', n => n === 1 ? 'בחרת בו פעם אחת' : `בחרת בו ב־${n} שאלות`],
   asked: ['האכלת את התיבה', n => n === 1 ? 'שאלה אחת בשמך' : `${n} שאלות בשמך`],
   self: ['הצבעת לעצמך', n => n === 1 ? 'פעם אחת. עוד בסדר.' : `${n} פעמים. מביך.`],
+  match: ['מאצ׳ים', n => `${n === 1 ? 'שאלה אחת שבה' : n + ' שאלות שבהן'} הצבעתם אחד לשני`],
+  fan: ['המעריץ שלך', n => n === 1 ? 'שאלה אחת שבה הוא הצביע לך' : `${n} שאלות שבהן הוא הצביע לך`],
   lone: ['היחיד שבחר ככה', n => n === 1 ? 'שאלה אחת שבה היית לבד' : `${n} שאלות שבהן היית לבד`]
 };
 const wonBy = t => t.vs.length ? `${t.winners.length > 1 ? 'תיקו' : 'ניצח'}: ${t.winners.map(w => esc(w.nm)).join(' & ')} (${t.top} מתוך ${t.vs.length})` : 'עוד אף אחד לא ענה';
+const duoOf = x => x.a.id === me ? x.b : x.a;
 function openMine(k){
   const st = computeStats(), l = mineList(k, st), P = st.P.find(x => x.p.id === me); if (!l.length) return; LIST = () => openMine(k);
-  const sub = x => k === 'asked' ? wonBy(x.t) : k === 'maj' ? `בחרת ב${esc(x.c)}, כמו ${x.t.top} מתוך ${x.t.vs.length}` : k === 'self' || k === 'fav' ? wonBy(x.t) : `בחרת ב${esc(x.c)} · ${wonBy(x.t)}`;
+  const sub = x => k === 'asked' ? wonBy(x.t) : k === 'maj' ? `בחרת ב${esc(x.c)}, כמו ${x.t.top} מתוך ${x.t.vs.length}` : k === 'self' || k === 'fav' || k === 'match' ? wonBy(x.t) : `בחרת ב${esc(x.c)} · ${wonBy(x.t)}`;
   snd.play('pop', 2);
-  sheet(`<div class="sh-h"><div style="flex:1"><h3>${k === 'fav' ? `הצבעת ל${esc(P.fav[0])}` : MHEAD[k][0]}</h3><p>${MHEAD[k][1](l.length, P.majN)}</p></div>${X}</div>${qItems(l, sub, k === 'asked')}`);
+  sheet(`<div class="sh-h"><div style="flex:1"><h3>${k === 'fav' ? `הצבעת ל${esc(P.fav[0])}` : k === 'match' ? `מאצ׳ים עם ${nameOf(duoOf(st.myDuo))}` : k === 'fan' ? `${nameOf(st.fans[0].p)} מעריץ שלך` : MHEAD[k][0]}</h3><p>${MHEAD[k][1](l.length, P.majN)}</p></div>${X}</div>${qItems(l, sub, k === 'asked')}`);
 }
 // כל השאלות ששנינו ענינו עליהן: קודם מה שהסכמנו עליו
 function openPair(id){
@@ -1951,6 +2244,19 @@ const halfVeil = q => `<div><b>${esc(q.text)}</b><span class="hv"><span class="d
 const qItems = (list, sub, showQ) => `<ol class="qlist">${list.map((x,i) => { const rk = `<span class="rk">${i + 1}</span>`;
   return `<li style="--d:${Math.min(i, 14) * 35}ms">${myVote(x.q.id) ? `<button class="qli" data-act="qopen" data-q="${esc(x.q.id)}">${rk}<div><b>${esc(x.q.text)}</b>${distBar(x.t)}<small>${sub(x)}</small></div></button>` : `<div class="qli">${rk}${showQ ? halfVeil(x.q) : veiled(x.q)}</div>`}</li>`; }).join('')}</ol>`;
 // כל הניצחונות של אחד מהחבר׳ה. תיקו נספר כניצחון, כמו בטבלה
+// סומן בכוכב: של כל אחד, או של כולם ביחד (הכי הרבה כוכבים קודם)
+const starList = p => { const l = D.stars.filter(s => qById(s.q) && player(s.p) && (!p || s.p === p)), g = {}; l.forEach(s => (g[s.q] ||= []).push(s));
+  return Object.entries(g).map(([q, s]) => ({q:qById(q), s:s.sort((a,b) => a.ts - b.ts), ts:Math.max(...s.map(x => x.ts))})).sort((a,b) => (p ? 0 : b.s.length - a.s.length) || b.ts - a.ts); };
+function openStars(p = '', quiet){
+  LIST = () => openStars(p, 1); const pl = p && player(p), mine = p === me, l = starList(p), n = l.length, ps = [player(me), ...D.players.filter(x => x.id !== me)].filter(Boolean);
+  snd.play(quiet ? 'tap' : 'pop', 2);
+  const tab = (id, face, nm) => `<button class="${id === p ? 'on' : ''}" data-act="stwho" data-p="${esc(id)}" aria-pressed="${id === p}">${face}<span>${nm}</span>${starList(id).length ? `<i>${starList(id).length}</i>` : ''}</button>`;
+  sheet(`<div class="sh-h"><span class="awe" aria-hidden="true">⭐</span><div style="flex:1"><h3>סומן בכוכב</h3><p>${mine ? 'האוסף שלך. כל החבר׳ה יכולים לראות.' : pl ? `האוסף של ${nameOf(pl)}` : 'כל מה שהחבר׳ה סימנו'}</p></div>${X}</div>
+    <div class="stw">${tab('', '<span class="all">⭐</span>', 'כולם')}${ps.map(x => tab(x.id, av(x, 40), x.id === me ? 'אתה' : nameOf(x))).join('')}</div>
+    ${n ? qItems(l.map(x => ({...x, t:tally(x.q.id)})), x => p ? wonBy(x.t) : `⭐ ${x.s.map(s => nameOf(player(s.p))).join(', ')}`, mine) : `<div class="mnone"><b>${mine ? 'עוד לא סימנת כלום' : pl ? `${nameOf(pl)} עוד לא סימן כלום` : 'עוד אף אחד לא סימן כלום'}</b><p>לוחצים על הכוכב ליד שאלה, והיא נשמרת כאן.</p></div>`}`);
+  if (quiet) $('#layer .veil').classList.add('still');
+}
+const starBar = () => `<div class="stb"><button class="card" data-act="stars" data-p="${esc(me)}"><b>⭐ המסומנים שלך</b><i>${starList(me).length}</i></button><button class="card" data-act="stars" data-p=""><b>של כל החבר׳ה</b><i>${starList('').length}</i></button></div>`;
 function openWins(nm){
   const T = computeStats().T, list = D.questions.map(q => ({q, t:T[q.id]})).filter(x => x.t.winners.some(w => w.nm === nm))
     .sort((a,b) => b.t.top - a.t.top || a.t.vs.length - b.t.vs.length);
@@ -1966,6 +2272,37 @@ function openQList(k){
   snd.play('pop', 2);
   sheet(`<div class="sh-h"><div style="flex:1"><h3>${QHEAD[k][0]}</h3><p>${QHEAD[k][1](list.length)}</p></div>${X}</div>${qItems(list, QSUB[k])}`);
 }
+/* פרסי החבורה. l: הדירוג המלא (a לבד, או זוג a ו-b), v: המספר בשורה, d: המשפט בכרטיס, qs: השאלות שמאחורי שורה */
+function awards(st){
+  const P = st.P.map(x => ({...x, a:x.p})), desc = (f, l = P) => l.filter(x => f(x) != null && f(x) > 0).sort((x,y) => f(y) - f(x)), T = st.T, vote = (id, q) => st.byP[id][q];
+  const has = (id, q) => T[q] && T[q].winners.some(w => w.nm === vote(id, q)), big = id => Object.keys(st.byP[id]).filter(q => T[q] && T[q].vs.length >= 3);
+  const main = P.filter(x => x.majN >= 3).sort((x,y) => y.majR - x.majR), rank = answerRank().list.filter(x => x.c).map(x => P.find(y => y.p.id === x.n)).filter(Boolean);
+  const two = x => `${nameOf(x.a)} ו${nameOf(x.b)}`, pq = (x, same) => Object.keys(st.byP[x.a.id]).filter(q => q in st.byP[x.b.id] && T[q] && (vote(x.a.id, q) === vote(x.b.id, q)) === same);
+  const chose = x => q => `${nameOf(x.a)} בחר ב${esc(vote(x.a.id, q))}`, both = x => q => vote(x.a.id, q) === vote(x.b.id, q) ? `שניהם בחרו ב${esc(vote(x.a.id, q))}` : `${nameOf(x.a)}: ${esc(vote(x.a.id, q))} · ${nameOf(x.b)}: ${esc(vote(x.b.id, q))}`;
+  const pairs = st.pairs.slice().sort((x,y) => y.r - x.r || y.sh - x.sh), foes = st.pairs.slice().sort((x,y) => x.r - y.r || y.sh - x.sh);
+  return [
+    {k:'main', e:'🐑', t:'המיינסטרים', l:main, v:x => pc(x.majR), d:x => `עם הרוב ב-${pc(x.majR)} מהשאלות`, h:x => `${nameOf(x.a)} היה עם הרוב`, qs:x => big(x.a.id).filter(q => has(x.a.id, q)), sub:chose},
+    {k:'wolf', e:'🐺', t:'הזאב הבודד', l:main.length > 1 ? main.slice().reverse() : [], v:x => pc(1 - x.majR), d:x => `עם הרוב רק ב-${pc(x.majR)} מהשאלות`, h:x => `${nameOf(x.a)} הלך נגד הרוב`, qs:x => big(x.a.id).filter(q => !has(x.a.id, q)), sub:chose},
+    {k:'uni', e:'🦄', t:'חד הקרן', l:desc(x => x.lone), v:x => x.lone, d:x => `היה היחיד שבחר במישהו ${times(x.lone)}`, h:x => `רק ${nameOf(x.a)} בחר ככה`, qs:x => big(x.a.id).filter(q => T[q].rows.find(r => r.nm === vote(x.a.id, q)).who.length === 1), sub:chose},
+    {k:'narc', e:'🪞', t:'הנרקיסיסט', l:desc(x => x.self), v:x => x.self, d:x => `הצביע לעצמו ${times(x.self)}`, h:x => `${nameOf(x.a)} הצביע לעצמו`, qs:x => Object.keys(st.byP[x.a.id]).filter(q => T[q] && vote(x.a.id, q) === x.a.id), sub:() => q => wonBy(T[q])},
+    {k:'mach', e:'🤖', t:'המכונה', l:rank, v:x => x.n, d:x => `ענה על ${x.n} שאלות`, h:x => `כל מה ש${nameOf(x.a)} ענה עליו`, qs:x => Object.keys(st.byP[x.a.id]).filter(q => T[q]), sub:chose},
+    {k:'curi', e:'🧐', t:'הסקרן', l:desc(x => x.asked), v:x => x.asked, d:x => `האכיל את התיבה ${times(x.asked)} (בשמו)`, h:x => `${nameOf(x.a)} שאל`, qs:x => D.questions.filter(q => q.author === x.a.id).map(q => q.id), sub:() => q => wonBy(T[q])},
+    {k:'pair', e:'💞', t:'הזוג המתואם', l:pairs, v:x => pc(x.r), d:x => `${two(x)}: ${pc(x.r)} התאמה`, h:x => `${two(x)} הסכימו`, qs:x => pq(x, true), sub:both},
+    {k:'foes', e:'🐱', t:'חתול ועכבר', l:foes.length > 1 ? foes : [], v:x => pc(x.r), d:x => `${two(x)}: רק ${pc(x.r)} התאמה`, h:x => `${two(x)} לא הסכימו`, qs:x => pq(x, false), sub:both},
+    {k:'gay', e:'👬', t:'זוג ההומואים', l:st.duo.filter(x => x.qs.length), v:x => x.qs.length, d:x => `${two(x)} הצביעו אחד לשני ${times(x.qs.length)}`, h:x => `המאצ׳ים של ${two(x)}`, qs:x => x.qs, sub:both},
+    {k:'sad', e:'💔', t:'אהבה נכזבת', l:st.aims.filter(x => x.qs.length >= 2 && x.qs.length > x.back), v:x => `${x.qs.length}:${x.back}`, d:x => `${nameOf(x.a)} הצביע ל${nameOf(x.b)} ${times(x.qs.length)}, וקיבל בחזרה ${x.back || 'כלום'}`, h:x => `${nameOf(x.a)} הצביע ל${nameOf(x.b)}`, qs:x => x.qs, sub:both, ar:1}
+  ].filter(x => x.l.length);
+}
+const AWN = {};    // זוגות: כמה שורות פתוחות בדירוג
+function openAward(k, i = 0, quiet){
+  const st = computeStats(), w = awards(st).find(x => x.k === k); if (!w) return; i = Math.min(i, w.l.length - 1); if (!quiet) { AWN[k] = 8; snd.play('pop', 2); } else snd.play('tap');
+  LIST = () => { const n = AWN[k]; openAward(k, i); if (n > 8) { AWN[k] = n; openAward(k, i, 1); } };
+  const x = w.l[i], qs = w.qs(x).map(id => ({q:qById(id), t:st.T[id]})).filter(y => y.q).sort((a,b) => !!myVote(b.q.id) - !!myVote(a.q.id) || b.q.ts - a.q.ts), sub = w.sub(x), n = Math.max(AWN[k] || 8, i + 1);
+  sheet(`<div class="sh-h"><span class="awe" aria-hidden="true">${w.e}</span><div style="flex:1"><h3>${w.t}</h3><p>${w.d(w.l[0])}</p></div>${X}</div>
+    <p class="lbl">הדירוג</p><ol class="awr">${w.l.slice(0, n).map((y, j) => `<li><button class="${j === i ? 'on' : ''}" data-act="awrow" data-k="${k}" data-i="${j}" aria-pressed="${j === i}"><span class="rk">${j + 1}</span>${av(y.a, 32)}${y.b ? av(y.b, 32) : ''}<b>${y.b ? `${nameOf(y.a)} ${w.ar ? '←' : 'ו'}${w.ar ? ' ' : ''}${nameOf(y.b)}` : nameOf(y.a)}</b><span class="v">${w.v(y)}</span></button></li>`).join('')}</ol>${w.l.length > n ? `<button class="more nmore" data-act="awmore" data-k="${k}" data-i="${i}">הצג עוד (${w.l.length - n})</button>` : ''}
+    <p class="lbl" id="awq">${w.h(x)} (${qs.length})</p>${qs.length ? qItems(qs, y => sub(y.q.id)) : '<p class="note">אין שאלות כאלה.</p>'}`);
+  if (quiet) $('#layer .veil').classList.add('still');
+}
 function vStats(){
   const st = computeStats(), myS = st.P.find(x => x.p.id === me);
   if (!D.votes.length) return `<section class="empty"><h2>אין עדיין מספרים</h2><p>תענו על כמה שאלות ותחזרו.</p></section>`;
@@ -1974,27 +2311,8 @@ function vStats(){
   const twin = match.find(x => x.sh >= 2), nem = match.slice().reverse().find(x => x.sh >= 2 && x !== twin);
   const mcol = r => r >= .6 ? '#2fd9a0' : r >= .3 ? '#ffd23f' : '#ff6a5a';
   // פרסים
-  const best = (arr, f, min = -Infinity) => { const a = arr.filter(x => f(x) != null && f(x) > min).sort((x,y) => f(y) - f(x)); return a[0]; };
-  const worst = (arr, f) => { const a = arr.filter(x => f(x) != null).sort((x,y) => f(x) - f(y)); return a[0]; };
-  const aw = [];
-  const mainstream = best(st.P.filter(x => x.majN >= 3), x => x.majR);
-  if (mainstream) aw.push(['🐑','המיינסטרים', mainstream.p, `עם הרוב ב-${pc(mainstream.majR)} מהשאלות`]);
-  const wolf = worst(st.P.filter(x => x.majN >= 3 && x !== mainstream), x => x.majR);
-  if (wolf) aw.push(['🐺','הזאב הבודד', wolf.p, `עם הרוב רק ב-${pc(wolf.majR)} מהשאלות`]);
-  const unicorn = best(st.P, x => x.lone, 0);
-  if (unicorn) aw.push(['🦄','חד הקרן', unicorn.p, `היה היחיד שבחר במישהו ${times(unicorn.lone)}`]);
-  const narc = best(st.P, x => x.self, 0);
-  if (narc) aw.push(['🪞','הנרקיסיסט', narc.p, `הצביע לעצמו ${times(narc.self)}`]);
-  const top1 = answerRank().list[0], machine = top1.c && st.P.find(x => x.p.id === top1.n);
-  if (machine) aw.push(['🤖','המכונה', machine.p, `ענה על ${machine.n} שאלות`]);
-  const curious = best(st.P, x => x.asked, 0);
-  if (curious) aw.push(['🧐','הסקרן', curious.p, `האכיל את התיבה ${times(curious.asked)} (בשמו)`]);
-  const couple = st.pairs.slice().sort((a,b) => b.r - a.r || b.sh - a.sh)[0];
-  if (couple) aw.push(['💞','הזוג המתואם', null, `${esc(couple.a.name)} ו${esc(couple.b.name)}: ${pc(couple.r)} התאמה`, [couple.a, couple.b]]);
-  const enemies = st.pairs.slice().sort((a,b) => a.r - b.r || b.sh - a.sh)[0];
-  if (enemies && enemies !== couple) aw.push(['🐱','חתול ועכבר', null, `${esc(enemies.a.name)} ו${esc(enemies.b.name)}: רק ${pc(enemies.r)} התאמה`, [enemies.a, enemies.b]]);
-  const awardHTML = aw.map(([e, t, p, d, two], i) => `<div class="card award" style="--d:${i*50}ms"><span class="e" aria-hidden="true">${e}</span><h4>${t}</h4>
-    <div class="wn">${two ? two.map(x => av(x, 26)).join('') : `${av(p, 26)}${nameOf(p)}`}</div><p>${d}</p></div>`).join('');
+  const awardHTML = awards(st).map(({k, e, t, l, d}, i) => { const x = l[0]; return `<button class="card award" data-act="award" data-k="${k}" style="--d:${i*50}ms"><span class="e" aria-hidden="true">${e}</span><h4>${t}</h4>
+    <span class="wn">${x.b ? av(x.a, 26) + av(x.b, 26) : av(x.a, 26) + nameOf(x.a)}</span><span class="ap">${d(x)}</span><u>הצג הכל ←</u></button>`; });
   const qrec = (x, label, sub, k, n) => x ? `<div class="card qrec"><small>${label}</small>${myVote(x.q.id) ? `<b>${esc(x.q.text)}</b>${distBar(x.t)}<div class="note" style="text-align:start">${sub(x)}</div>` : veiled(x.q)}${n > 1 ? `<button class="more" data-act="qlist" data-k="${k}">לכל הרשימה (${n}) ←</button>` : ''}</div>` : '';
 
   // מלבן שלם שלוחצים עליו; בלי שאלות מאחוריו הוא סתם מלבן
@@ -2008,15 +2326,17 @@ function vStats(){
     ${num('maj', 'עם הרוב', myS?.majR != null ? pc(myS.majR) : '—', myS?.majN ? `${myS.maj} מתוך ${myS.majN} שאלות` : 'צריך שאלות עם 3+ עונים')}
     ${num('fav', 'הכי הצבעת ל', myS?.fav?.[1] ? esc(myS.fav[0]) : '—', myS?.fav?.[1] ? times(myS.fav[1]) : '')}
     ${num('asked', 'האכלת את התיבה', myS?.asked || 0, 'שאלות בשמך')}
+    ${st.myDuo ? num('match', 'הכי הרבה מאצ׳ים עם', nameOf(duoOf(st.myDuo)), `${times(st.myDuo.qs.length)} הצבעתם אחד לשני`) : ''}
+    ${st.fans[0] ? num('fan', 'המעריץ שלך', nameOf(st.fans[0].p), `הצביע לך ${times(st.fans[0].qs.length)}`) : ''}
     ${myS?.self ? num('self', 'הצבעת לעצמך', myS.self, 'פעמים. מביך.') : ''}
     ${myS?.lone ? num('lone', 'היחיד שבחר ככה', myS.lone, 'פעמים') : ''}
   </div>
-  ${rankHTML()}
+  ${rankHTML()}${reignHTML()}
   <p class="lbl">הטבלה: מי מהחבר׳ה הכי… הכל</p>
   <ol class="board">${st.wins.map((s,i)=>`<li class="brow ${i===0&&s.wins?'first':''}" ${s.wins ? `data-act="wins" data-n="${esc(s.n)}" role="button" tabindex="0" aria-label="${esc(s.n)}: ${s.wins} ניצחונות, לכל הרשימה"` : ''} style="--c:${COL[s.n]};--d:${i*40}ms"><span class="rk">${i===0&&s.wins?CROWN:i+1}</span><span class="chip">${esc(s.n.slice(0,1))}</span>
     <span class="nm">${esc(s.n)}<small>${s.best ? 'הכי: ' + esc(s.best.replace(/^מי\s+/, '').replace(/\?$/, '')) : s.wins ? 'רק בשאלות שעוד לא ענית עליהן' : 'עוד לא ניצח בכלום'}</small></span>
     <span class="w"><span data-count="${s.wins}">${s.wins}</span><small>ניצחונות</small>${s.wins ? '<em>לרשימה</em>' : ''}</span></li>`).join('')}</ol>
-  ${aw.length ? `<p class="lbl">פרסי החבורה</p><div class="awards">${awardHTML}</div>` : ''}
+  ${awardHTML.length ? `<p class="lbl">פרסי החבורה</p><div class="awards">${awardHTML.join('')}</div>` : ''}
   ${st.divisive || st.unanimous || st.sList.length ? `<p class="lbl">שאלות שיא</p>
     ${qrec(st.unanimous, 'הכי פה אחד', QSUB.u, 'u', st.uList.length)}
     ${st.divisive !== st.unanimous ? qrec(st.divisive, 'הכי במחלוקת', QSUB.d, 'd', st.dList.length) : ''}
@@ -2049,7 +2369,7 @@ function setMain(act, text, opt = {}){
   const b = $('#mainBtn');
   b.dataset.act = act; b.dataset.v = opt.v || ''; b.disabled = !!opt.dis;
   b.classList.toggle('hold', act === 'lock'); b.classList.toggle('ghost', !!opt.ghost);
-  b.classList.toggle('ready', !opt.dis && ['lock','next','box','tab','trstart','djump'].includes(act) && !(act === 'lock' && !S.sel));
+  b.classList.toggle('ready', !opt.dis && ['lock','next','box','tab','trstart','djump','mnext','madd','mtab'].includes(act) && !(act === 'lock' && !S.sel));
   b.style.setProperty('--p', 0); b.innerHTML = `<span>${esc(text)}</span>`;
 }
 
@@ -2090,16 +2410,17 @@ function render(soft){
   paintOnline(); if (inGame() && !ONL.has(me)) ping();
   $('#dock').hidden = !logged || title || S.view === 'onboard' || trRunning();
   if (logged) $('#meBtn').innerHTML = av(player(me), 42);
-  const tab = S.view === 'news' || (S.view === 'reveal' && S.from === 'news') ? 'news' : S.view === 'trivia' ? 'trivia' : S.view === 'daily' ? 'daily' : (S.view === 'stats' || (S.view === 'reveal' && S.from === 'stats')) ? 'stats' : (S.view === 'archive' || (S.view === 'reveal' && S.from === 'archive')) ? 'archive' : 'play';
+  const tab = S.view === 'news' || (S.view === 'reveal' && S.from === 'news') ? 'news' : ['trivia','mini','mg'].includes(S.view) ? 'mini' : S.view === 'help' ? 'help' : S.view === 'daily' ? 'daily' : (S.view === 'stats' || (S.view === 'reveal' && S.from === 'stats')) ? 'stats' : (S.view === 'archive' || (S.view === 'reveal' && S.from === 'archive')) ? 'archive' : 'play';
   const n = logged ? pending().length : 0;
   document.querySelectorAll('.tabs button').forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.v === tab);
+    if (b.dataset.v === 'mini') { const k = tab === 'mini' ? 0 : mPend('yn').length + mPend('wr').length; b.innerHTML = `מיני<br>גיימז${k ? `<b class="badge">${k}</b>` : ''}`; }
     if (b.dataset.v === 'play') b.innerHTML = `לשחק${n && tab !== 'play' ? `<b class="badge">${n}</b>` : ''}`;
   });
-  const v = {title:vTitle, play:vPlay, reveal:vReveal, empty:vEmpty, archive:vArchive, stats:vStats, onboard:vOnboard, trivia:vTrivia, daily:vDaily, news:vMail}[S.view];
+  const v = {title:vTitle, play:vPlay, reveal:vReveal, empty:vEmpty, archive:vArchive, stats:vStats, onboard:vOnboard, trivia:vTrivia, daily:vDaily, help:vHelp, mini:vMini, mg:vMg, news:vMail}[S.view];
   if (!v) return;
   const html = v(); if (typeof html !== 'string') return;
-  const typed = S.view === 'daily' && lastView === 'daily' ? ['wt','ct'].map(i => [i, $('#' + i)?.value]) : [];
+  const typed = S.view === 'help' && lastView === 'help' ? [['ht', $('#ht')?.value]] : S.view === 'daily' && lastView === 'daily' ? ['wt','ct'].map(i => [i, $('#' + i)?.value]) : [];
   const app = $('#app'); soft === true && S.view === lastView ? morph(app, html + demoNote()) : app.innerHTML = html + demoNote();
   typed.forEach(([i, t]) => { const e = $('#' + i); if (t && e && !e.value) e.value = t; });
   // הצ׳ט של הדיון יושב בתוך הדף, לא בחלון
@@ -2109,13 +2430,14 @@ function render(soft){
   if (S.view !== lastView) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); if (S.view === 'stats') countUp(app); lastView = S.view; }
   if (S.view === 'play') setMain('lock', busy ? 'נועל…' : S.sel ? `להחזיק כדי לנעול על ${S.sel}` : 'תבחר מישהו', {dis: !S.sel || busy});
   else if (S.view === 'reveal') S.from === 'archive' ? setMain('tab', 'חזרה להיסטוריה', {v:'archive', ghost:true}) : S.from === 'stats' ? setMain('tab', 'חזרה לסטטיסטיקות', {v:'stats', ghost:true}) : S.from === 'news' ? setMain('tab', 'חזרה לחדשות', {v:'news', ghost:true}) : setMain('next', n ? `לשאלה הבאה (${n})` : 'סיימת הכל');
-  else if (['archive','stats','news'].includes(S.view)) setMain('tab', n ? `לשחק (${n} מחכות)` : 'לשחק', {v:'play'});
+  else if (['archive','stats','news','help','mini'].includes(S.view)) setMain('tab', n ? `לשחק (${n} מחכות)` : 'לשחק', {v:'play'});
   else if (S.view === 'daily') { const x = dOf(dNow());
     if (S.day) setMain('dback', 'לדיון של היום', {ghost:true});
     else if (x && !myVote(x.q)) setMain('lock', busy ? 'נועל…' : S.sel ? `להחזיק כדי לנעול על ${S.sel}` : 'תבחר מישהו', {dis: !S.sel || busy});
     else setMain('tab', n ? `לשחק (${n} מחכות)` : 'לשחק', {v:'play'});
     dailyMain(); }
   else if (S.view === 'empty') setMain('box', 'להאכיל את התיבה');
+  else if (S.view === 'mg') mgMain();
   else if (S.view === 'trivia' && TR.phase === 'end') setMain('trstart', 'עוד סיבוב');
   else if (S.view === 'trivia' && TR.phase === 'intro') { const ok = trPool().length >= 3; setMain('trstart', ok ? 'יאללה מתחילים' : 'צריך עוד תשובות', {dis: !ok}); }
 }
@@ -2144,7 +2466,7 @@ let afterClose = null;
 const closeLayer = () => {
   $('#layer').innerHTML = '';
   if (afterClose) { const f = afterClose; afterClose = null; setTimeout(f, 350); }
-  if (S.chat && !dailyChat()) { const q = S.chat; S.chat = S.rep = S.mop = null; const b = $('#cmtb'); if (b) b.outerHTML = cmtBtn(q); paintRx(q); }
+  if (S.chat && !dailyChat()) { const q = S.chat; S.chat = S.rep = S.mop = null; const b = $('#cmtb'); if (b) b.outerHTML = cmtBtn(q); paintRx(q); paintHelp(); }
   paintMail();
 };
 const X = '<button class="x" data-act="close" aria-label="סגירה">×</button>';
@@ -2181,11 +2503,135 @@ function openBox(){
     <button class="btn" data-act="send"><span>להאכיל את התיבה</span></button>`);
   setTimeout(()=>$('#qt')?.focus(), 60);
 }
+/* ===== ההשקה של גרסה 8: כמעט עשרים שניות של כאוס. אפשר לדלג, ואפשר לבעוט בראשים ===== */
+const LSTK = [['🎮','מיני גיימז!','#ffd23f',0,8.3,4.2,1],['👍','כן!','#2fd9a0',0,49.6,3,-11],['👎','לא!','#ff6a5a',1,23.2,7.5,-6],['⚖️','קדימה תבחר!','#5b86ff',1,50.6,5.5,-4.5],['🎩','פתק בכובע!','#b77bff',1,36.3,7.5,13.5],['👬','זוג ההומואים!','#ff9a2e',1,7.4,6,-8],['⭐','סומן בכוכב!','#f6e04a',0,21.6,7.5,-8.5],['💔','אהבה נכזבת!','#ff5c9a',1,63.6,5.5,3],['🙏','עזרה מהחבר׳ה!','#29d3e6',0,35.4,3,4],['👉','מחליקים!','#2fd9a0',0,63.8,4.8,-7],['🏆','עוד פרסים!','#ffd23f',0,77.8,4.5,1],['😍','יש לך מעריץ!','#ff9a2e',1,78.6,4.5,-6]];   // [.., ימין?, גובה %, מרחק מהצד %, זווית]
+// הליהוק: מי עף ובאיזה סדר. מספרים = שחקן_תמונה וגודל. אותה הצגה בדיוק אצל כולם
+const LCAST = ('6_3:56 5_2:67 7_1:77 🎮:60 4_0:55 ' + '1_12:62 3_3:82 1_14:61 0_7:53 3_5:47 6_8:65 4_11:80 4_0:55 ' + '3_5:80 2_0:45 4_0:82 4_3:76 🙏:62 0_10:43 👍:66 0_6:47 🏆:72 1_14:76 5_2:77 '
+  + '0_1:82 0_10:63 🪩:70 0_2:73 1_10:74 3_7:52 🎮:62 3_0:55 1_15:74 3_3:64 🔥:66 4_3:58 2_0:45 🙏:60 2_4:43 5_6:64 7_11:75 👍:64 4_11:80 3_5:48 7_1:77 🏆:66 '
+  + '6_12:75 3_2:60 🍕:62 7_11:50 0_2:70 🙏:60 6_4:72 1_12:62 ⭐:64 4_11:78 0_6:47 👍:66 5_6:64 2_0:80 🪩:66 4_0:80 3_0:55 🏆:70 1_15:76 0_1:80 👎:64 6_8:65 3_3:82 🔥:66 '
+  + '3_0:82 6_4:72 👍:66 2_7:53 7_2:50 🏆:70 5_2:67 7_1:77 ⭐:66 3_3:64 3_5:80 👎:62 1_12:62 0_6:47 👍:60 1_10:74 4_0:82 💔:62 1_15:77 5_6:64 3_7:52 🪩:66 2_0:80 7_11:56 🔥:66 6_8:65').split(' ').map(x => { const [k, z] = x.split(':'); return [k, z / 100]; });
+const LURL = 'https://asafnah.github.io/mi/app/launch.mp3', LB = 390, LT = {w1:300, w2:2100, w3:4300, rise:4900, cnt:5700, boom:8040, suck:15840, fin:18375};   // LB = אורך פעימה בפסקול. הכול יושב על הקצב
+// פיצוצים [זמן, x, y, גודל] וטיסות של הנשר [זמן, משך, לאיזה כיוון, גובה]. אותם מספרים בתמונה ובצליל
+const LX = (() => { const {cnt:c, boom:b, fin:f} = LT, B = n => b + n * LB, F = n => f + n * LB; return [[c + 390, .16, .24, 78], [c + 1170, .84, .28, 88], [c + 1755, .2, .74, 96], [b, .5, .45, 200], [B(1), .16, .2, 112], [B(1.5), .86, .26, 112], [B(2), .24, .76, 124], [B(2.5), .82, .72, 116], [B(3.9), .84, .52, 92], [B(4.5), .62, .56, 100], [B(5.1), .4, .5, 92], [B(5.7), .17, .55, 100],
+  [B(6.5), .24, .62, 104], [B(7.5), .62, .3, 92], [B(9.5), .8, .5, 108], [B(10.5), .34, .36, 92], [B(12.5), .2, .7, 108], [B(13.5), .66, .6, 96], [B(15.5), .8, .74, 112], [B(16.5), .4, .45, 100], [B(17.8), .15, .5, 96], [B(18.4), .38, .56, 104], [B(19), .62, .48, 96], [B(19.5), .85, .56, 108],
+  [f, .5, .42, 190], [F(1), .13, .62, 104], [F(2), .87, .66, 104], [F(4), .16, .14, 100], [F(6), .85, .12, 100], [F(8.7), .84, .36, 88], [F(9.5), .55, .3, 92], [F(10.3), .22, .36, 88], [F(12), .14, .8, 112], [F(14), .86, .82, 112], [F(16), .5, .16, 150], [F(16.4), .14, .4, 116], [F(16.8), .87, .44, 116]]; })();
+const LEG = [[LT.boom + 3.3 * LB, 1500, -1, 24], [LT.boom + 17.2 * LB, 1150, 1, 26], [LT.fin + 8 * LB, 1700, -1, 6]];
+const EAGLE = `<svg viewBox="0 0 260 190" aria-hidden="true"><g stroke="#1b1130" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<g class="wg far"><path d="M128 92C112 62 104 34 108 4c10 6 15 13 18 21 2-9 7-16 14-21 2 10 2 17 0 25 6-6 13-9 21-10-1 11-5 19-11 26 7-2 13-2 19 1-6 9-13 15-21 19 4 1 8 4 11 8-9 9-18 15-31 19z" fill="#4a2c17"/></g>
+<path d="M72 98 14 84c5 7 7 12 7 17l-15 3c7 5 11 9 13 14l-12 7c12 5 28 5 42 0l34-12z" fill="#fff"/>
+<path d="M60 104c18-22 52-30 88-24 20 3 34 8 44 16-6 22-24 36-52 40-34 5-66-6-80-32z" fill="#6b3f20"/><path d="M92 118c10 8 24 12 38 11M104 106c9 7 20 10 32 9" fill="none" stroke-width="4"/>
+<path d="M118 134c-3 10-9 16-17 20m17-20c0 10-2 18-7 25m7-25c4 9 5 17 3 25M146 132c0 10-4 17-11 22m11-22c3 9 3 17 0 25m0-25c6 7 9 14 9 22" fill="none" stroke="#1b1130" stroke-width="11"/><path d="M118 134c-3 10-9 16-17 20m17-20c0 10-2 18-7 25m7-25c4 9 5 17 3 25M146 132c0 10-4 17-11 22m11-22c3 9 3 17 0 25m0-25c6 7 9 14 9 22" fill="none" stroke="#ffc233" stroke-width="5"/>
+<path d="M164 76c10-20 32-28 50-20 13 6 19 17 17 29-3 15-17 24-34 25-14 1-24-1-33-6 6-3 8-7 8-12-6 0-10-1-13-4 4-3 6-7 5-12z" fill="#fff"/>
+<path d="M226 66c14 0 24 7 26 20 1 9-3 16-9 20 0-7-3-11-9-13" fill="#ffc233"/><path class="jaw" d="M210 97c8 5 17 6 26 3-4 10-13 15-24 13-7-1-12-5-14-10z" fill="#ff9a2e"/><path d="M208 95c8-2 17-2 26-2" fill="none"/>
+<circle cx="211" cy="76" r="8" fill="#ffd23f"/><circle cx="213" cy="76" r="3" fill="#1b1130" stroke="none"/><path d="M196 62l27 9" stroke-width="7"/>
+<g class="wg"><path d="M150 94C120 88 82 66 66 36 56 18 56 6 60-8c10 5 17 12 21 21 0-10 3-18 9-25 6 9 8 18 7 28 5-8 11-13 19-16 2 11 0 20-5 29 7-4 14-5 22-3-2 9-7 16-14 21 7 0 13 2 18 6-5 6-11 9-18 11 9 4 22 14 31 30z" fill="#7d4a26"/><path d="M96 30c8 18 20 34 38 48M118 34c4 12 11 24 22 34" fill="none" stroke-width="4"/></g></g></svg>`;
+let lclip = null; const lready = () => lclip ||= snd.clip(LURL);
+function launch(){
+  if (!motion || $('#show')) return Promise.resolve();
+  return new Promise(res => {
+    const V = NEWS[0].v, box = document.createElement('div'); box.id = 'show'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', `התחילה גרסה ${V}`);
+    box.innerHTML = `<div class="shk"><i class="srays"></i><i class="ssir a"></i><i class="ssir b"></i><canvas></canvas><div class="sch">${CHEST}</div><div class="stx" aria-live="polite"></div><div class="sst" aria-hidden="true"></div><canvas class="xpc"></canvas><div class="sky" aria-hidden="true"></div></div><button class="skps">דילוג</button>`;
+    document.body.append(box); document.body.classList.add('showing');
+    const q = x => box.querySelector(x), cv = q('canvas'), g = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), shk = q('.shk'), stx = q('.stx'), sst = q('.sst'), ch = q('.sch');
+    let W, H, alive = true, raf = 0, mode = 'fall', cast = 0, au = null, sd = 8; const B = [], P = [], R = [], X = [], EV = [], IM = {}, xc = q('.xpc'), xg = xc.getContext('2d'), sky = q('.sky');
+    const size = () => { W = innerWidth; H = innerHeight; cv.width = xc.width = W * dpr; cv.height = xc.height = H * dpr; }; size(); addEventListener('resize', size);
+    const rand = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // "אקראי" קבוע: כולם רואים אותו דבר
+    const ran = (a, b) => a + rand() * (b - a), col = () => PAL[Math.floor(rand() * PAL.length)], at = (ms, f) => EV.push([ms, f]), fxp = (...a) => { if (!au) snd.play(...a); };
+    // הראשים של החבר׳ה, מוקטנים פעם אחת
+    const srcOf = k => { const [n, i] = k.split('_'), l = (typeof HEADS !== 'undefined' && HEADS[NAMES[n]]) || []; return l[i] || l[0]; };
+    const loads = [...new Set(LCAST.map(x => x[0]))].map(k => new Promise(ok => {
+      if (!k.includes('_')) { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.font = '72px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(k, 48, 54); IM[k] = c; return ok(); }
+      const src = srcOf(k), im = new Image(); if (!src) return ok(); im.onerror = ok; im.onload = () => { const z = 170 / Math.max(im.width, im.height), c = document.createElement('canvas'); c.width = im.width * z; c.height = im.height * z; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); IM[k] = c; ok(); }; im.src = src; }));
+    const body = (x, y, vx, vy) => { if (B.length > 64) B.shift(); const [k, z] = LCAST[cast++ % LCAST.length], im = IM[k] || IM['🎮']; B.push({im, x, y, vx, vy, r:ran(-3, 3), vr:ran(-7, 7), s:z * Math.min(1.15, W / 390)}); };
+    const burst = (x, y, n, v) => { for (let i = 0; i < n; i++) { const a = ran(-Math.PI, 0); body(x, y, Math.cos(a) * ran(v * .3, v), Math.sin(a) * ran(v * .55, v)); } };
+    const sparks = (x, y, n, v, c) => { for (let i = 0; i < n; i++) { const a = ran(0, 6.283), k = ran(v * .15, v), p = {x, y, vx:Math.cos(a) * k, vy:Math.sin(a) * k, c:c || col(), t:0, l:ran(.7, 1.7), w:ran(5, 12), r:ran(0, 6), vr:ran(-12, 12)}; if (P.length < 420) P.push(p); } };
+    const ring = (x, y, c) => R.push({x, y, t:0, c});
+    // פיצוץ מצויר: הבזק, כוכב אש, עשן ורסיסים
+    const blow = (x, y, z) => { z *= Math.min(1.35, Math.max(.9, W / 390)); X.push({x, y, z, t:0, a:ran(0, 6), k:Array.from({length:26}, (_, i) => i % 2 ? ran(.5, .64) : ran(.84, 1.12)), s:Array.from({length:8}, (_, i) => [i * .785 + ran(-.3, .3), ran(.55, 1.05), ran(.2, .36)])}); sparks(x, y, Math.round(z / 6), z * 5.5, '#ffb52e'); };
+    const quake = k => { shk.style.setProperty('--k', k + 'px'); shk.classList.remove('q'); void shk.offsetWidth; shk.classList.add('q'); vib(Math.min(60, k * 3)); };
+    const word = (html, cls) => { stx.innerHTML = `<div class="${cls}">${html}</div>`; }, zoom = z => ch.style.setProperty('--z', z);
+    const DT = 1 / 60, step = () => {
+      for (let i = X.length; i--;) if ((X[i].t += DT / .8) >= 1) X.splice(i, 1);
+      for (let i = R.length; i--;) if ((R[i].t += DT * 1.5) >= 1) R.splice(i, 1);
+      for (let i = P.length; i--;) { const p = P[i]; p.t += DT; if (p.t > p.l) { P.splice(i, 1); continue; } p.vy += 620 * DT; p.vx *= .985; p.vy *= .985; p.x += p.vx * DT; p.y += p.vy * DT; p.r += p.vr * DT; }
+      const cx = W / 2, cy = H * .5;
+      for (let i = B.length; i--;) { const b = B[i], h = b.im.height * b.s / 2, w = b.im.width * b.s / 2;
+        if (mode === 'suck') { const dx = cx - b.x, dy = cy - b.y, d = Math.hypot(dx, dy) || 1; b.vx += (dx / d * 5200 - dy / d * 2600) * DT; b.vy += (dy / d * 5200 + dx / d * 2600) * DT; b.vx *= .93; b.vy *= .93; b.s *= d < 170 ? .9 : .995; if (d < 40 || b.s < .06) { B.splice(i, 1); continue; } }
+        else { b.vy += 1700 * DT; if (b.y > H - h) { b.y = H - h; b.vy *= -.74; b.vx *= .97; b.vr = b.vx / 60 + ran(-2, 2); if (Math.abs(b.vy) < 90) b.vy = 0; } if (b.x < w && b.vx < 0 || b.x > W - w && b.vx > 0) { b.vx *= -.85; b.vr *= -1; } }
+        b.x += b.vx * DT; b.y += b.vy * DT; b.r += b.vr * DT; } };
+    const draw = () => { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      for (const r of R) { g.globalAlpha = 1 - r.t; g.strokeStyle = r.c; g.lineWidth = 26 * (1 - r.t) + 2; g.beginPath(); g.arc(r.x, r.y, r.t * Math.max(W, H) * .8, 0, 7); g.stroke(); }
+      for (const p of P) { g.globalAlpha = Math.max(0, Math.min(1, (p.l - p.t) * 3)); g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillRect(-p.w / 2, -p.w / 3, p.w, p.w * .66); g.restore(); }
+      g.globalAlpha = 1; for (let i = B.length; i--;) { const b = B[i], h = b.im.height * b.s / 2, w = b.im.width * b.s / 2; g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.drawImage(b.im, -w, -h, w * 2, h * 2); g.restore(); }
+      if (X.length || xc._on) { xg.setTransform(dpr, 0, 0, dpr, 0, 0); xg.clearRect(0, 0, W, H); xc._on = X.length; xg.lineJoin = 'round';
+        for (const e of X) { const u = e.t, o = 1 - (1 - Math.min(1, u * 2.6)) ** 3, f = u < .42 ? 1 : Math.max(0, 1 - (u - .42) / .3); xg.save(); xg.translate(e.x, e.y);
+          for (const [a, d, r] of e.s) { const k = Math.min(1, u * 1.7); xg.globalAlpha = Math.min(1, (1 - u) * 1.6) * .92; xg.beginPath(); xg.arc(Math.cos(a) * d * e.z * k, Math.sin(a) * d * e.z * k - u * 34, r * e.z * (.55 + k * .6), 0, 7); xg.fillStyle = u > .3 ? '#5a4a6e' : '#8d7aa3'; xg.fill(); xg.lineWidth = 4; xg.strokeStyle = '#1b1130'; xg.stroke(); }
+          xg.globalAlpha = 1; if (f > 0) { xg.rotate(e.a + u * .5); [['#ff4a1c', 1], ['#ff9a1f', .77], ['#ffe04a', .54], ['#fff', .3]].forEach(([c, m], i) => { xg.beginPath(); e.k.forEach((k, j) => { const a = j / 26 * 6.2832, r = e.z * m * k * o * f; xg.lineTo(Math.cos(a) * r, Math.sin(a) * r); }); xg.closePath(); xg.fillStyle = c; xg.fill(); if (!i) { xg.lineWidth = 6; xg.strokeStyle = '#1b1130'; xg.stroke(); } }); }
+          xg.restore(); if (u < .09) { xg.globalAlpha = 1 - u / .09; xg.fillStyle = '#fff'; xg.beginPath(); xg.arc(e.x, e.y, e.z * 1.25, 0, 7); xg.fill(); xg.globalAlpha = 1; } } } };
+    // השעון: אם יש פסקול הולכים אחריו. נתקע (הטלפון השתיק)? עוברים לשעון רגיל מאותה נקודה
+    let p0 = 0, sim = 0, was = -1, wasAt = 0; const now = () => { const p = performance.now(); if (!au) return p - p0; const a = au.now() * 1000; if (a > was + .5) { was = a; wasAt = p; } else if (p - wasAt > 700) { au.stop(0); au = null; p0 = p - Math.max(0, was); } return a; };
+    const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); const t = now(); if (t - sim > 900) sim = t - 300; while (sim < t) { while (EV.length && EV[0][0] <= sim) EV.shift()[1](); step(); sim += 1000 / 60; } draw(); };
+    const kick = (x, y) => B.forEach(b => { const dx = b.x - x, dy = b.y - y, d = Math.hypot(dx, dy); if (d < 190) { const p = (1 - d / 190) * 1500 + 300; b.vx += dx / (d || 1) * p; b.vy += dy / (d || 1) * p - 520; b.vr = Math.random() * 28 - 14; } });
+    box.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; kick(e.clientX, e.clientY); sparks(e.clientX, e.clientY, 14, 420); snd.play('pop', Math.floor(Math.random() * 8)); });
+    const end = () => { if (!alive) return; alive = false; cancelAnimationFrame(raf); removeEventListener('resize', size); if (au) au.stop(.7); snd.hush(false); box.classList.add('bye'); document.body.classList.remove('showing'); setTimeout(() => { box.remove(); res(); }, 260); };
+    q('.skps').onclick = end;
+    const {w1, w2, w3, rise, cnt, boom, suck, fin} = LT, beat = n => boom + n * LB;
+    // סצנה 1: שקט. דפיקות לב. ואז משהו קורה לתיבה
+    at(w1, () => { word('רגע…', 'w1'); fxp('thud'); quake(4); ch.classList.add('shiver'); });
+    at(w1 + 500, () => ch.classList.remove('shiver'));
+    at(w2, () => { word('רגע רגע…', 'w1'); fxp('thud'); quake(7); zoom(1.12); });
+    [1150, 2950, 3600].forEach((t, i) => { at(t, () => { zoom(1.1 + i * .06); vib(20); }); at(t + 170, () => zoom(i ? 1.12 : 1)); });
+    at(w3, () => { word('משהו לא בסדר עם התיבה', 'w1'); fxp('burp'); quake(12); zoom(1.3); ch.classList.add('shiver'); box.classList.add('alarm'); });
+    at(rise, () => fxp('rise', 2.9));
+    // סצנה 2: ספירה לאחור, וכל מספר יורק ראשים
+    [3, 2, 1].forEach((n, i) => at(cnt + i * 2 * LB, () => { word(n, 'cnt'); box.dataset.n = n; fxp('slam', i * 2); quake(10 + i * 5); zoom(1.4 + i * .22); ring(W / 2, H * .5, PAL[i * 2]); burst(W / 2, H * .46, [5, 8, 11][i], 900 + i * 180); }));
+    // סצנה 3: בום
+    at(boom, () => { box.classList.remove('alarm'); box.classList.add('boom'); box.dataset.n = ''; word(`<b>${V}</b>`, 'big8'); fxp('boom'); fxp('tada'); fxp('crowd', 3); quake(26); sparks(W / 2, H * .45, 170, 1150); burst(W / 2, H * .45, 22, 1500); ch.classList.add('off'); });
+    ['#fff', '#ffd23f', '#ff4f8b'].forEach((c, i) => at(boom + i * 160, () => ring(W / 2, H * .45, c)));
+    at(beat(3), () => { fxp('horn'); [.15, .85].forEach(x => sparks(W * x, H * .8, 50, 900)); });
+    // סצנה 4: כאוס. כל מדבקה נוחתת על פעימה, רעידות אדמה, זיקוקים וראש ענק שעובר באמצע
+    at(beat(5.2), () => word('', ''));
+    LSTK.forEach(([e, t, c, rt, top, side, rot], i) => at(beat(6 + i), () => { const d = document.createElement('div'); d.className = 'stk'; d.style.cssText = `--c:${c};--r:${rot}deg;top:${top}%;${rt ? 'right' : 'left'}:${side}%`; d.innerHTML = `<span>${e}</span>${esc(t)}`; sst.append(d); fxp('slam', i % 7); quake(7); sparks(W * (rt ? .73 : .27), H * (top + 3) / 100, 16, 480, c); }));
+    [6, 9, 12, 15].forEach((n, i) => at(beat(n) + 1, () => { B.forEach(b => { b.vy -= ran(700, 1500); b.vx += ran(-500, 500); b.vr = ran(-14, 14); }); fxp('thud'); quake(16); for (let k = 0; k < 6; k++) body(i % 2 ? -40 : W + 40, ran(H * .1, H * .5), (i % 2 ? 1 : -1) * ran(400, 900), ran(-500, 100)); }));
+    [7.5, 10.5, 13.5, 16.5].forEach(n => at(beat(n), () => { const x = ran(W * .15, W * .85), y = ran(H * .12, H * .5); ring(x, y, col()); sparks(x, y, 60, 760); fxp('boom', 1.7); }));
+    [['3_2', 9.5], ['3_0', 14]].forEach(([k, n], i) => { let im; at(beat(n), () => { const src = srcOf(k); if (!src) return; im = document.createElement('img'); im.className = 'giant ' + (i ? 'rtl' : ''); im.alt = ''; im.src = src; sst.append(im); fxp('slide', i ? 0 : 1); }); at(beat(n) + 1700, () => im?.remove()); });
+    // סצנה 5: התיבה בולעת הכול, גם את המוזיקה
+    at(suck, () => { mode = 'suck'; ch.classList.remove('off'); ch.classList.add('eat'); zoom(1.25); sst.classList.add('sucked'); fxp('rise', 1.5); box.classList.remove('boom'); });
+    [1, 2, 3].forEach(n => at(suck + n * LB, () => { fxp('chomp'); quake(6); }));
+    at(suck + 4.4 * LB, () => { sst.innerHTML = ''; B.length = 0; fxp('burp'); zoom(.8); ch.classList.remove('eat', 'shiver'); });
+    // סוף: הכותרת, והראשים חוזרים ואפשר לבעוט בהם
+    at(fin, () => { mode = 'fall'; box.classList.add('boom', 'fin'); ch.classList.remove('eat', 'shiver', 'off'); zoom(1.05); word(`<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${V}!`)}</div><button class="btn" data-s="go"><span>יאללה, מה חדש?</span></button><small>אפשר לבעוט בראשים</small>`, 'fin8'); stx.querySelector('[data-s=go]').onclick = end; fxp('boom'); fxp('fanfare'); fxp('crowd', 3.5); quake(22); ring(W / 2, H * .4, '#fff'); sparks(W / 2, H * .4, 170, 1100); burst(W / 2, H * .4, 26, 1400); q('.skps').hidden = true; });
+    [3, 6, 9, 16].forEach(n => at(fin + n * LB, () => { const x = ran(W * .15, W * .85), y = ran(H * .1, H * .35); sparks(x, y, n > 9 ? 120 : 60, n > 9 ? 950 : 700); ring(x, y, col()); if (n > 9) quake(14); }));
+    // לאורך כל הדרך: פיצוצים, ונשר שחוצה את המסך, צווח ומפציץ
+    LX.forEach(([t, x, y, z], i) => at(t + 2, () => { blow(W * x, H * y, z); if (z > 100) quake(z > 150 ? 26 : 13); if (i % 3 === 0) fxp('boom', 1.4); }));
+    LEG.forEach(([t, d, dir, top]) => { let e; at(t, () => { e = document.createElement('div'); e.className = 'egl' + (dir < 0 ? ' rtl' : ''); e.style.cssText = `top:${top}%;--d:${d}ms`; e.innerHTML = `<div>${EAGLE}</div>`; sky.append(e); fxp('eagle'); }); at(t + d + 60, () => e?.remove()); });
+    EV.sort((a, b) => a[0] - b[0]);
+    // מחכים רגע לפרצופים ולפסקול. לא הגיעו? מתחילים בלי, עם הצלילים הרגילים
+    snd.hush(true); const late = ms => new Promise(r => setTimeout(r, ms));
+    Promise.all([Promise.race([Promise.all(loads), late(2500)]), Promise.race([lready(), late(3500)])]).then(([, clip]) => { if (!alive) return; au = snd.run(clip); if (!au) lclip = null; p0 = wasAt = performance.now(); raf = requestAnimationFrame(loop); });
+  });
+}
 /* ===== מה חדש: חלון חגיגי בכניסה הראשונה אחרי עדכון =====
    בכל עדכון מוסיפים שורה בראש הרשימה. v = מספר הגרסה, new = [אימוג׳י, כותרת, הסבר] */
 const NEWS = [
   // plus: תוספות בתוך אותה גרסה, מהישנה לחדשה. כל אחד מקבל חלון רק על התוספות שעוד לא ראה
   // פריט עם שם רביעי: בחלון של התוספת השם הראשון הוא הכותרת הגדולה, והרביעי מופיע ברשימה
+  {v:8, d:'26.12', gala:true, new:[
+    ['🎮','מיני גיימז','העמוד של הטריוויה גדל. עכשיו יש שם שלושה משחקים, ולכל אחד נתונים ופרסים משלו.'],
+    ['👍','כן ולא','שואלים שאלה, וכולם עונים רק כן או לא. מתחיל ריק, אז תהיו יצירתיים.'],
+    ['⚖️','מתמעדיף','קדימה תבחר: שתי אפשרויות, וחייבים לבחור אחת. ככל שיותר נורא, יותר טוב.'],
+    ['🎩','אתם בוחרים את הדיון של מחר','כל יום 8 שאלות בפינה היומית. כל אחד שם פתק אחד בכובע, ובחצות שולפים. הכול סודי עד אז, ומי שלא בחר הולך על רנדום.'],
+    ['🙏','עזרה מהחבר׳ה','עמוד חדש: צריך עצה? משגרים שאלה חופשית לכולם, ולכל שאלה יש צ׳אט משלה. בלי הצבעות, רק עצות. טובות פחות או יותר.'],
+    ['⭐','סומן בכוכב','מצאת שאלה טובה? לוחצים על הכוכב לידה והיא נשמרת באוסף שלך בהיסטוריה. האוספים פתוחים לכולם, ומי ששאל מקבל על זה הודעה.'],
+    ['📣','מי בחר את הדיון?','כל יום הודעה בחדשות: מה הדיון היומי של היום, ומי הצביע לו. או רנדום.'],
+    ['👬','זוג ההומואים','פרס חדש: הזוג עם הכי הרבה מאצ׳ים. מאצ׳ זה כשבאותה שאלה אתה הצבעת לו והוא הצביע לך.'],
+    ['💔','אהבה נכזבת','מי מצביע למישהו שוב ושוב, ולא מקבל כלום בחזרה.'],
+    ['😍','המעריץ שלך','ב״אתה במספרים״: מי הצביע לך הכי הרבה, ועם מי יש לך הכי הרבה מאצ׳ים. לוחצים ורואים את השאלות.'],
+    ['🏆','הצג הכל בפרסים','כל פרס נפתח: הדירוג של כולם, והשאלות שמאחוריו.'],
+    ['👉','מחליקים בין העמודים','אצבע הצידה ועוברים עמוד. גם באפליקציה וגם באתר.'],
+    ['🔔','התראות לטלפון','באפליקציה: הגדרות, התראות. מדליקים, ובוחרים בדיוק על מה להודיע לך. וכשהמשחק פתוח, כל חדשה מגיעה עם פלוץ.'],
+    ['⏱️','כמה זמן על הכיסא','מי בילה הכי הרבה זמן בתור בוס, ומי בתור פאקינג לוזר. חישבנו אחורה מהיום שהטבלה עלתה.'],
+    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['🤔','תגובה חדשה','אחרי לייק, אנלייק ולב הגיע גם 🤔. לשאלות, להודעות ולאיחולים.']]},
   {v:7, d:'24.12', gala:true, plus:[[
     ['📌','אין לאן לברוח. נגמר הבית זונות.','השאלה שקיבלת נשארת עד שתענה עליה. ריענון, יציאה או מעבר לשונית כבר לא יעזרו.','אי אפשר יותר לדלג'],
     ['⏭️','סקיפ אחד ביום','כפתור קטן למעלה בשאלה. פעם אחת ביום, וזהו עד מחר. ומי שדילגת עליה עוד תחזור.'],
@@ -2199,7 +2645,7 @@ const NEWS = [
     ['📊','כל מספר נפתח','בסטטיסטיקות לוחצים על כל מלבן ורואים את כל השאלות שמאחוריו: מתי הצבעת לעצמך, מתי היית עם הרוב, מתי היית לבד, ועל מה הסכמת עם כל אחד.'],
     ['📈','50 במקום 20','הרשימות של הכי פה אחד והכי במחלוקת גדלו ל-50 שאלות. יש על מה לריב.'],
     ['📸','נוספו פרצופים חדשים','בהצלחה לכולם.']],
-   // small של הגרסה הנוכחית: הפתעות. לא בחלון שקופץ, כן כשפותחים את ״מה חדש״ בעצמך וב״כל הגרסאות״
+   // small של הגרסה הנוכחית (עכשיו 8): הפתעות. לא בחלון שקופץ, כן כשפותחים את ״מה חדש״ בעצמך וב״כל הגרסאות״
    small:[['📬','לא מפספסים חדשות','כל מה שעוד לא ראית מופיע בחדשות עם עיגול אדום, והוא נעלם רק אחרי שההודעה הייתה מולך על המסך. למטה יש ״הצג עוד״ להודעות ישנות יותר.'],
     ['👀','כל השאלות ששאלת','בסטטיסטיקות, ב״האכלת את התיבה״, רואים גם שאלות שלך שעוד לא ענית עליהן. התוצאות נשארות נעולות עד שתענה.'],
     ['🪿','שמאלץ אווז','ליד הפין והפינג, למי שמחובר. חייך אכלת אותה.']]},
@@ -2255,29 +2701,32 @@ const NEWS = [
 ];
 // חגיגת גרסה 7: ההכרזה קופצת שוב לכולם, פעם אחת, מ-7:00 בבוקר ב-24.12 (שעון ישראל), וכל אותו יום יושבת גם בראש החדשות.
 // נספר כתוספת אחת. אם יתווסף plus לגרסה 7, האינדקס שלו מתחיל אחרי החגיגה (had - 1)
-const AGAIN = {v:7, at:Date.parse('2026-12-24T07:00:00+02:00'), day:'2026-12-24'};
+const AGAIN = {v:7, at:Date.parse('2026-12-24T07:00:00+02:00')};
+const PINV = 8;   // ״התחילה גרסה X!״ בראש החדשות, עד שאסף אומר אחרת או עד הגרסה הבאה
 const VER = NEWS[0].v, REVN = () => (NEWS[0].plus || []).length + (VER === AGAIN.v && Date.now() >= AGAIN.at ? 1 : 0), plusOf = (n, from = 0) => (n.plus || []).slice(from).reverse().flat(), allNew = n => plusOf(n).concat(n.new);
 // כל מה שגרסה 6 הביאה, ערוך על שולחן. מי שפספס אותה מקבל גם הסברים
-function feast(o, item, full){
-  const good = allNew(o).concat(o.small || []), bugs = (o.fix || []).concat(o.smallFix || []), chip = ([e, t]) => `<li><span aria-hidden="true">${e}</span>${esc(t)}</li>`;
-  return `<section class="feast"><h4>גרסה ${o.v} הביאה המון לשולחן</h4>${full ? `<ul class="nlist sm">${good.concat(bugs).map(item).join('')}</ul>` : `<ul class="dishes">${good.map(chip).join('')}</ul><p>וגם ${bugs.length} באגים שכבר לא איתנו</p><ul class="dishes bugs">${bugs.map(chip).join('')}</ul>`}<div class="tbl" aria-hidden="true"><i></i><i></i></div></section>`;
+function feast(o, item, full, all){
+  const good = allNew(o).concat((o.small || []).filter(x => all || x[1] !== 'שמאלץ אווז')), bugs = (o.fix || []).concat(o.smallFix || []), chip = ([e, t]) => `<li><span aria-hidden="true">${e}</span>${esc(t)}</li>`;
+  return `<section class="feast"><h4>גרסה ${o.v} הביאה המון לשולחן</h4>${full ? `<ul class="nlist sm">${good.concat(bugs).map(item).join('')}</ul>` : `<ul class="dishes">${good.map(chip).join('')}</ul>${bugs.length ? `<p>וגם ${bugs.length} באגים שכבר לא איתנו</p><ul class="dishes bugs">${bugs.map(chip).join('')}</ul>` : ''}`}<div class="tbl" aria-hidden="true"><i></i><i></i></div></section>`;
 }
+let launched = false;
 function showNews(force){
   const seen = ls.get('mmh-ver') || 0;
   const had = ls.get('mmh-rev') || 0, rev = seen >= VER && !force && had < REVN(), gala = rev && VER === AGAIN.v && had < 1;   // ראה את הגרסה, אבל לא את התוספת
   if (!force && seen > VER || !force && seen === VER && !rev) return false;
+  if (!force && !launched && NEWS[0].gala && seen < VER && motion) { launched = true; const id = me; launch().then(() => { if (me === id && !$('#layer').innerHTML) showNews(); }); return true; }   // קודם ההשקה, ואז הרשימה
   ls.set('mmh-ver', VER); ls.set('mmh-rev', REVN()); setTimeout(() => pushState(true), 50);
   // מי שפספס כמה עדכונים רואה את כולם; בלי היסטוריה מראים את האחרון ואת זה שלפניו
-  const list = gala ? NEWS.slice(0, 2) : rev ? [{v:VER, new:plusOf(NEWS[0], had - (VER === AGAIN.v ? 1 : 0))}] : force || !seen ? NEWS.slice(0, 2) : NEWS.filter(n => n.v > seen || NEWS[0].v === 7 && n.v === 6).slice(0, 4), [top, ...old] = list;
+  const list = gala ? NEWS.slice(0, 2) : rev ? [{v:VER, fest:true, new:plusOf(NEWS[0], had - (VER === AGAIN.v ? 1 : 0))}] : force || !seen ? NEWS.slice(0, 2) : NEWS.filter(n => n.v > seen || NEWS[0].gala && n.v === VER - 1).slice(0, 4), [top, ...old] = list;
   const big = !top.gala && top.new.find(x => x[3]);   // כותרת משלו לחלון של תוספת
   let i = 0;
   const item = ([e, t, x, u]) => `<li style="--d:${350 + i++ * 90}ms"><span class="e" aria-hidden="true">${e}</span><div><b>${esc(big && u || t)}</b><p>${esc(x)}</p></div></li>`;
-  $('#layer').innerHTML = `<div class="veil nveil" data-act="close"><div class="card sheet news ${top.gala ? 'gala' : ''}" role="dialog" aria-modal="true" aria-label="עדכון חדש, גרסה ${top.v}">
-    <div class="nhero"><i class="nrays" aria-hidden="true"></i><button class="x" data-act="close" aria-label="סגירה">×</button>${top.gala ? `<div class="flags" aria-hidden="true">${PAL.concat(PAL).slice(0,11).map((c,i) => `<i style="--c:${c};--i:${i}"></i>`).join('')}</div>` : ''}<div class="nchest" aria-hidden="true">${CHEST}</div>${top.gala ? `<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${top.v}!`)}</div>` : big ? `<span class="nver up">עדכון חדש!</span>${big[1].split('. ').map((t, i) => `<div class="trlogo two">${letters(t.replace(/\.$/, '') + '.')}</div>`).join('')}` : `<div class="trlogo">${letters('עדכון חדש!')}</div><span class="nver">גרסה ${top.v}</span>`}</div>
-    <div class="nbody"><p class="nlbl">מה נוסף</p><ul class="nlist">${allNew(top).concat(force === true && top.small || []).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
-      ${old.map(o => o.v === 6 && top.v === 7 ? feast(o, item, seen < 6 && !force) : `<p class="nlbl sm">${o.v === top.v - 1 ? 'ובעדכון הקודם' : `ובגרסה ${o.v}`}</p><ul class="nlist sm">${allNew(o).concat(o.fix || []).map(item).join('')}</ul>`).join('')}</div>
+  $('#layer').innerHTML = `<div class="veil nveil" data-act="close"><div class="card sheet news ${top.gala || top.fest ? 'gala' : ''}" role="dialog" aria-modal="true" aria-label="עדכון חדש, גרסה ${top.v}">
+    <div class="nhero"><i class="nrays" aria-hidden="true"></i><button class="x" data-act="close" aria-label="סגירה">×</button>${top.gala || top.fest ? `<div class="flags" aria-hidden="true">${PAL.concat(PAL).slice(0,11).map((c,i) => `<i style="--c:${c};--i:${i}"></i>`).join('')}</div>` : ''}<div class="nchest" aria-hidden="true">${CHEST}</div>${top.gala ? `<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${top.v}!`)}</div>` : big ? `<span class="nver up">עדכון חדש!</span>${big[1].split('. ').map((t, i) => `<div class="trlogo two">${letters(t.replace(/\.$/, '') + '.')}</div>`).join('')}` : `<div class="trlogo">${letters('עדכון חדש!')}</div><span class="nver">גרסה ${top.v}</span>`}</div>
+    <div class="nbody">${force === true && top.gala && motion ? '<button class="more nmore rly" data-act="relaunch">▶ לראות שוב את ההשקה</button>' : ''}${pushCTA()}<p class="nlbl">מה נוסף</p><ul class="nlist">${allNew(top).concat(force === true && top.small || []).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
+      ${old.map(o => top.gala && o.v === top.v - 1 ? feast(o, item, seen < o.v && !force, force === true) : `<p class="nlbl sm">${o.v === top.v - 1 ? 'ובעדכון הקודם' : `ובגרסה ${o.v}`}</p><ul class="nlist sm">${allNew(o).concat(o.fix || []).map(item).join('')}</ul>`).join('')}</div>
     <div class="nfoot"><button class="btn" data-act="close"><span>יאללה, סבבה</span></button></div></div></div>`;
-  snd.play(top.gala ? 'tada' : 'fanfare'); confetti(); setTimeout(confetti, 700); if (top.gala) [1500, 2600].forEach(t => setTimeout(confetti, t)); vib([40,60,40]);
+  snd.play(top.gala || top.fest ? 'tada' : 'fanfare'); confetti(); setTimeout(confetti, 700); if (top.gala || top.fest) [1500, 2600].forEach(t => setTimeout(confetti, t)); vib([40,60,40]);
   return true;
 }
 // כל הגרסאות: בתחתית עמוד החדשות
@@ -2287,12 +2736,46 @@ function openVers(){
   const li = ([e, t, x]) => `<li style="--d:0ms"><span class="e" aria-hidden="true">${e}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></li>`;
   sheet(`<div class="sh-h"><h3 style="flex:1">כל הגרסאות</h3>${X}</div><div class="vers">${NEWS.map(n => `<section><p class="nlbl">גרסה ${n.v} <small>${n.d}${n.v === VER ? ' · הגרסה הנוכחית' : ''}</small></p><ul class="nlist sm">${allNew(n).map(li).join('')}</ul>${n.small ? `<p class="nlbl sm">ועוד דברים קטנים</p><ul class="nlist sm">${n.small.map(li).join('')}</ul>` : ''}${n.fix ? `<p class="nlbl sm">באגים שתוקנו</p><ul class="nlist sm">${n.fix.concat(n.smallFix || []).map(li).join('')}</ul>` : ''}</section>`).join('')}</div>`);
 }
+/* ===== התראות לטלפון. עובד רק באפליקציה: הדף עצמו יושב בתוך גוגל, ושם אי אפשר ===== */
+const PKIND = [['ask','❓','שאלה חדשה במשחק'],['chat','💬','הודעות בצ׳ט','בשאלות שענית עליהן, בדיון היומי ובעזרה'],['rep','↩️','מישהו הגיב לך'],['like','👍','לייקים ותגובות','לשאלות, להודעות ולאיחולים שלך'],['star','⭐','סימנו את השאלה שלך בכוכב'],['set','🔨','שאלה הוכרעה'],['day','🗣️','עלה הדיון היומי'],['wish','🌅','מישהו הוסיף איחול'],['rem','⏰','תזכורת לאחל','ב-10:00, ושוב ב-18:00 אם שכחת'],['help','🙏','מישהו צריך עצה'],['mini','🎮','שאלה חדשה במיני גיימז'],['rec','🧠','מישהו שבר את שיא הטריוויה'],['ver','🎉','גרסה חדשה']];
+const push = {
+  st: Object.assign({on:false, off:[], fart:true}, ls.get('mmh-push') || {}), busy:false,
+  can: () => !!APP && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+  save(){ ls.set('mmh-push', push.st); },
+  async sub(make){ const reg = await navigator.serviceWorker.ready; let s = await reg.pushManager.getSubscription(); if (!s && make) { const k = (await api.pushkey()).k.replace(/-/g,'+').replace(/_/g,'/'), b = atob(k + '='.repeat((4 - k.length % 4) % 4)); s = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:Uint8Array.from(b, c => c.charCodeAt(0))}); } return s; },
+  pack: s => { const j = s.toJSON(); return {e:j.endpoint, k:j.keys.p256dh, a:j.keys.auth}; },
+  send: async s => { await api.pushset(me, push.pack(s), push.st.off.join(' ')); push.st.as = me + '|' + s.endpoint + '|' + push.st.off.join(' '); push.save(); },
+  // בכל כניסה: הטלפון החליף כתובת, או שהתחלף השחקן? מעדכנים את השרת בשקט
+  async sync(){ if (!push.st.on || !push.can() || !me) return; try { if (Notification.permission !== 'granted') { push.st.on = false; push.save(); return; } const s = await push.sub(true); if (push.st.as !== me + '|' + s.endpoint + '|' + push.st.off.join(' ')) await push.send(s); } catch(e){} }
+};
+function openPush(){
+  const ok = push.can(), den = ok && Notification.permission === 'denied', on = ok && push.st.on && !den, ios = /iPhone|iPad/.test(navigator.userAgent);
+  sheet(`<div class="sh-h"><h3 style="flex:1">התראות</h3>${X}</div>
+    ${!APP ? `<p class="phelp">התראות לטלפון עובדות רק באפליקציה. מתקינים אותה בדקה, ואז חוזרים לכאן ומדליקים.</p><a class="btn" style="display:grid;place-items:center;text-decoration:none" href="${APPURL}" target="_top"><span>להתקין את האפליקציה</span></a>` : !ok ? `<p class="phelp">הטלפון הזה לא תומך בהתראות מהאפליקציה. באייפון צריך iOS 16.4 ומעלה, ולפתוח את המשחק מהאייקון במסך הבית.</p>` : `
+    <div class="set"><button class="sw" role="switch" data-act="pushon" aria-checked="${on}" ${push.busy ? 'disabled' : ''}><span>${push.busy ? 'רגע…' : 'התראות לטלפון'}</span><i></i></button></div>
+    ${den ? `<p class="phelp">ההתראות חסומות בהגדרות הטלפון. ${ios ? 'הגדרות ← התראות ← מי מהחבר׳ה ← לאשר.' : 'לחיצה ארוכה על האייקון ← פרטי האפליקציה ← התראות ← לאשר.'} ואז חוזרים לכאן.</p>` : ''}
+    <p class="setlbl">על מה להודיע לי</p><div class="pks ${on ? '' : 'dim'}">${PKIND.map(([k,e,t,x]) => `<button class="sw" role="switch" data-act="pushk" data-k="${k}" aria-checked="${!push.st.off.includes(k)}" ${on ? '' : 'disabled'}><span>${e} ${t}${x ? `<small>${x}</small>` : ''}</span><i></i></button>`).join('')}</div>
+    ${on ? '<button class="more" data-act="pushtry" style="margin:14px auto 0">לשלוח לי התראה לניסיון</button>' : ''}`}
+    <p class="setlbl">כשהמשחק פתוח</p><div class="set"><button class="sw" role="switch" data-act="fart" aria-checked="${push.st.fart}"><span>💨 פלוץ כשמגיעה חדשה</span><i></i></button></div>
+    ${APP ? '<p class="note">כשהמשחק סגור הצליל הוא של הטלפון. אפל וגוגל לא נותנים לאפליקציה כזאת לבחור צליל, אז הפלוץ שמור לזמן שאתה בפנים.</p>' : ''}`);
+}
+const pushCTA = () => push.can() && !push.st.on && Notification.permission !== 'denied' ? '<button class="pcta" data-act="push"><span class="e" aria-hidden="true">🔔</span><span>להדליק התראות לטלפון<small>ובוחרים בדיוק על מה</small></span></button>' : '';
+// לחיצה על התראה: פותחים את המקום עצמו, דרך עמוד החדשות, כדי שהחזרה תוביל לשם
+let GOTO = null;
+function pushGo(go, q){
+  if (!me || !player(me) || !loaded || S.view === 'title' || S.view === 'onboard') { GOTO = [go, q]; return; } GOTO = null;
+  if (trRunning()) trAbort(); $('#show .skps')?.click(); afterClose = null; closeLayer(); openMail(); scrollTo({top:0});
+  if (go === 'q' || go === 'chat' || go === 'play') { if (!qById(q)) return; if (!myVote(q)) go = 'play'; else if (go === 'play') go = 'q'; }
+  if ((go === 'mini' || go === 'minic') && !miniOf(q) || go === 'help' && !helpOf(hKey(q))) return;
+  if (go && go !== 'news') try { acts.nopen({dataset:{go, q, nid:''}, closest:() => null, getBoundingClientRect:() => ({top:0})}); } catch(e){}
+}
+if (APP && 'serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', e => { const d = e.data || {}; if (d.type !== 'go') return; const f = () => pushGo(d.go, d.q); loaded && me ? refresh().then(f, f) : f(); }); const h = location.hash.match(/^#n=([a-z]+)(?::(.*))?$/); if (h) { GOTO = [h[1], decodeURIComponent(h[2] || '')]; history.replaceState(null, '', location.pathname); } }
 function openSettings(){
   const p = me && player(me);
   const sw = (k, t) => `<button class="sw" role="switch" data-act="sw" data-k="${k}" aria-checked="${snd.pref[k]}"><span>${t}</span><i></i></button>`;
   const th = (v, t) => `<button data-act="theme" data-v="${v}" aria-pressed="${theme === v}">${t}</button>`;
   sheet(`<div class="sh-h"><h3>הגדרות</h3>${X}</div>
-    <div class="set">${sw('music','מוזיקה')}${sw('sfx','אפקטים קוליים ורטט')}<button class="sw" role="switch" data-act="motion" aria-checked="${motion}"><span>אנימציות ותנועה</span><i></i></button></div>
+    <div class="set">${sw('music','מוזיקה')}${sw('sfx','אפקטים קוליים ורטט')}<button class="sw" role="switch" data-act="motion" aria-checked="${motion}"><span>אנימציות ותנועה</span><i></i></button><button class="sw" data-act="push"><span>🔔 התראות</span><b style="font:900 20px/1 var(--hd)" aria-hidden="true">←</b></button></div>
     <p class="setlbl">מראה</p><div class="seg" role="group" aria-label="מראה">${th('light','בהיר')}${th('dark','כהה')}${th('auto','כמו הטלפון')}</div>
     ${p ? `<div class="whome">${av(p,44)}<span>${nameOf(p)}</span></div><div style="display:grid;gap:12px"><button class="btn" data-act="editme"><span>לשנות כינוי ותמונה</span></button><button class="btn ghost" data-act="logout"><span>להחליף משתמש</span></button></div>` : ''}
     ${APP ? '' : `<a class="nlink" style="display:block;text-align:center" href="${APPURL}" target="_top">להתקין את האפליקציה</a>`}<button class="nlink" data-act="news">גרסה ${VER} · מה חדש?</button>`);
@@ -2316,7 +2799,7 @@ let loaded = false, ready = null;
 function applyPhotos(){ D.players.forEach(p => { if (!p.photo && PH[p.id] && PH[p.id].pv === p.pv) p.photo = PH[p.id].photo; }); }
 /* ===== כתיבה בטוחה: אם הבקשה נפלה בדרך, מנסים שוב לבד. לכל דבר יש מזהה, אז ניסיון חוזר לא יוצר כפילות.
    הצבעות, שאלות, הודעות ואיחולים נשמרים גם בטלפון עד שהשרת מאשר, גם אם סוגרים את הדף ===== */
-const LOGIC = ['already','נגמר היום','קודם עונים','קודם כותבים','אין שאלה כזאת','אין הודעה כזאת','אין איחול כזה','שחקן לא מוכר','תשובה לא חוקית','כבר איחלת','כבר דילגת','אין יותר אנונימי','זאת לא שאלה','שאלה קצרה','מי זה?','מה זה?','ריק'];
+const LOGIC = ['already','נגמר היום','קודם עונים','קודם כותבים','אין שאלה כזאת','אין הודעה כזאת','אין איחול כזה','שחקן לא מוכר','תשובה לא חוקית','כבר איחלת','כבר דילגת','אין יותר אנונימי','זאת לא שאלה','אין בקשה כזאת','שאלה קצרה','מי זה?','מה זה?','ריק'];
 const msgOf = e => String((e && e.message) || e);
 const GAPS = [800, 1500, 3000, 6000, 12000, 25000];
 let OUT = (ls.get('mmh-out') || []).filter(o => Date.now() - o.ts < 864e5), shaky = 0;
@@ -2345,10 +2828,10 @@ function sure(fn, args, {keep = false, entry = null, still = null} = {}){
 }
 // סדר: הודעה בצ׳ט מחכה שהתשובה לשאלה תישמר (אחרת השרת עונה "קודם עונים"), והודעות יוצאות לפי הסדר שנכתבו
 function heldBy(fn, args, entry){
-  if (!['comment','vote','dvote'].includes(fn)) return false;
+  if (!['comment','vote','dvote','minivote'].includes(fn)) return false;
   const at = OUT.indexOf(entry), key = String(args[1]), day = fn === 'dvote' ? key : key.startsWith('daily:') ? key.slice(6) : '';
   const q = day ? dOf(day)?.q : key;
-  return (at < 0 ? OUT : OUT.slice(0, at)).some(o => o.args[0] === args[0] && ((o.fn === 'ask' && o.args[2] === q) || (fn !== 'vote' && o.fn === 'vote' && o.args[1] === q) || (fn === 'comment' && o.fn === 'comment' && String(o.args[1]) === key)));
+  return (at < 0 ? OUT : OUT.slice(0, at)).some(o => o.args[0] === args[0] && ((o.fn === 'ask' && o.args[2] === q) || (o.fn === 'help' && hKey(o.args[2]) === key) || (o.fn === 'mini' && (o.args[4] === key || mKey(o.args[4]) === key)) || (fn === 'comment' && o.fn === 'minivote' && mKey(o.args[1]) === key) || (fn !== 'vote' && o.fn === 'vote' && o.args[1] === q) || (fn === 'comment' && o.fn === 'comment' && String(o.args[1]) === key)));
 }
 // WR: כמה כתיבות אושרו. רשימה שביקשנו לפני כתיבה והגיעה אחריה כבר ישנה, ולכן נזרקת. KICK: חזרו לדף או לרשת, מנסים מיד
 let WR = 0, hidAt = 0; const KICK = new Set();
@@ -2362,8 +2845,11 @@ function resend(){
     if (o.fn === 'wish' && dayOf(o.ts) !== D.today) { OUT = OUT.filter(x => x !== o); saveOut(); return; }
     if (o.fn === 'vote' && !D.votes.some(v => v.q === a && v.p === p)) D.votes.push({q:a, p, c:b, ts:o.ts, _tmp:true});
     if (o.fn === 'ask' && !qById(b)) D.questions.push({id:b, text:a, author:p, ts:o.ts, _tmp:true});
+    if (o.fn === 'mini' && !D.mini.some(x => x.id === d)) D.mini.push({id:d, g:a, a:b, b:c, p, ts:o.ts, _tmp:true});
+    if (o.fn === 'minivote' && !D.mv.some(v => v.i === a && v.p === p)) D.mv.push({i:a, p, c:b, ts:o.ts, _tmp:true});
+    if (o.fn === 'help' && !D.helps.some(h => h.id === b)) D.helps.push({id:b, t:a, p, ts:o.ts, done:0, _tmp:true});
     if (o.fn === 'comment' && !D.comments.some(x => x.id === d)) D.comments.push({id:'tmp_' + d, q:a, p, t:b, r:c, ts:o.ts, _tmp:true});
-    const mine = x => x._tmp && (o.fn === 'vote' ? x.q === a && x.p === p : x.id === (o.fn === 'comment' ? 'tmp_' + d : b)), K = {vote:'votes', ask:'questions', comment:'comments'}[o.fn];
+    const mine = x => x._tmp && (o.fn === 'vote' ? x.q === a && x.p === p : o.fn === 'minivote' ? x.i === a && x.p === p : o.fn === 'mini' ? x.id === d : x.id === (o.fn === 'comment' ? 'tmp_' + d : b)), K = {vote:'votes', ask:'questions', comment:'comments', help:'helps', mini:'mini', minivote:'mv'}[o.fn];
     sure(o.fn, o.args, {keep:true, entry:o}).then(() => { if (K) D[K].forEach(x => { if (mine(x)) { delete x._tmp; if (o.fn === 'comment') x.id = d; } }); }, () => { if (K) D[K] = D[K].filter(x => !mine(x)); })
       .then(() => fresh()).catch(() => {});
   });
@@ -2378,7 +2864,12 @@ async function refresh(){
   D.questions.filter(q => q._tmp).forEach(q => { if (!d.questions.some(x => x.id === q.id)) d.questions.push(q); });
   D.votes.filter(v => v._tmp).forEach(v => { if (!d.votes.some(x => x.q === v.q && x.p === v.p)) d.votes.push(v); });
   D.players.forEach(p => { const n = d.players.find(x => x.id === p.id); if (n && p._mine) Object.assign(n, {name: p.name, photo: p.photo, _mine: true}); });
-  ['comments','reactions','trivia','daily','dvotes','mrx','wishes','claims','skips'].forEach(k => d[k] ||= []);
+  ['comments','reactions','trivia','daily','dvotes','mrx','wishes','claims','skips','stars','helps','mini','mv'].forEach(k => d[k] ||= []);
+  D.mini.filter(x => x._tmp).forEach(x => { if (!d.mini.some(y => y.id === x.id)) d.mini.push(x); });
+  D.mv.filter(v => v._tmp).forEach(v => { if (!d.mv.some(y => y.i === v.i && y.p === v.p)) d.mv.push(v); });
+  D.helps.filter(h => h._tmp).forEach(h => { if (!d.helps.some(x => x.id === h.id)) d.helps.push(h); });
+  for (const id in HLP) d.helps = HLP[id] === 'del' ? d.helps.filter(h => h.id !== id) : d.helps.map(h => h.id === id ? {...h, done: HLP[id] === 'done' ? 1 : 0} : h);
+  for (const q in STP) { d.stars = d.stars.filter(c => !(c.q === q && c.p === me)); if (STP[q]) d.stars.push({q, p:me, ts:STP[q]}); }
   D.wishes.filter(w => w._tmp).forEach(w => { if (!d.wishes.some(x => x.d === w.d && x.p === w.p)) d.wishes.push(w); });
   for (const q in CLP) { d.claims = d.claims.filter(c => !(c.q === q && c.p === me)); if (CLP[q]) d.claims.push({q, p:me}); }
   d.mrx = withMine(d.mrx);
@@ -2396,6 +2887,7 @@ async function refresh(){
   }).catch(() => {});
 }
 function openDaily(){
+  setTimeout(pullNext, 300);
   const x = dOf(D.today);
   S = {...S, view:'daily', day:null, dopen:false, rep:null, mop:null, cur:x ? x.q : null, sel:null, order:shuffle(NAMES), from:'play', fresh:false};
   render();
@@ -2427,7 +2919,7 @@ const acts = {
   async enter(b){
     snd.unlock(); snd.play('yay');
     if (!loaded) { b.innerHTML = '<span>טוען…</span>'; const ok = await ready; if (!ok) { b.innerHTML = '<span>יאללה נכנסים</span>'; snd.play('nope'); toast('לא הצלחתי להתחבר. נסו לרענן'); ready = firstLoad(); return; } }
-    if (me && player(me)) { next(); scrollTo({top:0}); setTimeout(hello, 450); return; }
+    if (me && player(me)) { next(); scrollTo({top:0}); push.sync(); if (GOTO) { const g = GOTO, id = me; pullState(id).then(() => { if (me === id) mergeState(); }).catch(() => {}).then(() => pushGo(...g)); return; } setTimeout(hello, 450); return; }
     S.view = 'onboard'; render(); scrollTo({top:0});
   },
   pick(b){
@@ -2481,27 +2973,31 @@ const acts = {
       D.skips = D.skips.filter(s => s !== tmp); if (me !== who || myVote(q)) return; const at = S.view === 'play' && S.cur === curPin().q;
       setPin(q, n); if (at) next(); snd.play('nope'); toast(msgOf(e).includes('כבר דילגת') ? 'כבר דילגת היום' : 'הסקיפ לא נשמר, נסו שוב'); fresh().catch(() => {}); });
   },
+  awmore(b){ const s = b.closest('.sheet'), y = s.scrollTop; AWN[b.dataset.k] = 99; openAward(b.dataset.k, +b.dataset.i, 1); $('.sheet').scrollTop = y; },
+  award(b){ openAward(b.dataset.k, 0); },
+  awrow(b){ const s = b.closest('.sheet'), y = s.scrollTop; openAward(b.dataset.k, +b.dataset.i, 1); const n = $('.sheet'); n.scrollTop = y; $('#awq')?.scrollIntoView({behavior: motion ? 'smooth' : 'auto', block:'start'}); },
   tab(b){
     const v = b.dataset.v || 'play';
-    if (v === 'trivia' && trRunning()) return;
+    if ((v === 'trivia' || v === 'mini') && trRunning()) return;
     // חוזרים מתוך שאלה (בכפתור למטה או בלשונית) לרשימה שממנה נכנסו
-    const back = (S.view === 'reveal' && S.from === v) || (v === 'daily' && S.view === 'daily' && !!S.day);
+    const back = (S.view === 'reveal' && S.from === v) || (S.view === 'mg' && v === 'news' && S.mfrom === v) || (v === 'daily' && S.view === 'daily' && !!S.day);
     if (!back) AQ = '';
     snd.play('tap'); S.from = 'play'; S.fresh = false;
-    if (v === 'trivia') { trAbort(); S.view = 'trivia'; render(); }
+    if (v === 'mini') { trAbort(); S.view = 'mini'; S.mres = false; S.mfrom = ''; render(); }
+    else if (v === 'trivia') { trAbort(); S.view = 'trivia'; render(); }
     else if (v === 'daily') openDaily();
     else if (v === 'news') return openMail(back);
-    else if (v === 'archive' || v === 'stats') { S.view = v; render(); } else next();
+    else if (v === 'archive' || v === 'stats' || v === 'help') { S.view = v; render(); } else next();
     if (back) goSpot(v); else { BACK = null; scrollTo({top:0}); }
   },
-  trstart(){ snd.unlock(); snd.play('yay'); trStart(); },
+  trstart(){ S.gt = 'play'; snd.unlock(); snd.play('yay'); trStart(); },
   tpick(b){ if (TR.phase !== 'go') return; snd.play('pop', NAMES.indexOf(b.dataset.n)); trAnswer(b.dataset.n); },
   rxadd(b){ S.rxOpen = b.dataset.q; snd.play('tap'); paintRx(S.rxOpen); },
   rx(b){
     const qid = b.dataset.q, k = b.dataset.k, cur = myRx(qid), nk = cur === k ? '' : k;
     const apply = kind => { D.reactions = D.reactions.filter(r => !(r.q === qid && r.p === me)); if (kind) D.reactions.push({q:qid, p:me, k:kind}); };
     apply(nk); RXP[qid] = nk; S.rxOpen = null; paintRx(qid);
-    snd.play(nk ? 'pop' : 'tap', nk === 'heart' ? 9 : nk === 'up' ? 6 : 1); vib(10);
+    snd.play(nk ? 'pop' : 'tap', nk === 'heart' ? 9 : nk === 'up' ? 6 : nk === 'hmm' ? 3 : 1); vib(10);
     sure('react', [me, qid, nk], {still: () => RXP[qid] === nk}).then(r => {
       if (RXP[qid] !== nk) return; delete RXP[qid];
       if (r && r.reactions) { D.reactions = D.reactions.filter(x => x.q !== qid).concat(r.reactions); if (!busy) paintRx(qid); }
@@ -2512,6 +3008,14 @@ const acts = {
   mine(b){ openMine(b.dataset.k); },
   pair(b){ openPair(b.dataset.p); },
   wins(b){ openWins(b.dataset.n); },
+  nxjump(){ snd.play('tap'); const x = $('#dnext'); if (x) scrollTo({top: topOf(x) - $('#top').offsetHeight - 10, behavior: motion ? 'smooth' : 'auto'}); },
+  async nextpick(b){
+    const n = nextOn(), q = b.dataset.q, was = nextMine(), id = me; if (!n || was === q) return;
+    const put = v => { NX = {d:n.d, p:id, q:v}; ls.set('mmh-next', NX); if ($('#dnext')) morph($('#dnext'), nextBody()); };
+    put(q); snd.play('pop', 3); vib(12); const h = $('#dnext .hat'); if (h) { h.classList.remove('drop'); void h.offsetWidth; h.classList.add('drop'); }
+    const my = nextpickN = (nextpickN || 0) + 1;
+    try { await api.next(id, n.d, q); } catch(e) { if (me === id && my === nextpickN) { put(was); isOver(e) ? dayOver() : toast('הפתק לא נכנס, נסה שוב'); } }
+  },
   dday(b){ keepSpot(b, 'daily', `[data-act=dday][data-d="${b.dataset.d}"]`); snd.play('tap'); S = {...S, day:b.dataset.d, dopen:false, rep:null, mop:null}; render(); scrollTo({top:0}); },
   djump(){ snd.play('whoosh'); toDaily(); },
   dback(){ snd.play('tap'); openDaily(); goSpot('daily'); },
@@ -2559,7 +3063,7 @@ const acts = {
   mrx(b){
     const m = b.dataset.m, k = b.dataset.k, q = S.chat, cur = D.mrx.find(r => r.m === m && r.p === me)?.k || '', nk = cur === k ? '' : k;
     const put = kind => { D.mrx = D.mrx.filter(r => !(r.m === m && r.p === me)); if (kind) D.mrx.push({m, p:me, k:kind}); };
-    put(nk); MXP[m] = nk; S.mop = null; paintChat(); snd.play(nk ? 'pop' : 'tap', nk === 'heart' ? 9 : nk === 'up' ? 6 : 1); vib(10);
+    put(nk); MXP[m] = nk; S.mop = null; paintChat(); snd.play(nk ? 'pop' : 'tap', nk === 'heart' ? 9 : nk === 'up' ? 6 : nk === 'hmm' ? 3 : 1); vib(10);
     sure('mreact', [me, m, nk], {still: () => MXP[m] === nk}).then(r => { if (MXP[m] !== nk) return; delete MXP[m]; putChat(q, r); if (S.chat === q) paintChat(); },
       e => { if (MXP[m] !== nk) return; delete MXP[m]; put(cur); if (S.chat === q) paintChat(); snd.play('nope'); if (isOver(e)) dayOver(); else toast('הלייק לא נשמר, נסו שוב'); });
   },
@@ -2567,7 +3071,7 @@ const acts = {
   wrx(b){
     const m = b.dataset.m, k = b.dataset.k, cur = D.mrx.find(r => r.m === m && r.p === me)?.k || '', nk = cur === k ? '' : k;
     const put = kind => { D.mrx = D.mrx.filter(r => !(r.m === m && r.p === me)); if (kind) D.mrx.push({m, p:me, k:kind, ts:Date.now()}); };
-    put(nk); MXP[m] = nk; S.wop = null; paintWrx(m); snd.play(nk ? 'pop' : 'tap', nk === 'heart' ? 9 : nk === 'up' ? 6 : 1); vib(10);
+    put(nk); MXP[m] = nk; S.wop = null; paintWrx(m); snd.play(nk ? 'pop' : 'tap', nk === 'heart' ? 9 : nk === 'up' ? 6 : nk === 'hmm' ? 3 : 1); vib(10);
     sure('wreact', [me, m, nk], {still: () => MXP[m] === nk}).then(r => { if (MXP[m] !== nk) return; delete MXP[m]; if (r && r.mrx) D.mrx = D.mrx.filter(x => x.m !== m).concat(r.mrx); paintWrx(m); },
       () => { if (MXP[m] !== nk) return; delete MXP[m]; put(cur); paintWrx(m); snd.play('nope'); toast('הלייק לא נשמר, נסו שוב'); });
   },
@@ -2591,6 +3095,9 @@ const acts = {
     if (go === 'wish') { keepSpot(b, 'news', `[data-nid="${b.dataset.nid}"]`); NSPOT = {...BACK, at:Date.now()}; BACK = null; snd.play('tap'); openDaily(); scrollTo({top:0}); const el = $('#wt'); if (!el) return; el.focus({preventScroll:true}); const to = () => $('#wform').scrollIntoView({behavior: motion ? 'smooth' : 'auto', block:'center'}); to(); setTimeout(to, 350); return; }
     keepSpot(b, 'news', `[data-nid="${b.dataset.nid}"]`); NSPOT = {...BACK, at:Date.now()}; snd.play('tap');
     if (go === 'day') { BACK = null; if (q === D.today) openDaily(); else { S = {...S, view:'daily', day:q, dopen:false, rep:null, mop:null}; render(); } }
+    else if (go === 'mg') { BACK = null; mgOpen(q); }
+    else if (go === 'mini' || go === 'minic') { const x = miniOf(q); if (!x) return; mgOpen(x.g, x.id, 'news'); if (go === 'minic' && myMv(x.id)) openChat(mKey(x.id)); }
+    else if (go === 'help') { BACK = null; S = {...S, view:'help', from:'play', fresh:false}; render(); openChat(hKey(q)); }
     else if (go === 'trivia') { BACK = null; trAbort(); S = {...S, view:'trivia', from:'play'}; render(); }
     else if (go === 'play') { S = {...S, view:'play', cur:q, sel:null, order:shuffle(NAMES), from:'play', fresh:false}; render(); }
     else { S = {...S, view:'reveal', cur:q, from:'news', fresh:false}; render(); if (go === 'chat') openChat(q); }
@@ -2612,6 +3119,53 @@ const acts = {
   },
   warch(){ openWishes(); },
   vers(){ openVers(); },
+  mgo(b){ snd.play('pop', 4); mgOpen(b.dataset.g); scrollTo({top:0}); },
+  mtab(b){ snd.play('tap'); S.gt = b.dataset.v || 'play'; S.mres = false; S.mfrom = ''; if (S.view === 'trivia' && TR.phase !== 'intro') trAbort(); render(); scrollTo({top:0}); },
+  mpick(b){
+    const it = miniOf(S.mc), c = b.dataset.c; if (!it || myMv(it.id) || S.mres) return;
+    const v = {i:it.id, p:me, c, ts:Date.now(), _tmp:true}; D.mv.push(v); S.mres = true; S.mfresh = true; render(); S.mfresh = false; scrollTo({top:0, behavior: motion ? 'smooth' : 'auto'});
+    const r = mSplit(it); snd.play('lock'); vib(18); setTimeout(() => { if (r.n >= 3 && r.mine === r.n) { snd.play('fanfare'); confetti(); } else snd.play(r.mine === 1 && r.n >= 3 ? 'boing' : 'yay'); }, 420);
+    sure('minivote', [me, it.id, c], {keep:true}).then(x => { delete v._tmp; if (x && x.mv) D.mv = x.mv.concat(D.mv.filter(y => y._tmp && !x.mv.some(z => z.i === y.i && z.p === y.p))); if (S.view === 'mg' && S.mc === it.id) softRender(); },
+      () => { D.mv = D.mv.filter(y => y !== v); if (S.view === 'mg') { S.mres = false; render(); } snd.play('nope'); toast('הבחירה לא נשמרה, נסו שוב'); });
+  },
+  mnext(){ snd.play('whoosh'); S.mres = false; S.mfrom = ''; S.mc = null; S.gt = 'play'; render(); scrollTo({top:0}); },
+  mskip(){ snd.play('tap'); MSK[S.mc] = Date.now(); S.mc = null; render(); },
+  mopen(b){ const it = miniOf(b.dataset.id); if (!it) return; snd.play('tap'); S.my = scrollY; S.mfrom = S.gt; S.mc = it.id; S.mres = true; $('#layer').innerHTML = ''; render(); scrollTo({top:0}); },
+  mback(){ snd.play('tap'); const y = S.my || 0; S.gt = S.mfrom || 'play'; S.mfrom = ''; S.mres = false; S.mc = null; render(); scrollTo({top:y}); },
+  madd(b){ openMadd(S.g); },
+  mga(b){ openMga(b.dataset.g, b.dataset.k); },
+  msend(){
+    const g = S.g, cl = x => (x || '').replace(/\s+/g, ' ').trim(), a = cl($('#ma').value), c = g === 'wr' ? cl($('#mb').value) : '';
+    if (g === 'wr' ? !a || !c : a.length < 3) { snd.play('nope'); toast(g === 'wr' ? 'צריך שתי אפשרויות' : 'קצת קצר, לא?'); return; }
+    if (g === 'wr' && a === c) { snd.play('nope'); toast('זה אותו דבר, אין פה מה לבחור'); return; }
+    const x = {id:newId(), g, p:me, a, b:c, ts:Date.now(), _tmp:true}; D.mini.push(x); closeLayer(); snd.play('chomp'); vib(12); toast('נכנס למשחק. תענה גם אתה'); if (!S.mres) { S.gt = 'play'; S.mc = x.id; } render();
+    sure('mini', [me, g, a, c, x.id], {keep:true}).then(() => { const y = miniOf(x.id); if (y) delete y._tmp; }, () => { D.mini = D.mini.filter(y => y !== x); D.mv = D.mv.filter(v => v.i !== x.id); if (S.view === 'mg') { S.mc = null; S.mres = false; render(); } snd.play('nope'); toast('זה לא נשמר, נסו שוב'); });
+  },
+  async relaunch(){ afterClose = null; closeLayer(); await launch(); showNews(true); },
+  hsend(){
+    const el = $('#ht'), t = (el.value || '').replace(/\s+/g, ' ').trim(); if (t.length < 3) { snd.play('nope'); toast('קצת קצר, לא?'); el.focus(); return; }
+    const tmp = {id:newId(), p:me, t, ts:Date.now(), done:0, _tmp:true}; D.helps.push(tmp); el.value = ''; el.blur(); paintHelp(); snd.play('whoosh'); vib(12); toast('השאלה בדרך לחבר׳ה');
+    sure('help', [me, t, tmp.id], {keep:true}).then(() => { const h = D.helps.find(x => x.id === tmp.id); if (h) delete h._tmp; paintHelp(); },
+      () => { D.helps = D.helps.filter(x => x !== tmp); paintHelp(); const e = $('#ht'); if (e && !e.value) e.value = t; snd.play('nope'); toast('זה לא נשלח, נסו שוב'); });
+  },
+  hchat(b){ openChat(b.dataset.q); },
+  hdel(b){ const id = b.dataset.h; if (S.hdel !== id) { S.hdel = id; snd.play('tap'); paintHelp(); setTimeout(() => { if (S.hdel === id) { S.hdel = null; paintHelp(); } }, 4000); return; } S.hdel = null; acts.hset({dataset:{h:id, w:'del'}}); },
+  hset(b){
+    const {h:id, w} = b.dataset, was = D.helps; HLP[id] = w; D.helps = w === 'del' ? was.filter(h => h.id !== id) : was.map(h => h.id === id ? {...h, done: w === 'done' ? 1 : 0} : h);
+    paintHelp(); snd.play(w === 'done' ? 'yay' : 'tap'); if (w === 'done') confetti();
+    sure('helpset', [me, id, w], {still: () => HLP[id] === w}).then(r => { if (HLP[id] !== w) return; delete HLP[id]; if (r && r.helps) D.helps = r.helps.concat(D.helps.filter(h => h._tmp && !r.helps.some(x => x.id === h.id))); paintHelp(); },
+      () => { if (HLP[id] !== w) return; delete HLP[id]; const o = was.find(h => h.id === id); if (o) D.helps = D.helps.filter(h => h.id !== id).concat(o); paintHelp(); snd.play('nope'); toast('לא נשמר, נסו שוב'); });
+  },
+  star(b){
+    const q = b.dataset.star, on = !starred(q), had = D.stars.find(s => s.q === q && s.p === me), v = on ? Date.now() : 0;
+    const put = s => { D.stars = D.stars.filter(c => !(c.q === q && c.p === me)); if (s) D.stars.push(s); };
+    put(on ? {q, p:me, ts:v} : null); STP[q] = v; paintStars(q); snd.play(on ? 'pop' : 'tap', 8); vib(10);
+    if (on) { b.classList.remove('pow'); void b.offsetWidth; b.classList.add('pow'); }
+    sure('star', [me, q, on ? 1 : ''], {still: () => STP[q] === v}).then(r => { if (STP[q] !== v) return; delete STP[q]; if (r && r.stars) D.stars = r.stars; paintStars(); },
+      () => { if (STP[q] !== v) return; delete STP[q]; put(had); paintStars(q); snd.play('nope'); toast('הכוכב לא נשמר, נסו שוב'); });
+  },
+  stars(b){ openStars(b.dataset.p); },
+  stwho(b){ openStars(b.dataset.p, 1); },
   claim(b){
     const q = b.dataset.q, on = !D.claims.some(c => c.q === q && c.p === me);
     const put = v => { D.claims = D.claims.filter(c => !(c.q === q && c.p === me)); if (v) D.claims.push({q, p:me}); };
@@ -2624,6 +3178,18 @@ const acts = {
   box(){ openBox(); },
   bonk(b){ b.classList.remove('bonk'); void b.offsetWidth; b.classList.add('bonk'); snd.play('boing'); vib(15); },
   settings(){ snd.play('tap'); openSettings(); },
+  push(){ snd.play('tap'); afterClose = null; openPush(); },
+  async pushon(){
+    if (push.busy) return; snd.play('lock');
+    if (push.st.on) { push.st.on = false; push.save(); openPush(); try { const s = await push.sub(false); if (s) { api.pushoff(s.endpoint).catch(() => {}); await s.unsubscribe(); } } catch(e){} return; }
+    const p = await Notification.requestPermission(); if (p !== 'granted') { snd.play('nope'); openPush(); return; }
+    push.busy = true; openPush();
+    try { await push.send(await push.sub(true)); push.st.on = true; push.save(); snd.play('fart'); toast('התראות דולקות 💨'); } catch(e) { snd.play('nope'); toast('לא הצליח. תנסה שוב עוד רגע'); }
+    push.busy = false; if ($('.pks')) openPush();
+  },
+  async pushk(b){ const k = b.dataset.k, on = push.st.off.includes(k); push.st.off = on ? push.st.off.filter(x => x !== k) : [...push.st.off, k]; push.save(); b.setAttribute('aria-checked', on); snd.play(on ? 'pop' : 'tap', 4); clearTimeout(push.t); push.t = setTimeout(push.sync, 900); },
+  async pushtry(b){ b.disabled = true; try { await push.sync(); const s = await push.sub(true), r = await api.pushtest(me, s.endpoint); toast(r.n ? 'נשלחה. אמורה להגיע תוך כמה שניות' : 'השרת לא הצליח לשלוח'); } catch(e) { toast('לא הצליח. תנסה שוב עוד רגע'); } setTimeout(() => b.disabled = false, 4000); },
+  fart(b){ push.st.fart = !push.st.fart; push.save(); b.setAttribute('aria-checked', push.st.fart); snd.play(push.st.fart ? 'fart' : 'tap'); },
   news(){ showNews(true); },
   close(b, e){ if (e.target === b || !b.classList.contains('veil')) closeLayer(); },
   motion(b){ motion = !motion; ls.set('mmh-motion', motion); applyMotion(); b.setAttribute('aria-checked', motion); snd.play('tap'); },
@@ -2688,6 +3254,35 @@ document.addEventListener('click', e => {
 /* לחיצה ארוכה לנעילה */
 const mainBtn = $('#mainBtn');
 mainBtn.addEventListener('contextmenu', e => e.preventDefault());
+/* החלקה הצידה בין העמודים. עברית: העמוד הבא יושב משמאל, אז גוררים ימינה כדי להביא אותו */
+const VW = ['play','mini','daily','help','stats','archive'];
+let SW = null, SWT = 0;
+const swSet = (x, ms) => { const a = $('#app'); a.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.7,.3,1)` : 'none'; a.style.transform = x ? `translateX(${x}px)` : ''; };
+addEventListener('touchstart', e => {
+  SW = null; if ($('#show')) return;
+  const v = VW.indexOf(S.view === 'empty' ? 'play' : ['trivia','mg'].includes(S.view) ? 'mini' : S.view), t = e.touches[0];
+  if (v < 0 || e.touches.length > 1 || !me || busy || hold || trRunning() || $('#layer').innerHTML || document.body.classList.contains('typing')) return;
+  if (t.clientX < 22 || t.clientX > innerWidth - 22 || e.target.closest('#top,#dock') || e.target === document.activeElement && e.target.matches('textarea,input')) return;      // בקצה המסך זו ההחלקה של הטלפון עצמו
+  SW = {v, x:t.clientX, y:t.clientY, at:Date.now(), on:false, dx:0};
+}, {passive:true});
+addEventListener('touchmove', e => {
+  if (!SW) return; if (e.touches.length > 1) { if (SW.on) swSet(0, 160); SW = null; return; }
+  const t = e.touches[0], dx = t.clientX - SW.x, dy = t.clientY - SW.y;
+  if (!SW.on) { if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return; if (Math.abs(dx) < Math.abs(dy) * 1.6) { SW = null; return; } SW.on = true; $('#app').classList.remove('enter'); }
+  SW.dx = dx; SWT = Date.now(); if (motion) swSet(VW[SW.v + Math.sign(dx)] ? dx : dx * .22);
+}, {passive:true});
+const swEnd = ok => {
+  const w = SW; SW = null; if (!w || !w.on) return; SWT = Date.now();
+  const s = Math.sign(w.dx), to = VW[w.v + s], far = Math.abs(w.dx), go = ok && to && (far > innerWidth * .26 || far > 36 && far / (Date.now() - w.at) > .45);
+  if (!go) { swSet(0, motion ? 180 : 0); return; }
+  const open = () => { const b = document.querySelector(`#tabs [data-v=${to}]`); if (b) acts.tab(b); };
+  if (!motion) { swSet(0); open(); return; }
+  swSet(s * innerWidth, 130);
+  setTimeout(() => { open(); $('#app').classList.remove('enter'); swSet(-s * innerWidth * .6); void $('#app').offsetWidth; swSet(0, 230); $('#app').style.transform = 'translateX(0)'; setTimeout(() => { if (!SW) swSet(0); }, 250); }, 130);
+};
+addEventListener('touchend', () => swEnd(true), {passive:true});
+addEventListener('touchcancel', () => swEnd(false), {passive:true});
+addEventListener('click', e => { if (Date.now() - SWT < 300) { e.preventDefault(); e.stopPropagation(); } }, true);   // החלקה שנגמרה על כפתור היא לא לחיצה
 mainBtn.addEventListener('pointerdown', e => {
   if (mainBtn.dataset.act !== 'lock' || mainBtn.disabled || busy || hold) return;
   try { mainBtn.setPointerCapture(e.pointerId); } catch(err){}
@@ -2727,25 +3322,26 @@ document.addEventListener('keydown', e => {
 document.addEventListener('input', e => { if (e.target.id === 'ct') { const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(120, t.scrollHeight + 6) + 'px'; } });
 
 // בזמן כתיבה בדיון הסרגל למטה זז הצידה, שלא יסתיר את המקלדת
-document.addEventListener('focusin', e => { if ((e.target.id === 'ct' && dailyChat()) || ['wt','aq'].includes(e.target.id)) document.body.classList.add('typing'); });
-document.addEventListener('focusout', e => { if (['ct','wt','aq'].includes(e.target.id)) setTimeout(() => { if (!['ct','wt','aq'].includes(document.activeElement?.id)) document.body.classList.remove('typing'); }, 150); });
+document.addEventListener('focusin', e => { if ((e.target.id === 'ct' && dailyChat()) || ['wt','aq','ht'].includes(e.target.id)) document.body.classList.add('typing'); });
+document.addEventListener('focusout', e => { if (['ct','wt','aq','ht'].includes(e.target.id)) setTimeout(() => { if (!['ct','wt','aq','ht'].includes(document.activeElement?.id)) document.body.classList.remove('typing'); }, 150); });
 
 /* רענון כל 12 שניות, כדי לראות הצבעות ושאלות חדשות של האחרים */
 let POLL = 0, CPOLL = 0;   // לא שולחים בקשה נוספת כשהקודמת עוד בדרך
 if (GAS) setInterval(async () => {
   if (Date.now() - POLL < 20000 || document.hidden || busy || hold || !me || S.view === 'title' || $('#layer').innerHTML) return;
   try {
-    const sig = () => `${D.votes.length}:${D.questions.length}:${D.players.length}:${D.comments.length}:${D.reactions.map(r => r.k).join('')}`;
+    const sig = () => `${D.votes.length}:${D.questions.length}:${D.players.length}:${D.comments.length}:${D.reactions.map(r => r.k).join('')}:${D.stars.length}:${D.mini.length}:${D.mv.length}`;
     const before = D.questions.length, s0 = sig(), day0 = D.today, q0 = dOf(D.today)?.q; POLL = Date.now(); try { await refresh(); } finally { POLL = 0; }
     if (busy || hold) return;
-    paintMail(); paintClaims();
+    paintMail(); paintClaims(); paintStars();
     if (S.view === 'news') { paintMailPage(); return; }
+    if (S.view === 'help') { paintHelp(); return; }
     if (S.view === 'daily') {
       if (!S.day && (D.today !== day0 || dOf(D.today)?.q !== q0)) { const t = $('#ct')?.value; openDaily(); if (t && $('#ct')) $('#ct').value = t; if (D.today !== day0) toast('נגמר היום, יש שאלה חדשה'); }
       else { paintDaily(); paintChat(); }
       return;
     }
-    if (['reveal','archive','stats'].includes(S.view)) { if (sig() !== s0) { if (S.view === 'archive' && $('#aq')) paintArch(); else softRender(); } }
+    if (['reveal','archive','stats','mini','mg'].includes(S.view)) { if (sig() !== s0) { if (S.view === 'archive' && $('#aq')) paintArch(); else softRender(); } }
     else if (S.view === 'empty' && pending().length) { snd.play('yay'); next(); }
     else if (S.view === 'play' && D.questions.length > before) toast('שאלה חדשה נכנסה לתיבה');
   } catch(e){}

@@ -18,3 +18,16 @@ self.addEventListener('fetch', e => {
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r)));
 });
+// התראות: השרת שולח כותרת, טקסט, ולאן לפתוח
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data.json(); } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.t || 'מי מהחבר׳ה?', { body: d.b || 'יש חדשות במשחק', icon: 'icon-192.png', badge: 'icon-192.png', dir: 'rtl', lang: 'he', data: { go: d.go || 'news', q: d.q || '' }, ...(d.g ? { tag: d.g, renotify: true } : {}) }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close(); const { go = 'news', q = '' } = e.notification.data || {};
+  e.waitUntil((async () => {
+    const l = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (l.length) { const c = l.find(x => x.visibilityState === 'visible') || l[0]; c.postMessage({ type: 'go', go, q }); return c.focus().catch(() => {}); }
+    return self.clients.openWindow('./#n=' + go + ':' + encodeURIComponent(q));
+  })());
+});
