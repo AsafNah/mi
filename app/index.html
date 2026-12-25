@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "bf1f108b3e", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "20345a6378", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -512,6 +512,8 @@ body{touch-action:pan-y pinch-zoom}
 .mbig svg{display:block;width:100%}
 .mbig b{position:absolute;top:-8px;right:-14px;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:#f0263c;border:3px solid var(--line);color:#fff;font:900 18px/28px var(--hd)}
 .vpin{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:13px 14px;border:3px solid var(--line);border-radius:18px;background:repeating-linear-gradient(115deg,#7b3ff2 0 26px,#8d55f8 26px 52px);color:#fff;text-align:start;box-shadow:0 4px 0 var(--line)}
+.vintro{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:0 0 12px;padding:8px 14px;border:3px solid var(--line);border-radius:16px;background:#ffd23f;color:#1b1130;box-shadow:0 4px 0 var(--line);font:900 18px/1.1 var(--hd)}.vintro:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.vintro span{font-size:24px;line-height:1}.vintro i{font-style:normal;font-size:15px}
+.vbye{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:9px 13px;border:2.5px dashed var(--line);border-radius:15px;background:var(--soft);color:var(--ink);text-align:start}.vbye:active{transform:translateY(2px)}.vbye .e{font-size:22px;line-height:1}.vbye .tx{flex:1;min-width:0;display:grid;gap:3px}.vbye b{font:900 16px/1.15 var(--hd)}.vbye small{font-size:13px;font-weight:500;line-height:1.35}.vbye i{font:900 18px/1 var(--hd);font-style:normal}
 .vpin:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.vpin .e{font-size:32px;line-height:1;animation:bob 1.5s ease-in-out infinite}.vpin .tx{flex:1;min-width:0;display:grid;gap:3px}.vpin b{font:900 21px/1.1 var(--hd)}.vpin small{font-size:13.5px;font-weight:600;line-height:1.3}.vpin i{font:900 24px/1 var(--hd);font-style:normal}
 .mlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .mlist li{animation:pop .35s both;animation-delay:var(--d)}
@@ -1560,7 +1562,7 @@ function mailPop(){
 }
 // מתחת לשאלה האחרונה שהוכרעה: קיצור לרשימה המלאה, אותה רשימה כמו בסטטיסטיקות
 const decBtn = () => { const n = computeStats().sList.length; return n ? `<button class="more" data-act="qlist" data-k="s">לכל השאלות שהוכרעו (${n}) ←</button>` : ''; };
-const galaPin = () => VER === PINV ? `<button class="vpin" data-act="news"><span class="e" aria-hidden="true">🎉</span><span class="tx"><b>התחילה גרסה ${VER}!</b><small>לחצו לראות מה חדש, ומה גרסה ${VER - 1} הביאה לשולחן</small></span><i aria-hidden="true">←</i></button>` : '';
+const galaPin = () => VER === PINV ? `<button class="vpin" data-act="news"><span class="e" aria-hidden="true">🎉</span><span class="tx"><b>התחילה גרסה ${VER}!</b><small>לחצו לראות מה חדש, ומה גרסה ${VER - 1} הביאה לשולחן</small></span><i aria-hidden="true">←</i></button>${motion ? '<button class="vintro" data-act="intro"><span aria-hidden="true">🦅</span>לראות שוב את האינטרו<i aria-hidden="true">▶</i></button>' : ''}<button class="vbye" data-act="versold"><span class="e" aria-hidden="true">🫡</span><span class="tx"><b>תודה, גרסה 7</b><small>חיית יומיים, והבאת לנו אפליקציה, פינה יומית וסקיפ אחד ביום. לא נשכח.</small></span><i aria-hidden="true">←</i></button>` : '';
 const mailList = () => galaPin() + mailRows();
 const mailRows = () => { const all = mailItems(), last = all.reduce((n, e, i) => e.un ? i + 1 : n, 0);   // כל מה שלא נקרא תמיד מוצג, גם אם זה יותר מהרגיל
   NLIM = Math.max(NLIM, last); NMAX = all.length ? all[0].ts : 0; const l = all.slice(0, NLIM), rest = all.length - l.length, dec = l.findIndex(e => e.key === 's:' + e.q && e.go === 'q'); return l.length ? `<ul class="mlist">${l.map((e,i) => `<li style="--d:${Math.min(i % 40,12) * 35}ms"><button class="${e.un ? 'un' : NVIS[e.id] ? 'nw' + (Date.now() - NVIS[e.id].at < 700 ? ' bye' : '') : ''}" data-act="nopen" data-nid="${esc(e.id)}" data-go="${e.go}" data-q="${esc(e.q)}" ${e.m ? `data-m="${esc(e.m)}"` : ''}>${e.who ? `<span class="e who" aria-hidden="true">${av(player(e.who), 42)}<i>${e.ic}</i></span>` : `<span class="e" aria-hidden="true">${e.ic}</span>`}<span class="tx"><b>${esc(e.t)}</b><span>${esc(e.b)}</span>${e.x ? `<small>${esc(e.x)}</small>` : ''}</span><time>${hhmm(e.ts)}</time></button>${i === dec ? decBtn() : ''}</li>`).join('')}</ul>${rest ? `<button class="more nmore" data-act="nmore">הצג עוד (${rest})</button>` : ''}` : `<div class="card mnone"><b>אין חדשות</b><p>כששאלה שענית עליה תוכרע, או שמישהו יכתוב בצ׳ט שלה, זה יופיע כאן.</p></div>`; };
@@ -2631,7 +2633,9 @@ const NEWS = [
     ['👉','מחליקים בין העמודים','אצבע הצידה ועוברים עמוד. גם באפליקציה וגם באתר.'],
     ['🔔','התראות לטלפון','באפליקציה: הגדרות, התראות. מדליקים, ובוחרים בדיוק על מה להודיע לך. וכשהמשחק פתוח, כל חדשה מגיעה עם פלוץ.'],
     ['⏱️','כמה זמן על הכיסא','מי בילה הכי הרבה זמן בתור בוס, ומי בתור פאקינג לוזר. חישבנו אחורה מהיום שהטבלה עלתה.'],
-    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['🤔','תגובה חדשה','אחרי לייק, אנלייק ולב הגיע גם 🤔. לשאלות, להודעות ולאיחולים.']]},
+    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['🤔','תגובה חדשה','אחרי לייק, אנלייק ולב הגיע גם 🤔. לשאלות, להודעות ולאיחולים.'],
+    ['🦅','השקה עם נשר','חצי דקה של ראשים עפים, פיצוצים, פסקול מקורי ונשר אחד עצבני. לראות שוב: הכפתור הצהוב בראש החדשות.'],
+    ['🫡','הוקרה לגרסה 7','כרטיס קטן בחדשות, מתחת לגרסה החדשה.']]},
   {v:7, d:'24.12', gala:true, plus:[[
     ['📌','אין לאן לברוח. נגמר הבית זונות.','השאלה שקיבלת נשארת עד שתענה עליה. ריענון, יציאה או מעבר לשונית כבר לא יעזרו.','אי אפשר יותר לדלג'],
     ['⏭️','סקיפ אחד ביום','כפתור קטן למעלה בשאלה. פעם אחת ביום, וזהו עד מחר. ומי שדילגת עליה עוד תחזור.'],
@@ -2734,7 +2738,7 @@ const verCard = () => `<section class="card vcard"><b>גרסה ${VER}</b><button
 function openVers(){
   snd.play('pop', 2);
   const li = ([e, t, x]) => `<li style="--d:0ms"><span class="e" aria-hidden="true">${e}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></li>`;
-  sheet(`<div class="sh-h"><h3 style="flex:1">כל הגרסאות</h3>${X}</div><div class="vers">${NEWS.map(n => `<section><p class="nlbl">גרסה ${n.v} <small>${n.d}${n.v === VER ? ' · הגרסה הנוכחית' : ''}</small></p><ul class="nlist sm">${allNew(n).map(li).join('')}</ul>${n.small ? `<p class="nlbl sm">ועוד דברים קטנים</p><ul class="nlist sm">${n.small.map(li).join('')}</ul>` : ''}${n.fix ? `<p class="nlbl sm">באגים שתוקנו</p><ul class="nlist sm">${n.fix.concat(n.smallFix || []).map(li).join('')}</ul>` : ''}</section>`).join('')}</div>`);
+  sheet(`<div class="sh-h"><h3 style="flex:1">כל הגרסאות</h3>${X}</div><div class="vers">${NEWS.map(n => `<section data-ver="${n.v}"><p class="nlbl">גרסה ${n.v} <small>${n.d}${n.v === VER ? ' · הגרסה הנוכחית' : ''}</small></p><ul class="nlist sm">${allNew(n).map(li).join('')}</ul>${n.small ? `<p class="nlbl sm">ועוד דברים קטנים</p><ul class="nlist sm">${n.small.map(li).join('')}</ul>` : ''}${n.fix ? `<p class="nlbl sm">באגים שתוקנו</p><ul class="nlist sm">${n.fix.concat(n.smallFix || []).map(li).join('')}</ul>` : ''}</section>`).join('')}</div>`);
 }
 /* ===== התראות לטלפון. עובד רק באפליקציה: הדף עצמו יושב בתוך גוגל, ושם אי אפשר ===== */
 const PKIND = [['ask','❓','שאלה חדשה במשחק'],['chat','💬','הודעות בצ׳ט','בשאלות שענית עליהן, בדיון היומי ובעזרה'],['rep','↩️','מישהו הגיב לך'],['like','👍','לייקים ותגובות','לשאלות, להודעות ולאיחולים שלך'],['star','⭐','סימנו את השאלה שלך בכוכב'],['set','🔨','שאלה הוכרעה'],['day','🗣️','עלה הדיון היומי'],['wish','🌅','מישהו הוסיף איחול'],['rem','⏰','תזכורת לאחל','ב-10:00, ושוב ב-18:00 אם שכחת'],['help','🙏','מישהו צריך עצה'],['mini','🎮','שאלה חדשה במיני גיימז'],['rec','🧠','מישהו שבר את שיא הטריוויה'],['ver','🎉','גרסה חדשה']];
@@ -3119,6 +3123,8 @@ const acts = {
   },
   warch(){ openWishes(); },
   vers(){ openVers(); },
+  intro(){ lready(); launch(); },
+  versold(){ openVers(); const sh = $('.sheet'), el = sh?.querySelector(`[data-ver="${VER - 1}"]`); if (el) sh.scrollTop += el.getBoundingClientRect().top - sh.getBoundingClientRect().top - 70; },
   mgo(b){ snd.play('pop', 4); mgOpen(b.dataset.g); scrollTo({top:0}); },
   mtab(b){ snd.play('tap'); S.gt = b.dataset.v || 'play'; S.mres = false; S.mfrom = ''; if (S.view === 'trivia' && TR.phase !== 'intro') trAbort(); render(); scrollTo({top:0}); },
   mpick(b){
@@ -3510,7 +3516,7 @@ async function loadHeads(){
 if (APP) { let away = 0; document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { away = Date.now(); return; } if (!away || Date.now() - away < 20000) return;
   const v = await fetch('version.json?' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(r => r.v).catch(() => ''); if (!v || v === APP.v) return;
-  if (busy || trRunning() || $('#layer').innerHTML || [...document.querySelectorAll('textarea,input[type=text],input:not([type])')].some(x => x.value.trim())) return;
+  if (busy || trRunning() || $('#show') || $('#layer').innerHTML || [...document.querySelectorAll('textarea,input[type=text],input:not([type])')].some(x => x.value.trim())) return;
   location.reload(); }); }
 // האתר: לפני הכול חלון על האפליקציה. מי שבחר להמשיך באתר וסימן ״אל תראה שוב״ נכנס ישר
 const APPURL = 'https://asafnah.github.io/mi/app/';
