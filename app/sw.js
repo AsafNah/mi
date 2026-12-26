@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
       const c = await caches.open(BOX), old = await c.match('./');
       const net = fetch(new Request('./', { cache: 'no-cache' })).then(x => { if (x.ok) c.put('./', x.clone()); return x.ok ? x : Promise.reject(x.status); });
       if (!old) return net;
-      return Promise.race([net.catch(() => old), new Promise(ok => setTimeout(ok, 3500, old))]);   // רשת איטית: פותחים את מה שיש
+      return Promise.race([net.catch(() => old), new Promise(ok => setTimeout(ok, 1500, old))]);   // רשת איטית: פותחים את מה שיש
     })());
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r)));

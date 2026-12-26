@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "195707576f", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "2ccd076352", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -2551,7 +2551,7 @@ const EAGLE = `<svg viewBox="0 0 260 190" aria-hidden="true"><g stroke="#1b1130"
 <circle cx="211" cy="76" r="8" fill="#ffd23f"/><circle cx="213" cy="76" r="3" fill="#1b1130" stroke="none"/><path d="M196 62l27 9" stroke-width="7"/>
 <g class="wg"><path d="M150 94C120 88 82 66 66 36 56 18 56 6 60-8c10 5 17 12 21 21 0-10 3-18 9-25 6 9 8 18 7 28 5-8 11-13 19-16 2 11 0 20-5 29 7-4 14-5 22-3-2 9-7 16-14 21 7 0 13 2 18 6-5 6-11 9-18 11 9 4 22 14 31 30z" fill="#7d4a26"/><path d="M96 30c8 18 20 34 38 48M118 34c4 12 11 24 22 34" fill="none" stroke-width="4"/></g></g></svg>`;
 let lclip = null; const lready = () => lclip ||= snd.clip(LURL);
-function launch(){
+function launch(again){
   if (!motion || $('#show')) return Promise.resolve();
   return new Promise(res => {
     const V = NEWS[0].v, box = document.createElement('div'); box.id = 'show'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', `התחילה גרסה ${V}`);
@@ -2625,7 +2625,7 @@ function launch(){
     [1, 2, 3].forEach(n => at(suck + n * LB, () => { fxp('chomp'); quake(6); }));
     at(suck + 4.4 * LB, () => { sst.innerHTML = ''; B.length = 0; fxp('burp'); zoom(.8); ch.classList.remove('eat', 'shiver'); });
     // סוף: הכותרת, והראשים חוזרים ואפשר לבעוט בהם
-    at(fin, () => { mode = 'fall'; box.classList.add('boom', 'fin'); ch.classList.remove('eat', 'shiver', 'off'); zoom(1.05); word(`<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${V}!`)}</div><button class="btn" data-s="go"><span>יאללה, מה חדש?</span></button><small>אפשר לבעוט בראשים</small>`, 'fin8'); stx.querySelector('[data-s=go]').onclick = end; fxp('boom'); fxp('fanfare'); fxp('crowd', 3.5); quake(22); ring(W / 2, H * .4, '#fff'); sparks(W / 2, H * .4, 170, 1100); burst(W / 2, H * .4, 26, 1400); q('.skps').hidden = true; });
+    at(fin, () => { mode = 'fall'; box.classList.add('boom', 'fin'); ch.classList.remove('eat', 'shiver', 'off'); zoom(1.05); word(`<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${V}!`)}</div><button class="btn" data-s="go"><span>${again ? 'יאללה, לשחק' : 'יאללה, מה חדש?'}</span></button><small>אפשר לבעוט בראשים</small>`, 'fin8'); stx.querySelector('[data-s=go]').onclick = end; fxp('boom'); fxp('fanfare'); fxp('crowd', 3.5); quake(22); ring(W / 2, H * .4, '#fff'); sparks(W / 2, H * .4, 170, 1100); burst(W / 2, H * .4, 26, 1400); q('.skps').hidden = true; });
     [3, 6, 9, 16].forEach(n => at(fin + n * LB, () => { const x = ran(W * .15, W * .85), y = ran(H * .1, H * .35); sparks(x, y, n > 9 ? 120 : 60, n > 9 ? 950 : 700); ring(x, y, col()); if (n > 9) quake(14); }));
     // לאורך כל הדרך: פיצוצים, ונשר שחוצה את המסך, צווח ומפציץ
     LX.forEach(([t, x, y, z], i) => at(t + 2, () => { blow(W * x, H * y, z); if (z > 100) quake(z > 150 ? 26 : 13); if (i % 3 === 0) fxp('boom', 1.4); }));
@@ -2656,7 +2656,8 @@ const NEWS = [
     ['👉','מחליקים בין העמודים','אצבע הצידה ועוברים עמוד. גם באפליקציה וגם באתר.'],
     ['🔔','התראות לטלפון','באפליקציה: הגדרות, התראות. מדליקים, ובוחרים בדיוק על מה להודיע לך. וכשהמשחק פתוח, כל חדשה מגיעה עם פלוץ.'],
     ['⏱️','כמה זמן על הכיסא','מי בילה הכי הרבה זמן בתור בוס, ומי בתור פאקינג לוזר. חישבנו אחורה מהיום שהטבלה עלתה.'],
-    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['🤔','תגובה חדשה','אחרי לייק, אנלייק ולב הגיע גם 🤔. לשאלות, להודעות ולאיחולים.'],
+    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['⚡','נכנסים מהר','המשחק נפתח כמעט מיד, והחדש מגיע ברקע. בפעם הראשונה בכל יום זה לוקח עוד רגע.'],
+    ['🤔','תגובה חדשה','אחרי לייק, אנלייק ולב הגיע גם 🤔. לשאלות, להודעות ולאיחולים.'],
     ['🦅','השקה עם נשר','חצי דקה של ראשים עפים, פיצוצים, פסקול מקורי ונשר אחד עצבני. לראות שוב: הכפתור הצהוב בראש החדשות.'],
     ['✅','הסתדרתי','ביקשת עצה וזה נפתר? לוחצים ״הסתדרתי״: העצה מסומנת כפתורה והצ׳ט ננעל. שום דבר לא נמחק, ואפשר לפתוח שוב. והלשונית נקראת עכשיו ״עצה״.'],
     ['↩️','אחורה באנדרואיד','החץ אחורה של הטלפון חוזר צעד אחד במשחק: סוגר חלון, חוזר לרשימה או לעמוד הקודם. יוצאים רק מהמסך של השאלות.'],
@@ -2731,9 +2732,9 @@ const NEWS = [
   {v:1, d:'21.12', new:[
     ['🎉','המשחק נולד','שאלות, תשובות, סטטיסטיקות ותיבת שאלות רעבה.']]}
 ];
-// חגיגת גרסה 7: ההכרזה קופצת שוב לכולם, פעם אחת, מ-7:00 בבוקר ב-24.12 (שעון ישראל), וכל אותו יום יושבת גם בראש החדשות.
-// נספר כתוספת אחת. אם יתווסף plus לגרסה 7, האינדקס שלו מתחיל אחרי החגיגה (had - 1)
-const AGAIN = {v:7, at:Date.parse('2026-12-24T07:00:00+02:00')};
+// סרטון ההשקה של גרסה 8 קופץ שוב לכולם, פעם אחת, מ-7:00 בבוקר ב-26.12 (שעון ישראל), גם למי שכבר ראה. בלי רשימת החדשות.
+// נספר כתוספת אחת. אם יתווסף plus לגרסה 8, האינדקס שלו מתחיל אחרי הסרטון (had - 1)
+const AGAIN = {v:8, at:Date.parse('2026-12-26T07:00:00+02:00')};
 const PINV = 8;   // ״התחילה גרסה X!״ בראש החדשות, עד שאסף אומר אחרת או עד הגרסה הבאה
 const VER = NEWS[0].v, REVN = () => (NEWS[0].plus || []).length + (VER === AGAIN.v && Date.now() >= AGAIN.at ? 1 : 0), plusOf = (n, from = 0) => (n.plus || []).slice(from).reverse().flat(), allNew = n => plusOf(n).concat(n.new);
 // כל מה שגרסה 6 הביאה, ערוך על שולחן. מי שפספס אותה מקבל גם הסברים
@@ -2748,8 +2749,9 @@ function showNews(force){
   if (!force && seen > VER || !force && seen === VER && !rev) return false;
   if (!force && !launched && NEWS[0].gala && seen < VER && motion) { launched = true; const id = me; launch().then(() => { if (me === id && !$('#layer').innerHTML) showNews(); }); return true; }   // קודם ההשקה, ואז הרשימה
   ls.set('mmh-ver', VER); ls.set('mmh-rev', REVN()); setTimeout(() => pushState(true), 50);
+  if (gala) { if (!motion) return false; launch(true).then(() => { const f = afterClose; afterClose = null; if (f && !$('#layer').innerHTML) f(); }); return true; }
   // מי שפספס כמה עדכונים רואה את כולם; בלי היסטוריה מראים את האחרון ואת זה שלפניו
-  const list = gala ? NEWS.slice(0, 2) : rev ? [{v:VER, fest:true, new:plusOf(NEWS[0], had - (VER === AGAIN.v ? 1 : 0))}] : force || !seen ? NEWS.slice(0, 2) : NEWS.filter(n => n.v > seen || NEWS[0].gala && n.v === VER - 1).slice(0, 4), [top, ...old] = list;
+  const list = rev ? [{v:VER, fest:true, new:plusOf(NEWS[0], had - (VER === AGAIN.v ? 1 : 0))}] : force || !seen ? NEWS.slice(0, 2) : NEWS.filter(n => n.v > seen || NEWS[0].gala && n.v === VER - 1).slice(0, 4), [top, ...old] = list;
   const big = !top.gala && top.new.find(x => x[3]);   // כותרת משלו לחלון של תוספת
   let i = 0;
   const item = ([e, t, x, u]) => `<li style="--d:${350 + i++ * 90}ms"><span class="e" aria-hidden="true">${e}</span><div><b>${esc(big && u || t)}</b><p>${esc(x)}</p></div></li>`;
@@ -2847,7 +2849,7 @@ function sure(fn, args, {keep = false, entry = null, still = null} = {}){
       let kick;
       try {
         const r = await Promise.race([api[fn](...args), wait(20000).then(() => { throw new Error('timeout'); }), new Promise((_, no) => KICK.add(kick = () => no(new Error('woke'))))]);
-        KICK.delete(kick); WR++; done(); return res(r);
+        KICK.delete(kick); WR++; done(); saveD(); return res(r);
       } catch(e) {
         KICK.delete(kick);
         if (LOGIC.some(x => msgOf(e).includes(x)) || (!keep && i >= 5)) { done(); return rej(e); }
@@ -2867,27 +2869,45 @@ function heldBy(fn, args, entry){
 }
 // WR: כמה כתיבות אושרו. רשימה שביקשנו לפני כתיבה והגיעה אחריה כבר ישנה, ולכן נזרקת. KICK: חזרו לדף או לרשת, מנסים מיד
 let WR = 0, hidAt = 0; const KICK = new Set();
+/* עותק של הנתונים בטלפון: נכנסים מיד עם מה שהיה, והעדכון מגיע ברקע. רק מהיום, כי בחצות מתחלפים הדיון והאיחול */
+const DKEY = 'mmh-d'; let svT = 0, FRESH = false; const T0 = performance.now();
+function saveD(now){
+  clearTimeout(svT); if (!GAS || !loaded) return; if (!now) { svT = setTimeout(saveD, 1200, true); return; }
+  const o = {}; for (const k in D) o[k] = Array.isArray(D[k]) ? D[k].filter(x => !x._tmp) : D[k];
+  o.players = D.players.map(({id, name, pv}) => ({id, name, pv})); o.ver = ''; ls.set(DKEY, {v:VER, d:o});
+}
+function bootD(){
+  const c = GAS && ls.get(DKEY), d = c && c.d; if (!d || c.v !== VER || d.today !== dayOf(Date.now()) || !d.players?.length) return;
+  for (const k in D) if (Array.isArray(D[k])) d[k] ||= [];
+  D = d; loaded = true; applyPhotos(); pendD();
+}
 const kickAll = () => [...KICK].forEach(f => { KICK.delete(f); f(); });
 addEventListener('online', kickAll);
-document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else if (hidAt && Date.now() - hidAt > 4000) kickAll(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { hidAt = Date.now(); if (loaded) saveD(true); } else if (hidAt && Date.now() - hidAt > 4000) kickAll(); });
 // מה שנשאר מהפעם הקודמת: חוזר למסך ונשלח שוב
-function resend(){
-  const list = OUT.slice(); if (!list.length) return;
-  list.forEach(o => { const [p, a, b, c, d] = o.args;
-    if (o.fn === 'wish' && dayOf(o.ts) !== D.today) { OUT = OUT.filter(x => x !== o); saveOut(); return; }
+// מה שנכתב ועוד לא אושר בשרת, חזרה למסך
+function pendD(){
+  OUT.forEach(o => { const [p, a, b, c, d] = o.args;
     if (o.fn === 'vote' && !D.votes.some(v => v.q === a && v.p === p)) D.votes.push({q:a, p, c:b, ts:o.ts, _tmp:true});
     if (o.fn === 'ask' && !qById(b)) D.questions.push({id:b, text:a, author:p, ts:o.ts, _tmp:true});
     if (o.fn === 'mini' && !D.mini.some(x => x.id === d)) D.mini.push({id:d, g:a, a:b, b:c, l:o.args[5] || '', p, ts:o.ts, _tmp:true});
     if (o.fn === 'minivote' && !D.mv.some(v => v.i === a && v.p === p)) D.mv.push({i:a, p, c:b, ts:o.ts, _tmp:true});
     if (o.fn === 'help' && !D.helps.some(h => h.id === b)) D.helps.push({id:b, t:a, p, ts:o.ts, done:0, _tmp:true});
     if (o.fn === 'comment' && !D.comments.some(x => x.id === d)) D.comments.push({id:'tmp_' + d, q:a, p, t:b, r:c, ts:o.ts, _tmp:true});
+  });
+}
+function resend(){
+  const list = OUT.slice(); if (!list.length) return;
+  pendD();
+  list.forEach(o => { const [p, a, b, c, d] = o.args;
+    if (o.fn === 'wish' && dayOf(o.ts) !== D.today) { OUT = OUT.filter(x => x !== o); saveOut(); return; }
     const mine = x => x._tmp && (o.fn === 'vote' ? x.q === a && x.p === p : o.fn === 'minivote' ? x.i === a && x.p === p : o.fn === 'mini' ? x.id === d : x.id === (o.fn === 'comment' ? 'tmp_' + d : b)), K = {vote:'votes', ask:'questions', comment:'comments', help:'helps', mini:'mini', minivote:'mv'}[o.fn];
     sure(o.fn, o.args, {keep:true, entry:o}).then(() => { if (K) D[K].forEach(x => { if (mine(x)) { delete x._tmp; if (o.fn === 'comment') x.id = d; } }); }, () => { if (K) D[K] = D[K].filter(x => !mine(x)); })
       .then(() => fresh()).catch(() => {});
   });
 }
 async function firstLoad(){
-  for (let i = 0; ; i++) { try { await Promise.race([refresh(), wait(20000).then(() => { throw new Error('timeout'); })]); resend(); return true; } catch(e) { if (i >= 3) return false; await wait(GAPS[i]); } }
+  for (let i = 0; ; i++) { try { await Promise.race([refresh(), wait(20000).then(() => { throw new Error('timeout'); })]); if (!FRESH) throw new Error('old'); resend(); return true; } catch(e) { if (i >= 3) return false; await wait(GAPS[i]); } }
 }
 const fresh = () => { D.ver = ''; return refresh(); };   // טעינה מלאה, גם אם נדמה שכלום לא השתנה
 async function refresh(){
@@ -2910,7 +2930,7 @@ async function refresh(){
   for (const q in RXP) { d.reactions = d.reactions.filter(r => !(r.q === q && r.p === me)); if (RXP[q]) d.reactions.push({q, p:me, k:RXP[q]}); }
   D.trivia.filter(t => t._tmp).forEach(t => { if (!d.trivia.some(x => x.p === t.p && x.s === t.s && x.c === t.c)) d.trivia.push(t); });
   if (DVP) { d.dvotes = d.dvotes.filter(v => !(v.d === DVP.d && v.p === me)); d.dvotes.push(DVP); }
-  D = d; loaded = true; applyPhotos();
+  D = d; loaded = FRESH = true; applyPhotos(); saveD();
   const need = D.players.filter(p => !p.photo && p.pv && !p._mine).map(p => p.id);
   if (need.length && api.photos) api.photos(need).then(got => {
     let changed = false;
@@ -2942,7 +2962,7 @@ function goSpot(view){
 }
 // אחרי הכניסה: קודם בודקים בשרת מה כבר ראיתי, ורק אז מחליטים אם להקפיץ הודעת עדכון או חדשות
 async function hello(){
-  const id = me, ok = await pullState(id); if (me === id) mergeState();
+  const id = me, ok = await pullState(id); await ready; if (me === id) mergeState();
   for (let i = 0; i < 40 && (busy || hold || $('#layer').innerHTML || trRunning()); i++) await wait(500);
   if (me !== id || $('#layer').innerHTML) return;
   if (ok && showNews()) afterClose = mailPop; else mailPop();   // אין תשובה מהשרת: לא מקפיצים, ננסה בכניסה הבאה
@@ -2950,8 +2970,9 @@ async function hello(){
 const acts = {
   async enter(b){
     snd.unlock(); snd.play('yay');
-    if (!loaded) { b.innerHTML = '<span>טוען…</span>'; const ok = await ready; if (!ok) { b.innerHTML = '<span>יאללה נכנסים</span>'; snd.play('nope'); toast('לא הצלחתי להתחבר. נסו לרענן'); ready = firstLoad(); return; } }
-    if (me && player(me)) { next(); scrollTo({top:0}); push.sync(); if (GOTO) { const g = GOTO, id = me; pullState(id).then(() => { if (me === id) mergeState(); }).catch(() => {}).then(() => pushGo(...g)); return; } setTimeout(hello, 450); return; }
+    if (loaded && !FRESH && me && player(me)) { b.innerHTML = '<span>טוען…</span>'; await Promise.race([ready, wait(Math.max(0, 1500 - performance.now() + T0))]); if (S.view !== 'title') return; }   // עוד רגע לעדכון, ואז נכנסים עם מה שיש
+    else if (!FRESH) { b.innerHTML = '<span>טוען…</span>'; const ok = await ready; if (!ok) { b.innerHTML = '<span>יאללה נכנסים</span>'; snd.play('nope'); toast('לא הצלחתי להתחבר. נסו לרענן'); ready = firstLoad(); return; } }
+    if (me && player(me)) { next(); scrollTo({top:0}); push.sync(); if (GOTO) { const g = GOTO, id = me; Promise.all([pullState(id), ready]).then(() => { if (me === id) mergeState(); }).catch(() => {}).then(() => pushGo(...g)); return; } setTimeout(hello, 450); return; }
     S.view = 'onboard'; render(); scrollTo({top:0});
   },
   pick(b){
@@ -3367,10 +3388,11 @@ document.addEventListener('focusout', e => { if (['ct','wt','aq','ht','dt'].incl
 let POLL = 0, CPOLL = 0;   // לא שולחים בקשה נוספת כשהקודמת עוד בדרך
 if (GAS) setInterval(async () => {
   if (Date.now() - POLL < 20000 || document.hidden || busy || hold || !me || S.view === 'title' || $('#layer').innerHTML) return;
-  try {
-    const sig = () => `${D.votes.length}:${D.questions.length}:${D.players.length}:${D.comments.length}:${D.reactions.map(r => r.k).join('')}:${D.stars.length}:${D.mini.length}:${D.mv.length}`;
-    const before = D.questions.length, s0 = sig(), day0 = D.today, q0 = dOf(D.today)?.q; POLL = Date.now(); try { await refresh(); } finally { POLL = 0; }
-    if (busy || hold) return;
+  try { const was = seenNow(); POLL = Date.now(); try { await refresh(); } finally { POLL = 0; } if (!busy && !hold) showNew(was); } catch(e){}
+}, 12000);
+const sigD = () => `${D.votes.length}:${D.questions.length}:${D.players.length}:${D.comments.length}:${D.reactions.map(r => r.k).join('')}:${D.stars.length}:${D.mini.length}:${D.mv.length}`;
+const seenNow = () => ({before:D.questions.length, s0:sigD(), day0:D.today, q0:dOf(D.today)?.q});
+function showNew({before, s0, day0, q0}){
     paintMail(); paintClaims(); paintStars();
     if (S.view === 'news') { paintMailPage(); return; }
     if (S.view === 'help') { paintHelp(); return; }
@@ -3379,11 +3401,16 @@ if (GAS) setInterval(async () => {
       else { paintDaily(); paintChat(); }
       return;
     }
-    if (['reveal','archive','stats','mini','mg'].includes(S.view)) { if (sig() !== s0) { if (S.view === 'archive' && $('#aq')) paintArch(); else softRender(); } }
+    if (['reveal','archive','stats','mini','mg'].includes(S.view)) { if (sigD() !== s0) { if (S.view === 'archive' && $('#aq')) paintArch(); else softRender(); } }
     else if (S.view === 'empty' && pending().length) { snd.play('yay'); next(); }
+    else if (S.view === 'play' && (!qById(S.cur) || myVote(S.cur))) next();   // כבר ענית עליה ממכשיר אחר
     else if (S.view === 'play' && D.questions.length > before) toast('שאלה חדשה נכנסה לתיבה');
-  } catch(e){}
-}, 12000);
+}
+// נכנסו עם העותק מהטלפון והעדכון הגיע אחר כך
+async function lateNews(was){
+  for (let i = 0; i < 60 && (busy || hold || $('#layer').innerHTML || trRunning()); i++) await wait(500);
+  if (me && player(me) && !busy && !hold && S.view !== 'title' && S.view !== 'onboard') try { showNew(was); } catch(e){}
+}
 
 /* מי מחובר: כל טלפון פתוח מאותת כל 20 שניות, ונעלם כשיוצאים */
 const inGame = () => !!me && !document.hidden && S.view !== 'title' && S.view !== 'onboard';
@@ -3643,10 +3670,10 @@ function appWin(){
   document.body.append(el);
 }
 async function start(saved){
-  appWin(); if (APP) loadHeads();
+  appWin(); bootD(); const was = loaded && seenNow(); if (APP) loadHeads();
   S.view = 'title'; render(); if (me) pullState(me);
   ready = firstLoad();
-  const ok = await ready;
+  const ok = await ready; if (ok && was && S.view !== 'title') lateNews(was);
   if (ok && me && player(me) && saved?.S && ['play','reveal','archive','stats','empty'].includes(saved.S.view)) { S = saved.S; render(); }
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
