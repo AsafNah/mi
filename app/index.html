@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "e966fdee1e", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "ff68dfd7bd", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -2274,12 +2274,20 @@ const QHEAD = {
   s: ['שאלות שהוכרעו', n => n === 1 ? 'שאלה אחת שהתוצאה שלה כבר לא תשתנה' : `${n} שאלות שהתוצאה שלהן כבר לא תשתנה`]
 };
 // ״אתה במספרים״: מאחורי כל מלבן יש את רשימת השאלות שלו
-function mineList(k, st = computeStats()){
+// הדירוג המלא מאחורי שלוש הקטגוריות על החבר׳ה: מהראשון ועד האחרון, גם מי שעל אפס
+function mineRank(k, st){
+  const oth = D.players.filter(p => p.id !== me), row = (p, n, sh = 0) => ({p, n, sh}), mv = Object.values(st.byP[me] || {});
+  const l = k === 'fav' ? NAMES.map(n => row(player(n) || {id:n, name:n}, mv.filter(c => c === n).length))
+    : k === 'match' ? oth.map(p => { const d = st.duo.find(x => x.a.id === me && x.b.id === p.id || x.b.id === me && x.a.id === p.id); return row(p, d ? d.qs.length : 0, d ? d.sh : 0); })
+    : k === 'fan' ? oth.map(p => row(p, st.fans.find(x => x.p.id === p.id)?.qs.length || 0)) : [];
+  return l.sort((a,b) => b.n - a.n || a.sh - b.sh);
+}
+function mineList(k, st = computeStats(), who){
   const c = Object.fromEntries(D.votes.filter(v => v.p === me).map(v => [v.q, v])), all = D.questions.map(q => ({q, t:st.T[q.id], c:c[q.id]?.c, ts:c[q.id]?.ts || 0})), my = all.filter(x => x.c).sort((a,b) => b.ts - a.ts);
-  const big = my.filter(x => x.t.vs.length >= 3), fav = st.P.find(x => x.p.id === me)?.fav?.[0];
-  return k === 'n' ? my : k === 'maj' ? big.filter(x => x.t.winners.some(w => w.nm === x.c)) : k === 'fav' ? my.filter(x => x.c === fav)
+  const big = my.filter(x => x.t.vs.length >= 3), top = who || mineRank(k, st)[0]?.p.id, duo = k === 'match' && st.duo.find(x => x.a.id === me && x.b.id === top || x.b.id === me && x.a.id === top), fan = k === 'fan' && st.fans.find(x => x.p.id === top);
+  return k === 'n' ? my : k === 'maj' ? big.filter(x => x.t.winners.some(w => w.nm === x.c)) : k === 'fav' ? my.filter(x => x.c === top)
     : k === 'asked' ? all.filter(x => x.q.author === me).reverse() : k === 'self' ? my.filter(x => x.c === me) : k === 'lone' ? big.filter(x => x.t.rows.find(r => r.nm === x.c).who.length === 1)
-    : k === 'match' ? my.filter(x => st.myDuo?.qs.includes(x.q.id)) : k === 'fan' ? all.filter(x => st.fans[0]?.qs.includes(x.q.id)).reverse() : [];
+    : k === 'match' ? my.filter(x => duo && duo.qs.includes(x.q.id)) : k === 'fan' ? all.filter(x => fan && fan.qs.includes(x.q.id)).reverse() : [];
 }
 const MHEAD = {
   n: ['כל מה שענית', n => n === 1 ? 'שאלה אחת' : `${n} שאלות, מהאחרונה לראשונה`],
@@ -2293,11 +2301,16 @@ const MHEAD = {
 };
 const wonBy = t => t.vs.length ? `${t.winners.length > 1 ? 'תיקו' : 'ניצח'}: ${t.winners.map(w => esc(w.nm)).join(' & ')} (${t.top} מתוך ${t.vs.length})` : 'עוד אף אחד לא ענה';
 const duoOf = x => x.a.id === me ? x.b : x.a;
-function openMine(k){
-  const st = computeStats(), l = mineList(k, st), P = st.P.find(x => x.p.id === me); if (!l.length) return; LIST = () => openMine(k);
+function openMine(k, i = 0, quiet){
+  const st = computeStats(), rank = mineRank(k, st), x0 = rank[i], l = mineList(k, st, x0?.p.id), P = st.P.find(x => x.p.id === me); if (!l.length && !x0) return; LIST = () => openMine(k, i);
   const sub = x => k === 'asked' ? wonBy(x.t) : k === 'maj' ? `בחרת ב${esc(x.c)}, כמו ${x.t.top} מתוך ${x.t.vs.length}` : k === 'self' || k === 'fav' || k === 'match' ? wonBy(x.t) : `בחרת ב${esc(x.c)} · ${wonBy(x.t)}`;
-  snd.play('pop', 2);
-  sheet(`<div class="sh-h"><div style="flex:1"><h3>${k === 'fav' ? `הצבעת ל${esc(P.fav[0])}` : k === 'match' ? `מאצ׳ים עם ${nameOf(duoOf(st.myDuo))}` : k === 'fan' ? `${nameOf(st.fans[0].p)} מעריץ שלך` : MHEAD[k][0]}</h3><p>${MHEAD[k][1](l.length, P.majN)}</p></div>${X}</div>${qItems(l, sub, k === 'asked')}`);
+  snd.play(quiet ? 'tap' : 'pop', 2);
+  if (!rank.length) return sheet(`<div class="sh-h"><div style="flex:1"><h3>${MHEAD[k][0]}</h3><p>${MHEAD[k][1](l.length, P.majN)}</p></div>${X}</div>${qItems(l, sub, k === 'asked')}`);
+  const who = x0.p.id === me ? 'עצמך' : nameOf(x0.p), H = {fav:['הכי הצבעת ל', 'כמה פעמים בחרת בכל אחד', `הצבעת ל${who}`], match:['הכי הרבה מאצ׳ים עם', 'כמה פעמים הצבעתם אחד לשני באותה שאלה', `מאצ׳ים עם ${who}`], fan:['המעריץ שלך', 'כמה פעמים כל אחד הצביע לך', `${who} הצביע לך`]}[k];
+  sheet(`<div class="sh-h"><div style="flex:1"><h3>${H[0]}</h3><p>${H[1]}</p></div>${X}</div>
+    <p class="lbl">הדירוג</p><ol class="awr">${rank.map((y, j) => `<li><button class="${j === i ? 'on' : ''}" data-act="mnrow" data-k="${k}" data-i="${j}" aria-pressed="${j === i}"><span class="rk">${j + 1}</span>${av(y.p, 32)}<b>${y.p.id === me ? 'אתה' : nameOf(y.p)}</b><span class="v">${y.n}</span></button></li>`).join('')}</ol>
+    <p class="lbl" id="awq">${H[2]} (${l.length})</p>${l.length ? qItems(l, sub) : '<p class="note">אין שאלות כאלה.</p>'}`);
+  if (quiet) $('#layer .veil').classList.add('still');
 }
 // כל השאלות ששנינו ענינו עליהן: קודם מה שהסכמנו עליו
 function openPair(id){
@@ -2708,7 +2721,8 @@ const NEWS = [
     ['👉','מחליקים בין העמודים','אצבע הצידה ועוברים עמוד. גם באפליקציה וגם באתר.'],
     ['🔔','התראות לטלפון','באפליקציה: הגדרות, התראות. מדליקים, ובוחרים בדיוק על מה להודיע לך. וכשהמשחק פתוח, כל חדשה מגיעה עם פלוץ.'],
     ['⏱️','כמה זמן על הכיסא','מי בילה הכי הרבה זמן בתור בוס, ומי בתור פאקינג לוזר. חישבנו אחורה מהיום שהטבלה עלתה.'],
-    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['🔒','נועלים גם במיני גיימז','בתבחר ובכן ולא קודם מסמנים תשובה ואז מחזיקים את הכפתור כדי לנעול. לחיצה בטעות כבר לא נספרת.'],
+    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['📊','הדירוג המלא','ב״אתה במספרים״: למי הכי הצבעת, עם מי יש לך הכי הרבה מאצ׳ים ומי המעריץ שלך. נכנסים ורואים את כולם לפי הסדר, ולוחצים על מישהו כדי לראות את השאלות.'],
+    ['🔒','נועלים גם במיני גיימז','בתבחר ובכן ולא קודם מסמנים תשובה ואז מחזיקים את הכפתור כדי לנעול. לחיצה בטעות כבר לא נספרת.'],
     ['💨','נוד','ליד הפינג וכל השאר, למי שמחובר. תשלח ותברח.'],
     ['👑','המלך של הטריוויה','על הכרטיס של הטריוויה כתוב מי מחזיק עכשיו בשיא, וכמה.'],
     ['⚡','נכנסים מהר','המשחק נפתח כמעט מיד, והחדש מגיע ברקע. בפעם הראשונה בכל יום זה לוקח עוד רגע.'],
@@ -3084,6 +3098,7 @@ const acts = {
   },
   awmore(b){ const s = b.closest('.sheet'), y = s.scrollTop; AWN[b.dataset.k] = 99; openAward(b.dataset.k, +b.dataset.i, 1); $('.sheet').scrollTop = y; },
   award(b){ openAward(b.dataset.k, 0); },
+  mnrow(b){ const s = b.closest('.sheet'), y = s.scrollTop; openMine(b.dataset.k, +b.dataset.i, 1); $('.sheet').scrollTop = y; $('#awq')?.scrollIntoView({behavior: motion ? 'smooth' : 'auto', block:'start'}); },
   awrow(b){ const s = b.closest('.sheet'), y = s.scrollTop; openAward(b.dataset.k, +b.dataset.i, 1); const n = $('.sheet'); n.scrollTop = y; $('#awq')?.scrollIntoView({behavior: motion ? 'smooth' : 'auto', block:'start'}); },
   tab(b){ VIA = 0;
     const v = b.dataset.v || 'play';
