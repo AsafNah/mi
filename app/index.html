@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "7ce5e2334c", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "c1d229005c", "hv": "57c0560a46"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -1193,13 +1193,30 @@ const snd = (() => {
 /* ===== שכבת נתונים: גוגל (Apps Script) או מצב תצוגה ===== */
 const APP = window.MMH_APP || null;   // האפליקציה שעל הטלפון: אותו קוד, רק הדרך לשרת שונה
 const GAS = APP || (typeof google !== 'undefined' && google.script && google.script.run);
-const call = APP ? async (fn, ...a) => {
-  let j; const r = await fetch(APP.api, {method:'POST', body:JSON.stringify({f:fn, a}), credentials:'omit', keepalive: fn === 'bye'});
-  try { j = await r.json(); } catch(e) { throw new Error('NetworkError: ' + r.status); }
-  if (!j.ok) throw new Error(j.e || 'NetworkError');
+/* באייפון בקשה שיוצאת ברגע שחוזרים לדף נתקעת לחצי דקה. לכן אחרי חזרה מחכים רגע, ומה שהיה באוויר כשיצאנו מתבטל ונשלח מחדש */
+const NET = {at:0, live:new Set(), deliver:0, kick:0};
+const awake = async () => { for (let d; (d = NET.at - Date.now()) > 0;) await wait(d); };
+const LIM = {sync:10000, load:25000, heads:40000, photos:40000, register:40000};
+let CTX = null;   // send() ממלא אותו לרגע הקריאה בלבד
+function call(fn, ...a){ const c = CTX || {}; return callN(c.n || 0, fn, a, c.sig); }
+// n: הרגע שבו לחצו, כדי שבקשה ישנה שהתעכבה לא תדרוס בחירה חדשה יותר
+async function callN(n, fn, a, sig){
+  if (fn !== 'bye') await awake();
+  const off = new AbortController(), stop = () => off.abort(), t = setTimeout(stop, LIM[fn] || 25000); let j;
+  if (sig) sig.push(stop); NET.live.add(stop);
+  try {
+    if (APP) {
+      const r = await fetch(APP.api, {method:'POST', body:JSON.stringify({f:fn, a, n, d:1}), credentials:'omit', keepalive: document.hidden, signal: off.signal});
+      try { j = await r.json(); } catch(e) { throw new Error('NetworkError: ' + r.status); }
+      if (!j.ok) throw new Error(j.e || 'NetworkError');
+    } else j = await new Promise((res, rej) => { off.signal.addEventListener('abort', () => rej(new Error('NetworkError: abort')));
+      google.script.run.withSuccessHandler(r => res(JSON.parse(r))).withFailureHandler(rej).act(fn, a, n, 1); });
+  } finally { clearTimeout(t); NET.live.delete(stop); }
+  if (j.p) later();
   return j.r;
-} : (fn, ...a) => new Promise((res, rej) =>
-  google.script.run.withSuccessHandler(r => res(JSON.parse(r))).withFailureHandler(rej)[fn](...a));
+}
+// ההתראות לחברים יוצאות בבקשה נפרדת, שאף אחד לא מחכה לה
+function later(){ clearTimeout(NET.deliver); NET.deliver = setTimeout(() => call('deliver').catch(() => {}), 400); }
 
 const DEMO_KEY = 'mmh-demo-v5';
 let mem = null;
@@ -1212,11 +1229,10 @@ const api = GAS ? {
   ask: (pid,t,cid) => call('ask', pid, t, false, cid),
   vote: (pid,q,c) => call('vote', pid, q, c),
   photos: ids => call('photos', ids),
-  comments: (q,have) => call('comments', q, have || ''),
   comment: (pid,q,t,r,cid) => call('comment', pid, q, t, r, cid),
   mreact: (pid,m,k) => call('msgreact', pid, m, k),
   wreact: (pid,w,k) => call('wishreact', pid, w, k),
-  ping: pid => call('ping', pid, 1),
+  sync: (pid,have) => call('sync', pid, have),
   mystate: (pid,news,mail) => news == null ? call('mystate', pid) : call('mystate', pid, news, mail),
   nudge: (pid,to,k,t) => call('nudge', pid, to, k || '', t || ''),
   nudged: (pid,from,ts) => call('nudged', pid, from, ts),
@@ -1248,7 +1264,7 @@ const api = GAS ? {
   comments: async q => { const cs = db().comments.filter(c => c.q === q); return {comments: cs, mrx: db().mrx.filter(r => cs.some(c => c.id === r.m))}; },
   wreact: async (pid,w,k) => { await wait(200); const d = db(); d.mrx = d.mrx.filter(r => !(r.m === w && r.p === pid)); if (k) d.mrx.push({m:w, p:pid, k, ts:Date.now()}); save(); return {mrx: d.mrx.filter(r => r.m === w)}; },
   mreact: async (pid,m,k) => { await wait(200); const d = db(); d.mrx = d.mrx.filter(r => !(r.m === m && r.p === pid)); if (k) d.mrx.push({m, p:pid, k}); save(); return api.comments(d.comments.find(c => c.id === m).q); },
-  ping: async pid => ({on: [pid, 'ארז', 'דני'].filter((x,i,a) => x && a.indexOf(x) === i)}),
+  sync: async pid => ({on:{on: [pid, 'ארז', 'דני'].filter((x,i,a) => x && a.indexOf(x) === i)}, d:null}),
   mystate: async () => ({news:0, mail:null}),
   nudge: async () => { await wait(300); return {ts:Date.now()}; },
   nudged: async () => ({}),
@@ -1280,7 +1296,7 @@ const myVote = qid => D.votes.find(v => v.q === qid && v.p === me);
 const pending = () => D.questions.filter(q => !q._tmp && !myVote(q.id));
 const qById = id => D.questions.find(q => q.id === id);
 const votesOf = qid => D.votes.filter(v => v.q === qid).sort((a,b) => a.ts - b.ts);
-const cmtsOf = qid => D.comments.filter(c => c.q === qid).sort((a,b) => a.ts - b.ts);
+const cmtsOf = qid => D.comments.filter(c => c.q === qid).sort((a,b) => !!a._tmp - !!b._tmp || a.ts - b.ts);
 const rxOf = qid => D.reactions.filter(r => r.q === qid);
 const myRx = qid => (D.reactions.find(r => r.q === qid && r.p === me) || {}).k || '';
 let DVP = null;   // שינוי דעה שעוד בדרך לשרת
@@ -1495,7 +1511,7 @@ let pushT = 0;
 function pushState(now){
   if (!me || SYN.id !== me || !SYN.merged) return;
   const go = () => { if (SYN.id !== me || !MLC || MLC.id !== me) return; const mail = JSON.stringify({start:MLC.start, seen:MLC.seen, rd:MLC.rd}), k = NEWSN() + mail; if (SYN.last === k) return; SYN.last = k; const w = SYN; api.mystate(me, NEWSN(), mail).catch(() => { w.last = ''; }); };
-  if (now) { clearTimeout(pushT); pushT = 0; go(); } else if (!pushT) pushT = setTimeout(() => { pushT = 0; go(); }, 6000);
+  if (now) { clearTimeout(pushT); pushT = 0; go(); } else if (!pushT) pushT = setTimeout(() => { pushT = 0; go(); }, 15000);
 }
 const saveBox = () => { pushState(); const all = ls.get('mmh-mail') || {}; all[me] = MLC; ls.set('mmh-mail', all); };
 function readKey(k, ts){ const m = mbox(); if (ts && !(m.rd[k] >= ts)) { m.rd[k] = ts; saveBox(); } }
@@ -1734,7 +1750,7 @@ function chatList(qid){
     const can = live && !c._tmp, open = can && S.mop === c.id, src = c.r && cs.find(x => x.id === c.r);
     const quote = c.r ? (src ? `<button class="qt" data-act="qjump" data-m="${esc(src.id)}" style="--c:${COL[src.p] || '#ccc'}"><b>${src.p === me ? 'אתה' : nameOf(player(src.p)) || esc(src.p)}</b><span>${esc(src.t)}</span></button>` : '<span class="qt gone">ההודעה המקורית נמחקה</span>') : '';
     const {pills, ops} = msgRx(c, can, open);
-    return `<div class="msg ${mine ? 'me' : ''} ${cont ? 'cont' : ''} ${c._tmp ? 'tmp' : ''} ${fresh ? 'new' : ''}" data-mid="${esc(c.id)}">${mine ? '' : `<span class="ma ${!cont && ONL.has(c.p) ? 'on' : ''}">${cont ? '' : av(p, 30)}</span>`}<div class="mw"><div class="mb" ${can ? `data-act="mop" data-m="${esc(c.id)}" role="button" tabindex="0" aria-expanded="${open}"` : ''}>${!mine && !cont ? `<b><i style="--c:${COL[c.p] || '#ccc'}"></i>${nameOf(p) || esc(c.p)}</b>` : ''}${quote}<p>${esc(c.t)}</p><time>${c._tmp ? '…' : hhmm(c.ts)}</time>${can && !open ? `<span class="mhint" aria-hidden="true">${SMILE}${REPI}</span>` : ''}</div>
+    return `<div class="msg ${mine ? 'me' : ''} ${cont ? 'cont' : ''} ${c._tmp ? 'tmp' : ''} ${fresh ? 'new' : ''}" data-mid="${esc(c.id)}">${mine ? '' : `<span class="ma ${!cont && ONL.has(c.p) ? 'on' : ''}">${cont ? '' : av(p, 30)}</span>`}<div class="mw"><div class="mb" ${can ? `data-act="mop" data-m="${esc(c.id)}" role="button" tabindex="0" aria-expanded="${open}"` : ''}>${!mine && !cont ? `<b><i style="--c:${COL[c.p] || '#ccc'}"></i>${nameOf(p) || esc(c.p)}</b>` : ''}${quote}<p>${esc(c.t)}</p><time>${c._tmp ? (Date.now() - c.ts > 9000 ? 'מחכה לחיבור…' : '…') : hhmm(c.ts)}</time>${can && !open ? `<span class="mhint" aria-hidden="true">${SMILE}${REPI}</span>` : ''}</div>
       ${pills}${ops}</div></div>`;
   }).join('');
 }
@@ -2571,7 +2587,7 @@ const closeLayer = () => {
   $('#layer').innerHTML = '';
   if (afterClose) { const f = afterClose; afterClose = null; setTimeout(f, 350); }
   if (S.chat && !dailyChat()) { const q = S.chat; S.chat = S.rep = S.mop = null; const b = $('#cmtb'); if (b) b.outerHTML = cmtBtn(q); paintRx(q); paintHelp(); }
-  paintMail();
+  paintMail(); setTimeout(() => showLate(), 300);
 };
 const X = '<button class="x" data-act="close" aria-label="סגירה">×</button>';
 
@@ -2735,7 +2751,11 @@ const NEWS = [
     ['👉','מחליקים בין העמודים','אצבע הצידה ועוברים עמוד. גם באפליקציה וגם באתר.'],
     ['🔔','התראות לטלפון','באפליקציה: הגדרות, התראות. מדליקים, ובוחרים בדיוק על מה להודיע לך. וכשהמשחק פתוח, כל חדשה מגיעה עם פלוץ.'],
     ['⏱️','כמה זמן על הכיסא','מי בילה הכי הרבה זמן בתור בוס, ומי בתור פאקינג לוזר. חישבנו אחורה מהיום שהטבלה עלתה.'],
-    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], small:[['🔨','הוכרע גם במיני גיימז','ענית על כן ולא או על תבחר, והתוצאה כבר לא תשתנה? זה מחכה לך בתיבת הדואר.'],
+    ['🧠','טריוויה בלי ספירה','כבר לא כתוב כמה משחקים שיחקת. אז תשחק כמה שבא לך, אף אחד לא יידע.']], plus:[[
+    ['🔧','תיקוני באגים. חוויה חלקה.','כתבתם הודעה והיא נתקעה? זה תוקן, גם כשכותבים מיד אחרי שחוזרים למשחק.','הודעות כבר לא נתקעות'],
+    ['⚡','הכול מהיר יותר','המשחק מוריד הרבה פחות, ומה שהחברים עושים מגיע אליכם מהר יותר.'],
+    ['📶','אין קליטה? לא נורא','מה שכתבתם נשמר, ונשלח לבד כשהחיבור חוזר.']
+  ]], small:[['🔨','הוכרע גם במיני גיימז','ענית על כן ולא או על תבחר, והתוצאה כבר לא תשתנה? זה מחכה לך בתיבת הדואר.'],
     ['🙏🏼','תגובה חדשה','גם 🙏🏼 הצטרף לתגובות. לשאלות, להודעות, לאיחולים ולעצות.'],
     ['💬','עצות עם צ׳ט ואימוג׳ים','בדף העצות רואים בכל עצה את ההודעות האחרונות מהצ׳ט, ואפשר להגיב באימוג׳י גם לעצה עצמה וגם לכל הודעה, ישר מהכרטיס. העצה הכי חדשה תמיד למעלה.'],
     ['📊','הדירוג המלא','ב״אתה במספרים״: למי הכי הצבעת, עם מי יש לך הכי הרבה מאצ׳ים ומי המעריץ שלך. נכנסים ורואים את כולם לפי הסדר, ולוחצים על מישהו כדי לראות את השאלות.'],
@@ -2833,7 +2853,7 @@ function showNews(force){
   const had = ls.get('mmh-rev') || 0, rev = seen >= VER && !force && had < REVN(), gala = rev && VER === AGAIN.v && had < 1;   // ראה את הגרסה, אבל לא את התוספת
   if (!force && seen > VER || !force && seen === VER && !rev) return false;
   if (!force && !launched && NEWS[0].gala && seen < VER && motion) { launched = true; const id = me; launch().then(() => { if (me === id && !$('#layer').innerHTML) showNews(); }); return true; }   // קודם ההשקה, ואז הרשימה
-  ls.set('mmh-ver', VER); ls.set('mmh-rev', REVN()); setTimeout(() => pushState(true), 50);
+  ls.set('mmh-ver', VER); ls.set('mmh-rev', gala ? 1 : REVN()); setTimeout(() => pushState(true), 50);   // מי שרואה עכשיו את הסרטון יקבל את התוספת בכניסה הבאה
   if (gala) { if (!motion) return false; launch(true).then(() => { const f = afterClose; afterClose = null; if (f && !$('#layer').innerHTML) f(); }); return true; }
   // מי שפספס כמה עדכונים רואה את כולם; בלי היסטוריה מראים את האחרון ואת זה שלפניו
   const list = rev ? [{v:VER, fest:true, new:plusOf(NEWS[0], had - (VER === AGAIN.v ? 1 : 0))}] : force || !seen ? NEWS.slice(0, 2) : NEWS.filter(n => n.v > seen || NEWS[0].gala && n.v === VER - 1).slice(0, 4), [top, ...old] = list;
@@ -2842,7 +2862,7 @@ function showNews(force){
   const item = ([e, t, x, u]) => `<li style="--d:${350 + i++ * 90}ms"><span class="e" aria-hidden="true">${e}</span><div><b>${esc(big && u || t)}</b><p>${esc(x)}</p></div></li>`;
   $('#layer').innerHTML = `<div class="veil nveil" data-act="close"><div class="card sheet news ${top.gala || top.fest ? 'gala' : ''}" role="dialog" aria-modal="true" aria-label="עדכון חדש, גרסה ${top.v}">
     <div class="nhero"><i class="nrays" aria-hidden="true"></i><button class="x" data-act="close" aria-label="סגירה">×</button>${top.gala || top.fest ? `<div class="flags" aria-hidden="true">${PAL.concat(PAL).slice(0,11).map((c,i) => `<i style="--c:${c};--i:${i}"></i>`).join('')}</div>` : ''}<div class="nchest" aria-hidden="true">${CHEST}</div>${top.gala ? `<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${top.v}!`)}</div>` : big ? `<span class="nver up">עדכון חדש!</span>${big[1].split('. ').map((t, i) => `<div class="trlogo two">${letters(t.replace(/\.$/, '') + '.')}</div>`).join('')}` : `<div class="trlogo">${letters('עדכון חדש!')}</div><span class="nver">גרסה ${top.v}</span>`}</div>
-    <div class="nbody">${force === true && top.gala && motion ? '<button class="more nmore rly" data-act="relaunch">▶ לראות שוב את ההשקה</button>' : ''}${pushCTA()}<p class="nlbl">מה נוסף</p><ul class="nlist">${allNew(top).concat(force === true && top.small || []).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
+    <div class="nbody">${force === true && top.gala && motion ? '<button class="more nmore rly" data-act="relaunch">▶ לראות שוב את ההשקה</button>' : ''}${pushCTA()}<p class="nlbl">${rev && big ? 'מה השתפר' : 'מה נוסף'}</p><ul class="nlist">${allNew(top).concat(force === true && top.small || []).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
       ${old.map(o => top.gala && o.v === top.v - 1 ? feast(o, item, seen < o.v && !force, force === true) : `<p class="nlbl sm">${o.v === top.v - 1 ? 'ובעדכון הקודם' : `ובגרסה ${o.v}`}</p><ul class="nlist sm">${allNew(o).concat(o.fix || []).map(item).join('')}</ul>`).join('')}</div>
     <div class="nfoot"><button class="btn" data-act="close"><span>יאללה, סבבה</span></button></div></div></div>`;
   snd.play(top.gala || top.fest ? 'tada' : 'fanfare'); confetti(); setTimeout(confetti, 700); if (top.gala || top.fest) [1500, 2600].forEach(t => setTimeout(confetti, t)); vib([40,60,40]);
@@ -2918,7 +2938,7 @@ let loaded = false, ready = null;
 function applyPhotos(){ D.players.forEach(p => { if (!p.photo && PH[p.id] && PH[p.id].pv === p.pv) p.photo = PH[p.id].photo; }); }
 /* ===== כתיבה בטוחה: אם הבקשה נפלה בדרך, מנסים שוב לבד. לכל דבר יש מזהה, אז ניסיון חוזר לא יוצר כפילות.
    הצבעות, שאלות, הודעות ואיחולים נשמרים גם בטלפון עד שהשרת מאשר, גם אם סוגרים את הדף ===== */
-const LOGIC = ['already','נגמר היום','קודם עונים','קודם כותבים','אין שאלה כזאת','אין הודעה כזאת','אין איחול כזה','שחקן לא מוכר','תשובה לא חוקית','כבר איחלת','כבר דילגת','אין יותר אנונימי','זאת לא שאלה','אין בקשה כזאת','נעול','שאלה קצרה','מי זה?','מה זה?','ריק'];
+const LOGIC = ['already','נגמר היום','קודם עונים','קודם כותבים','אין שאלה כזאת','אין הודעה כזאת','אין איחול כזה','שחקן לא מוכר','תשובה לא חוקית','כבר איחלת','כבר דילגת','אין יותר אנונימי','זאת לא שאלה','אין בקשה כזאת','נעול','שאלה קצרה','מי זה?','מה זה?','ריק','stale','לא בכובע'];
 const msgOf = e => String((e && e.message) || e);
 const GAPS = [800, 1500, 3000, 6000, 12000, 25000];
 let OUT = (ls.get('mmh-out') || []).filter(o => Date.now() - o.ts < 864e5), shaky = 0;
@@ -2926,23 +2946,35 @@ const saveOut = () => ls.set('mmh-out', OUT);
 const newId = () => 'c' + uid() + '-' + uid().slice(0, 6);
 function sure(fn, args, {keep = false, entry = null, still = null} = {}){
   if (keep && !entry) { entry = {fn, args, ts:Date.now()}; OUT.push(entry); saveOut(); }
-  const done = () => { if (entry) { OUT = OUT.filter(o => o !== entry); saveOut(); } };
+  const done = () => { if (entry) { OUT = OUT.filter(o => o !== entry); saveOut(); } }, at = Date.now();
   return new Promise(async (res, rej) => {
     for (let i = 0; ; i++) {
       while (heldBy(fn, args, entry) && (!still || still())) await wait(150);
       if (still && !still()) { done(); return rej(new Error('stale')); }
       let kick;
       try {
-        const r = await Promise.race([api[fn](...args), wait(20000).then(() => { throw new Error('timeout'); }), new Promise((_, no) => KICK.add(kick = () => no(new Error('woke'))))]);
+        const r = await Promise.race([send(fn, args, at), new Promise((_, no) => KICK.add(kick = () => no(new Error('woke'))))]);
         KICK.delete(kick); WR++; done(); saveD(); return res(r);
       } catch(e) {
         KICK.delete(kick);
-        if (LOGIC.some(x => msgOf(e).includes(x)) || (!keep && i >= 5)) { done(); return rej(e); }
-        if (msgOf(e) === 'woke') continue;
+        if (LOGIC.some(x => msgOf(e).includes(x)) || (!keep && Date.now() - at > 60000)) { done(); return rej(e); }
+        if (msgOf(e) === 'woke') { i--; continue; }
       }
-      if (i === 1 && Date.now() - shaky > 60000) { shaky = Date.now(); toast('השרת מקרטע. שומר ברקע, תמשיכו לשחק'); }
+      // בצ׳ט רואים ״מחכה לחיבור״ על ההודעה עצמה. על כל השאר אומרים רק אם זה באמת נמשך, ופעם אחת
+      if (keep && fn !== 'comment' && Date.now() - at > 30000 && Date.now() - shaky > 6e5) { shaky = Date.now(); toast('אין חיבור כרגע. הכול שמור ויישלח לבד'); }
       await Promise.race([wait(GAPS[Math.min(i, GAPS.length - 1)] * (.8 + Math.random() * .5)), new Promise(ok => KICK.add(kick = ok))]); KICK.delete(kick);
     }
+  });
+}
+/* ניסיון אחד: אם אין תשובה תוך 5 שניות יוצאת בקשה זהה במקביל, וככה עוד פעמיים. הראשונה שעונה קובעת והשאר מתבטלות.
+   לכל דבר יש מזהה בשרת, אז זה אף פעם לא נרשם פעמיים */
+function send(fn, args, at){
+  if (!GAS) return api[fn](...args);
+  return new Promise((res, rej) => {
+    const stops = [], ts = []; let on = 0, over = false;
+    const end = (f, x) => { if (over) return; over = true; ts.forEach(clearTimeout); f(x); stops.forEach(s => s()); };
+    const go = () => { if (over) return; on++; let p; CTX = {n:at, sig:stops}; try { p = api[fn](...args); } finally { CTX = null; } p.then(r => end(res, r), e => { on--; if (LOGIC.some(x => msgOf(e).includes(x)) || !on) end(rej, e); }); };
+    go(); if (fn !== 'register') [5000, 11000, 18000].forEach(t => ts.push(setTimeout(go, t)));
   });
 }
 // סדר: הודעה בצ׳ט מחכה שהתשובה לשאלה תישמר (אחרת השרת עונה "קודם עונים"), והודעות יוצאות לפי הסדר שנכתבו
@@ -2955,20 +2987,46 @@ function heldBy(fn, args, entry){
 // WR: כמה כתיבות אושרו. רשימה שביקשנו לפני כתיבה והגיעה אחריה כבר ישנה, ולכן נזרקת. KICK: חזרו לדף או לרשת, מנסים מיד
 let WR = 0, hidAt = 0; const KICK = new Set();
 /* עותק של הנתונים בטלפון: נכנסים מיד עם מה שהיה, והעדכון מגיע ברקע. רק מהיום, כי בחצות מתחלפים הדיון והאיחול */
-const DKEY = 'mmh-d'; let svT = 0, FRESH = false; const T0 = performance.now();
+let svT = 0, FRESH = false; const T0 = performance.now();
+/* BASE: מה שהשרת שלח בפעם האחרונה, בלי שינויים שלנו, עם חתימה לכל רשימה (t). בטעינה הבאה שולחים את החתימות ומקבלים רק מה שהשתנה.
+   בטלפון נשמרים BASE (mmh-b) ומה שיש מעליו (mmh-x). ההצבעות נשמרות דחוס, אחרת זה לא ייכנס */
+let BASE = null, savedB = null;
+const BKEY = {votes: x => x.q + '|' + x.p, comments: x => x.id, questions: x => x.id, mini: x => x.id, mv: x => x.i + '|' + x.p};
+const packV = l => { const m = new Map(), o = l.map(v => { if (!m.has(v.q)) m.set(v.q, m.size); return [m.get(v.q), NAMES.indexOf(v.p), NAMES.indexOf(v.c), v.ts.toString(36)]; }); return o.some(x => x[1] < 0 || x[2] < 0) ? {l} : {q:[...m.keys()], v:o.map(x => x.join()).join(';')}; };
+const openV = o => o.l || (o.v ? o.v.split(';').map(s => { const [q, p, c, t] = s.split(','); return {q:o.q[q], p:NAMES[p], c:NAMES[c], ts:parseInt(t, 36)}; }) : []);
+const have = () => ({v: BASE ? D.ver || '' : '', t: BASE ? BASE.t : {}});
+// תשובה חלקית מהשרת + מה שהיה = הנתונים המלאים. b: מה שהיה כשהבקשה יצאה
+function whole(d, b){
+  if (!d.l) return d;
+  const l = {}; for (const k in d.t) { const x = d.l[k]; l[k] = !x ? b.l[k] : x.f ? b.l[k].slice(0, x.f).concat(x.r) : x.r; }
+  BASE = {ver:d.ver, today:d.today, next:d.next, t:d.t, l, at: b?.at || Date.now()};
+  return spread(BASE);
+}
+function spread(b){ const o = {ver:b.ver, today:b.today, next:b.next}; for (const k in b.l) o[k] = k === 'players' || k === 'helps' ? b.l[k].map(x => ({...x})) : b.l[k].slice(); return o; }
 function saveD(now){
-  clearTimeout(svT); if (!GAS || !loaded) return; if (!now) { svT = setTimeout(saveD, 1200, true); return; }
-  const o = {}; for (const k in D) o[k] = Array.isArray(D[k]) ? D[k].filter(x => !x._tmp) : D[k];
-  o.players = D.players.map(({id, name, pv}) => ({id, name, pv})); o.ver = ''; ls.set(DKEY, {v:VER, d:o});
+  clearTimeout(svT); if (!GAS || !loaded || !BASE) return; if (!now) { svT = setTimeout(saveD, 1200, true); return; }
+  if (savedB !== BASE) { savedB = BASE; ls.set('mmh-b', {v:VER, ...BASE, l:{...BASE.l, votes:null}, vv:packV(BASE.l.votes)}); }
+  const x = {}; for (const k in BASE.l) { if (k === 'players') continue; const f = BKEY[k], l = (D[k] || []).filter(y => !y._tmp);
+    if (f) { const has = new Set(BASE.l[k].map(f)), more = l.filter(y => !has.has(f(y))); if (more.length) x[k] = more; } else if (JSON.stringify(l) !== JSON.stringify(BASE.l[k])) x[k] = l; }
+  ls.set('mmh-x', {v:VER, d:D.today, ver:BASE.ver, x});
 }
 function bootD(){
-  const c = GAS && ls.get(DKEY), d = c && c.d; if (!d || c.v !== VER || d.today !== dayOf(Date.now()) || !d.players?.length) return;
-  for (const k in D) if (Array.isArray(D[k])) d[k] ||= [];
-  D = d; loaded = true; applyPhotos(); pendD();
+  if (!GAS) return; ls.del('mmh-d');
+  try {
+    const b = ls.get('mmh-b'), e = ls.get('mmh-x'); if (!b || b.v !== VER || !b.t || !b.l?.players?.length) return;
+    b.l.votes = openV(b.vv); if (Date.now() - (b.at || 0) > 2 * 864e5 || Object.keys(b.t).some(k => b.l[k]?.length !== parseInt(b.t[k], 10))) return;   // פעם ביומיים מורידים הכול מחדש, ליתר ביטחון
+    BASE = savedB = {ver:b.ver, today:b.today, next:b.next, t:b.t, l:b.l, at:b.at};
+    if (b.today !== dayOf(Date.now())) return;   // מאתמול: עדיין חוסך הורדה, אבל לא מציגים אותו
+    const d = spread(BASE); d.ver = ''; if (e && e.v === VER && e.ver === BASE.ver && e.d === b.today) for (const k in e.x) d[k] = BKEY[k] ? d[k].concat(e.x[k]) : e.x[k];
+    for (const k in D) if (Array.isArray(D[k])) d[k] ||= [];
+    D = d; loaded = true; applyPhotos(); pendD();
+  } catch(err) { BASE = null; }
 }
 const kickAll = () => [...KICK].forEach(f => { KICK.delete(f); f(); });
-addEventListener('online', kickAll);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { hidAt = Date.now(); if (loaded) saveD(true); } else if (hidAt && Date.now() - hidAt > 4000) kickAll(); });
+const wake = () => { pinging = 0; [...NET.live].forEach(f => f()); kickAll(); beat(true); };
+addEventListener('online', () => { NET.at = Math.max(NET.at, Date.now() + 300); wake(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { hidAt = Date.now(); if (loaded) saveD(true); return; }
+  NET.at = Date.now() + 600; if (hidAt && Date.now() - hidAt > 2000) wake(); else beat(true); });
 // מה שנשאר מהפעם הקודמת: חוזר למסך ונשלח שוב
 // מה שנכתב ועוד לא אושר בשרת, חזרה למסך
 function pendD(){
@@ -2995,8 +3053,13 @@ async function firstLoad(){
   for (let i = 0; ; i++) { try { await Promise.race([refresh(), wait(20000).then(() => { throw new Error('timeout'); })]); if (!FRESH) throw new Error('old'); resend(); return true; } catch(e) { if (i >= 3) return false; await wait(GAPS[i]); } }
 }
 const fresh = () => { D.ver = ''; return refresh(); };   // טעינה מלאה, גם אם נדמה שכלום לא השתנה
-async function refresh(){
-  const w0 = WR, d = await api.load(D.ver); if (d.same || w0 !== WR) return;
+async function refresh(again = 2){
+  const w0 = WR, b = BASE, d = await api.load(have()); if (d.same) { FRESH = true; return; } if (w0 !== WR) return;
+  if (b !== BASE) return again ? refresh(again - 1) : undefined;   // עדכון אחר הקדים, אז החלק שקיבלנו כבר לא מתאים
+  merge(whole(d, b));
+}
+// מה שהגיע מהשרת מחליף את מה שיש, חוץ ממה שעוד בדרך לשרת
+function merge(d){
   // מה שעוד בדרך לשרת נשאר על המסך
   D.questions.filter(q => q._tmp).forEach(q => { if (!d.questions.some(x => x.id === q.id)) d.questions.push(q); });
   D.votes.filter(v => v._tmp).forEach(v => { if (!d.votes.some(x => x.q === v.q && x.p === v.p)) d.votes.push(v); });
@@ -3016,9 +3079,9 @@ async function refresh(){
   D.trivia.filter(t => t._tmp).forEach(t => { if (!d.trivia.some(x => x.p === t.p && x.s === t.s && x.c === t.c)) d.trivia.push(t); });
   if (DVP) { d.dvotes = d.dvotes.filter(v => !(v.d === DVP.d && v.p === me)); d.dvotes.push(DVP); }
   D = d; loaded = FRESH = true; applyPhotos(); saveD();
-  const need = D.players.filter(p => !p.photo && p.pv && !p._mine).map(p => p.id);
+  const need = D.players.filter(p => !p.photo && p.pv && !p._mine && PH[p.id]?.pv !== p.pv).map(p => p.id);   // מי שאין לו תמונה לא נשאל שוב ושוב
   if (need.length && api.photos) api.photos(need).then(got => {
-    let changed = false;
+    let changed = false; need.forEach(id => { const pl = player(id); if (pl && !got[id]) PH[id] = {pv: pl.pv, photo: ''}; });
     for (const id in got) { const pl = player(id); if (pl) { PH[id] = {pv: pl.pv, photo: got[id]}; pl.photo = got[id]; changed = true; } }
     if (changed) { ls.set('mmh-ph', PH); if (S.view === 'daily') { paintDaily(); paintChat(); $('#meBtn').innerHTML = av(player(me), 42); } else if (S.view === 'news') { paintMailPage(); $('#meBtn').innerHTML = av(player(me), 42); } else if (!['play','title'].includes(S.view) && !busy) softRender(); else if (me && player(me)) $('#meBtn').innerHTML = av(player(me), 42); }
   }).catch(() => {});
@@ -3153,7 +3216,7 @@ const acts = {
     const put = v => { NX = {d:n.d, p:id, q:v}; ls.set('mmh-next', NX); if ($('#dnext')) morph($('#dnext'), nextBody()); };
     put(q); snd.play('pop', 3); vib(12); const h = $('#dnext .hat'); if (h) { h.classList.remove('drop'); void h.offsetWidth; h.classList.add('drop'); }
     const my = nextpickN = (nextpickN || 0) + 1;
-    try { await api.next(id, n.d, q); } catch(e) { if (me === id && my === nextpickN) { put(was); isOver(e) ? dayOver() : toast('הפתק לא נכנס, נסה שוב'); } }
+    try { await sure('next', [id, n.d, q], {still: () => me === id && my === nextpickN}); } catch(e) { if (me === id && my === nextpickN) { put(was); isOver(e) ? dayOver() : toast('הפתק לא נכנס, נסה שוב'); } }
   },
   dday(b){ keepSpot(b, 'daily', `[data-act=dday][data-d="${b.dataset.d}"]`); snd.play('tap'); S = {...S, day:b.dataset.d, dopen:false, rep:null, mop:null}; render(); scrollTo({top:0}); },
   djump(){ snd.play('whoosh'); toDaily(); },
@@ -3181,7 +3244,7 @@ const acts = {
     const cid = newId(), re = S.rep || '', tmp = {id:'tmp_' + cid, q, p:me, t, ts:Date.now(), r:re, _tmp:true};
     S.rep = S.mop = null; paintRep();
     D.comments.push(tmp); ta.value = ''; ta.style.height = ''; ta.focus();
-    paintChat(true); snd.play('pop', 3); vib(10);
+    paintChat(true); snd.play('pop', 3); vib(10); setTimeout(() => { if (D.comments.includes(tmp)) paintMsgs(q); }, 9200);
     sure('comment', [me, q, t, re, cid], {keep:true}).then(r => {
       putChat(q, r, tmp);
       if (S.chat === q) paintChat(); if (dailyChat()) paintDaily();
@@ -3470,12 +3533,6 @@ document.addEventListener('input', e => { if (e.target.id === 'ct') { const t = 
 document.addEventListener('focusin', e => { if ((e.target.id === 'ct' && dailyChat()) || ['wt','aq','ht'].includes(e.target.id)) document.body.classList.add('typing'); });
 document.addEventListener('focusout', e => { if (['ct','wt','aq','ht','dt'].includes(e.target.id)) setTimeout(() => { if (!['ct','wt','aq','ht','dt'].includes(document.activeElement?.id)) document.body.classList.remove('typing'); }, 150); });
 
-/* רענון כל 12 שניות, כדי לראות הצבעות ושאלות חדשות של האחרים */
-let POLL = 0, CPOLL = 0;   // לא שולחים בקשה נוספת כשהקודמת עוד בדרך
-if (GAS) setInterval(async () => {
-  if (Date.now() - POLL < 20000 || document.hidden || busy || hold || !me || S.view === 'title' || $('#layer').innerHTML) return;
-  try { const was = seenNow(); POLL = Date.now(); try { await refresh(); } finally { POLL = 0; } if (!busy && !hold) showNew(was); } catch(e){}
-}, 12000);
 const sigD = () => `${D.votes.length}:${D.questions.length}:${D.players.length}:${D.comments.length}:${D.reactions.map(r => r.k).join('')}:${D.stars.length}:${D.mini.length}:${D.mv.length}:${(k => k ? k.p + k.s : '')(trBoard()[0])}`;
 const seenNow = () => ({before:D.questions.length, s0:sigD(), day0:D.today, q0:dOf(D.today)?.q});
 function showNew({before, s0, day0, q0}){
@@ -3498,23 +3555,37 @@ async function lateNews(was){
   if (me && player(me) && !busy && !hold && S.view !== 'title' && S.view !== 'onboard') try { showNew(was); } catch(e){}
 }
 
-/* מי מחובר: כל טלפון פתוח מאותת כל 20 שניות, ונעלם כשיוצאים */
+/* בקשה אחת קבועה לכל טלפון פתוח: אומרת שאני כאן, ומחזירה מי מחובר, פינגים, ומה חדש במשחק (הודעות, הצבעות, הכול).
+   כל 4 שניות כשעוד מישהו מחובר או כשצ׳ט פתוח, וכל 10 כשאתה לבד. נעלמים כשיוצאים */
 const inGame = () => !!me && !document.hidden && S.view !== 'title' && S.view !== 'onboard';
-let pinging = 0, pingT = 0;
-async function ping(){
-  if (!inGame() || Date.now() - pinging < 15000) return; const t0 = pinging = Date.now();   // קריאה שנתקעה לא חוסמת לנצח
+let pinging = 0, pingT = 0, LATE = null, CHN = 0;
+async function tick(){
+  if (!inGame() || Date.now() - pinging < 11000) return; const t0 = pinging = Date.now();   // קריאה שנתקעה לא חוסמת לנצח
   try {
-    const r = await api.ping(me); if (pinging !== t0) return;
-    if (r && r.on) {
-      const a = [...ONL].sort().join(); ONL = new Set(r.on);
+    const w0 = WR, b = BASE, r = await api.sync(me, GAS && loaded && !busy && !hold ? have() : null); if (pinging !== t0) return;
+    const o = r.on || {}, now = Date.now();
+    if (now - NET.kick > 6000 && OUT.some(x => now - x.ts > 6000)) { NET.kick = now; kickAll(); }   // הקו חי, אז מה שמחכה יוצא עכשיו
+    if (o.on) {
+      const a = [...ONL].sort().join(); ONL = new Set(o.on);
       if ([...ONL].sort().join() !== a) { paintOnline(); if ($('#olist')) paintOList(); else if (S.chat) paintChat(); }
-      (r.pings || []).forEach(gotPing); (r.got || []).forEach(x => { const s = PST[x.p]; if (s && s.k === 'sent' && s.ts === x.ts) setPst(x.p, 'got'); });
+      (o.pings || []).forEach(gotPing); (o.got || []).forEach(x => { const s = PST[x.p]; if (s && s.k === 'sent' && s.ts === x.ts) setPst(x.p, 'got'); });
+      if (o.pq) later();
     }
+    if (r.d && !r.d.same && b === BASE && w0 === WR && !busy && !hold) { LATE ||= seenNow(); const q = S.chat, n = q ? theirs(q) : 0; merge(whole(r.d, b)); if (q && theirs(q) > n) snd.play('tap'); if (q) paintChat(); }
   } catch(e){}
-  if (pinging === t0) pinging = 0;
+  finally { if (pinging === t0) pinging = 0; }
+  showLate();
 }
-// כשעוד מישהו מחובר בודקים כל 4 שניות, כדי שפינג יגיע מהר. לבד מספיק כל 10
-(function beat(){ clearTimeout(pingT); pingT = setTimeout(async () => { try { await Promise.race([ping(), wait(8000)]); } catch(e){} beat(); }, [...ONL].some(x => x !== me) ? 4000 : 10000); })();
+const theirs = q => cmtsOf(q).filter(c => c.p !== me).length;
+// כשחלון פתוח מעל המסך (צ׳ט, הגדרות) מה שמתחתיו מתעדכן רק כשהוא נסגר
+function showLate(){
+  if (!LATE || busy || hold || S.view === 'title') return;
+  if ($('#layer').innerHTML) { paintMail(); return; }
+  const was = LATE; LATE = null; try { showNew(was); } catch(e){}
+}
+function beat(now){ clearTimeout(pingT); pingT = setTimeout(async () => { try { await Promise.race([tick(), wait(11000)]); } catch(e){} beat(); }, now === true ? 30 : S.chat || [...ONL].some(x => x !== me) ? 4000 : 10000); }
+const ping = () => beat(true);
+beat();
 
 /* ===== פינג לחבר שמחובר ===== */
 const PNM = {b:['הפין',''], s:['השמאלץ',''], d:['ההצהרה','ה'], n:['הנוד','']}, pnm = k => PNM[k] || ['הפינג',''];
@@ -3531,7 +3602,7 @@ function setPst(id, k, ts, kind = PST[id]?.kind || ''){
 async function sendPing(id, kind = '', text = ''){
   if (PST[id] || id === me) return; const s = PST[id] = {k:'sent'}; paintOList(); snd.play('boing'); vib(20);
   try {
-    const r = await Promise.race([api.nudge(me, id, kind, text), wait(12000).then(() => { throw new Error('timeout'); })]); if (PST[id] !== s) return;
+    const r = await Promise.race([send('nudge', [me, id, kind, text], 0).catch(e => LOGIC.some(x => msgOf(e).includes(x)) ? Promise.reject(e) : wait(700).then(() => send('nudge', [me, id, kind, text], 0))), wait(12000).then(() => { throw new Error('timeout'); })]); if (PST[id] !== s) return;
     if (r.off) { ONL.delete(id); delete PST[id]; paintOList(); paintOnline(); toast(`${player(id)?.name || id} כבר לא מחובר`); }
     else { if (kind === 'd') delete DCD[id]; setPst(id, 'sent', r.ts, kind); }
   } catch(e) { if (PST[id] === s) { delete PST[id]; paintOList(); snd.play('nope'); toast(`${pnm(kind)[0]} לא נשלח${pnm(kind)[1]}, נסו שוב`); } }
@@ -3752,21 +3823,7 @@ if (DROID) {
   });
   document.addEventListener('click', () => setTimeout(syncBack, 0)); setInterval(syncBack, 300);
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) { pushState(true); if (me) api.bye(me).catch(() => {}); } else ping(); });
-
-let CHV = {};
-/* צ׳ט פתוח: בודקים הודעות חדשות כל 4 שניות */
-if (GAS) setInterval(async () => {
-  const q = S.chat; if (!q || document.hidden || Date.now() - CPOLL < 20000) return;
-  try {
-    const w0 = WR; CPOLL = Date.now(); let r; try { r = await api.comments(q, CHV.q === q ? CHV.v : ''); } finally { CPOLL = 0; }
-    if (S.chat !== q || !r.comments || w0 !== WR) return;
-    CHV = {q, v:r.ver};
-    const sig = () => cmtsOf(q).filter(c => !c._tmp).map(c => c.id).join() + '#' + D.mrx.map(x => x.m + x.p + x.k).sort().join(), s0 = sig(), n0 = cmtsOf(q).filter(c => !c._tmp).length;
-    putChat(q, r);
-    if (sig() !== s0) { paintChat(); if (r.comments.length > n0 && r.comments[r.comments.length - 1].p !== me) snd.play('tap'); }
-  } catch(e){}
-}, 4000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pushState(true); if (me) api.bye(me).catch(() => {}); } });
 
 /* שמירת מצב בין גרסאות של הדף */
 window.claude?.hot?.snapshot?.(() => ({S:{...S, _seq:null, fresh:false}}));
