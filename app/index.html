@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "c1d229005c", "hv": "57c0560a46"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "5871d59fa2", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -187,6 +187,11 @@ main{max-width:620px;margin:0 auto;padding:12px 16px 170px}
 .title h1{margin:0;font:400 clamp(54px,17vw,96px)/1 "Rubik Bubbles",Fredoka,sans-serif;color:#fff;-webkit-text-stroke:9px var(--line);paint-order:stroke fill;text-shadow:0 8px 0 var(--line);transform:rotate(-4deg);animation:drop .7s cubic-bezier(.3,1.6,.5,1) both}
 .title .sub{margin-top:4px;padding:3px 14px;border-radius:999px;background:var(--pink);color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;border:3px solid var(--line);font:900 18px/1.2 var(--hd);letter-spacing:1px;transform:rotate(-4deg);box-shadow:0 3px 0 var(--line);animation:pop .5s cubic-bezier(.3,1.7,.5,1) .5s both}
 .title p{margin:6px 0 10px;font:800 19px/1.3 var(--hd)}
+.title.ptr{gap:16px;padding:6px 0;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
+.title.ptr h1{font-size:40px;-webkit-text-stroke-width:7px;text-shadow:0 5px 0 var(--line);transform:rotate(-2deg)}
+.pst{padding:0;border:4px solid var(--line);border-radius:24px;overflow:hidden;background:#b04cff;box-shadow:0 8px 0 var(--line);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.pst canvas{display:block;height:auto;aspect-ratio:4/5;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;width:min(calc(100vw - 48px),520px,calc((100vh - 262px)*.8));width:min(calc(100vw - 48px),520px,calc((100dvh - 262px)*.8))}
+.fh{font-size:14px;font-weight:700;opacity:.8;margin-top:-4px}
 .title .btn{min-width:240px;font-size:24px;min-height:68px;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .mascot{position:relative;display:grid;justify-items:center;margin:26px 0 8px}
@@ -1121,7 +1126,17 @@ const snd = (() => {
     [[.05,1],[.6,.6],[.95,.5],[1.3,.85],[1.75,.6],[2.05,1],[2.4,.7],[3.5,.45],[4.2,.8],[4.6,.5]].forEach(([t, v]) => honk(t + r(0, .12), one(), v, r(.88, 1.14)));
   }
   function goo(){ [0,.22,.5,.85,1.15,1.6].forEach((at, i) => { noise(.16, {f:420 - i * 30, fto:160, ft:'lowpass', v:.42, at}); tone(110 + i * 12, .2, {to:260 + i * 40, v:.16, at:at + .04}); }); }
+  const FEST = {
+    26:{b:[53,48,53,46,53,48,46,53, 53,48,53,46,53,48,46,53], m:[65,0,0,65,65,0,69,0, 67,0,0,65,67,0,69,0, 65,0,0,65,69,0,72,0, 74,0,0,0,0,0,74,0, 72,0,0,69,69,0,65,0, 67,0,0,65,67,0,69,0, 65,0,0,62,62,0,60,0, 65,0,0,0,0,0,74,0, 72,0,0,69,69,0,65,0, 67,0,0,65,67,0,74,0, 72,0,0,69,69,0,72,0, 74,0,0,0,0,0,77,0, 72,0,0,69,69,0,65,0, 67,0,0,65,67,0,69,0, 65,0,0,62,62,0,60,0, 65,0,69,0,72,0,60,0]},
+    27:{b:[48,48,53,43,48,45,43,48], m:[67,0,67,69,67,0,64,67, 72,0,72,74,72,0,67,0, 69,0,69,72,77,0,76,74, 74,0,71,74,79,0,0,0, 76,0,76,77,76,0,72,76, 81,0,79,76,72,0,69,0, 77,76,74,72,71,72,74,76, 72,0,72,0,72,0,0,0]}};
+  let fst = 0, beat0 = 0;
+  function festTick(at){ const F = FEST[fst], s8 = step % 8, r = F.b[Math.floor(step / 8) % F.b.length], m = F.m[step % F.m.length], minor = r === 45;
+    if (s8 % 2 === 0) { noise(.09, {f:150, ft:'lowpass', v:.32, at, dest:mus}); tone(95, .1, {to:45, v:.2, at, dest:mus}); tone(mtof(r - (s8 % 4 ? 5 : 0)), .17, {type:'square', v:.07, at, dest:mus}); }
+    else { noise(.05, {f:8500, ft:'highpass', v:.07, at, dest:mus}); [12, minor ? 15 : 16, 19].forEach(k => tone(mtof(r + k), .1, {type:'triangle', v:.045, at, dest:mus})); }
+    if (s8 % 4 === 2) noise(.12, {f:1900, q:.7, v:.13, at, dest:mus});
+    if (m) { const l = F.m[(step + 1) % F.m.length] ? .2 : .42; tone(mtof(m), l, {type:'square', v:.055, at, dest:mus, vib:6, vd:.006, lp:3200}); tone(mtof(m + 12), l, {type:'triangle', v:.075, at, dest:mus}); } }
   function tick(){
+    while (fst && nextT < ctx.currentTime + .25) { festTick(nextT - ctx.currentTime); nextT += STEP; step++; }
     while (nextT < ctx.currentTime + .25) {
       const at = nextT - ctx.currentTime, bar = Math.floor(step / 8) % 4, s8 = step % 8, m = MEL[step % 32];
       if (s8 % 2 === 0) tone(mtof(BASS[bar] + (s8 % 4 ? 7 : 0)), .18, {type:'square', v:.07, at, dest:mus});
@@ -1131,7 +1146,7 @@ const snd = (() => {
       nextT += STEP; step++;
     }
   }
-  function startMusic(){ if (!pref.music || !ensure() || timer) return; nextT = ctx.currentTime + .05; timer = setInterval(tick, 60); }
+  function startMusic(){ if (!pref.music || !ensure() || timer) return; nextT = beat0 = ctx.currentTime + .05; if (fst) step = 0; timer = setInterval(tick, 60); }
   function stopMusic(){ clearInterval(timer); timer = null; }
   function duck(sec){ if (!ctx) return; const t = ctx.currentTime; mus.gain.cancelScheduledValues(t); mus.gain.setValueAtTime(mus.gain.value, t); mus.gain.linearRampToValueAtTime(.1, t + .15); mus.gain.setValueAtTime(.1, t + sec); mus.gain.linearRampToValueAtTime(.5, t + sec + .8); }
   const SFX = {
@@ -1168,6 +1183,8 @@ const snd = (() => {
   };
   const S = {
     pref, nods:NODW,
+    fest(k){ if (k === fst) return; fst = k; step = 0; if (timer) { nextT = beat0 = Math.max(nextT, ctx.currentTime + .05); } },
+    beat:() => timer && ctx && ctx.state === 'running' ? Math.max(0, (ctx.currentTime - beat0) * BPM / 60) : null,
     unlock(){ if (pref.music || pref.sfx) { ensure(); startMusic(); } },
     set(k, v){ pref[k] = v; ls.set('mmh-snd', pref); if (k === 'music') v ? (ensure(), startMusic()) : stopMusic(); },
     play(name, arg){ if (!pref.sfx || !ensure()) return; try { SFX[name]?.(arg); } catch(e){} },
@@ -1194,26 +1211,61 @@ const snd = (() => {
 const APP = window.MMH_APP || null;   // האפליקציה שעל הטלפון: אותו קוד, רק הדרך לשרת שונה
 const GAS = APP || (typeof google !== 'undefined' && google.script && google.script.run);
 /* באייפון בקשה שיוצאת ברגע שחוזרים לדף נתקעת לחצי דקה. לכן אחרי חזרה מחכים רגע, ומה שהיה באוויר כשיצאנו מתבטל ונשלח מחדש */
-const NET = {at:0, live:new Set(), deliver:0, kick:0};
+const EXEC = 'https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec';
+const NET = {at:0, live:new Set(), deliver:0, kick:0, via:0, up:0};
 const awake = async () => { for (let d; (d = NET.at - Date.now()) > 0;) await wait(d); };
-const LIM = {sync:10000, load:25000, heads:40000, photos:40000, register:40000};
+/* הדרכים לשרת. באייפון, באפליקציה, כל בקשה של הדף עוברת דרך ה־service worker, ואם הוא נתקע ברקע הכול נתקע איתו עד שסוגרים את האפליקציה.
+   לכן הבקשות יוצאות מ־iframe ריק שיושב מחוץ לתחום שלו (mi/net.html). ואם גם זה תקוע, תגית script, שהולכת בחיבור נפרד לגמרי.
+   כל תקיעה מעבירה את כולם לדרך הבאה, ומה שעבד נשאר */
+let FR = null;
+if (APP) { const f = document.createElement('iframe'); f.hidden = true; f.title = ''; f.src = '../net.html'; f.onload = () => { try { if (f.contentDocument.title === 'net') FR = f.contentWindow; } catch(e){} }; document.documentElement.append(f); }
+const viaFetch = w => async (body, sig, keep) => { const r = await w().fetch(APP.api, {method:'POST', body, credentials:'omit', keepalive:keep, signal:sig}); try { return await r.json(); } catch(e) { throw new Error('NetworkError: ' + r.status); } };
+const viaTag = (body, sig) => new Promise((res, rej) => {
+  const w = FR || window, d = w.document, el = d.createElement('script'), cb = 'mq' + uid().replace(/\W/g, '');
+  const end = (f, x) => { w[cb] = () => {}; setTimeout(() => { delete w[cb]; }, 6e4); el.remove(); f(x); };
+  w[cb] = x => end(res, x); el.onerror = () => end(rej, new Error('NetworkError: tag')); el.onload = () => setTimeout(() => end(rej, new Error('NetworkError: tag empty')), 50);
+  sig.addEventListener('abort', () => end(rej, new Error('NetworkError: abort'))); el.src = (APP ? APP.api : EXEC) + '?cb=' + cb + '&j=' + encodeURIComponent(body); d.documentElement.append(el);
+});
+const viaRun = (body, sig) => new Promise((res, rej) => { sig.addEventListener('abort', () => rej(new Error('NetworkError: abort'))); const b = JSON.parse(body);
+  google.script.run.withSuccessHandler(r => { const j = JSON.parse(r); j.ok = 1; res(j); }).withFailureHandler(rej).act(b.f, b.a, b.n, 1); });
+const ROAD = APP ? [['frame', viaFetch(() => FR || window)], ['tag', viaTag], ['page', viaFetch(() => window)]] : [['run', viaRun], ['tag', viaTag]];
+const LIM = {sync:12000, load:25000, heads:40000, photos:40000, register:40000}, ONCE = ['bye','deliver','diag','register','photos','heads','pushtest'], AGAINS = {sync:[4000], load:[6000, 12000]};
 let CTX = null;   // send() ממלא אותו לרגע הקריאה בלבד
-function call(fn, ...a){ const c = CTX || {}; return callN(c.n || 0, fn, a, c.sig); }
-// n: הרגע שבו לחצו, כדי שבקשה ישנה שהתעכבה לא תדרוס בחירה חדשה יותר
-async function callN(n, fn, a, sig){
+/* אם אין תשובה תוך כמה שניות יוצאת בקשה זהה בדרך אחרת. הראשונה שעונה קובעת והשאר מתבטלות. לכל דבר יש מזהה בשרת, אז זה אף פעם לא נרשם פעמיים.
+   n: הרגע שבו לחצו, כדי שבקשה ישנה שהתעכבה לא תדרוס בחירה חדשה יותר */
+function call(fn, ...a){
+  const n = CTX || 0, base = NET.via;
+  return new Promise((res, rej) => {
+    const stops = [], ts = []; let on = 0, k = 0, over = false;
+    const end = (f, x) => { if (over) return; over = true; ts.forEach(clearTimeout); f(x); stops.forEach(s => s('lost')); };
+    const go = () => { if (over) return; on++; callN(n, fn, a, stops, (base + k++) % ROAD.length).then(r => end(res, r), e => { on--; if (LOGIC.some(x => msgOf(e).includes(x)) || !on) end(rej, e); }); };
+    go(); if (!ONCE.includes(fn)) (AGAINS[fn] || [3500, 7500, 12500, 18500]).forEach(t => ts.push(setTimeout(go, t)));
+  });
+}
+async function callN(n, fn, a, stops, v){
   if (fn !== 'bye') await awake();
-  const off = new AbortController(), stop = () => off.abort(), t = setTimeout(stop, LIM[fn] || 25000); let j;
-  if (sig) sig.push(stop); NET.live.add(stop);
+  const body = JSON.stringify({f:fn, a, n, d:1}); if (ROAD[v][0] === 'tag' && body.length > 1500) v = (v + 1) % ROAD.length;   // כתובת ארוכה מדי לתגית
+  const off = new AbortController(), t0 = Date.now(); let why = '', j;
+  const stop = w => { why ||= w; off.abort(); }, t = setTimeout(stop, LIM[fn] || 25000, 'timeout');
+  stops.push(stop); NET.live.add(stop);
   try {
-    if (APP) {
-      const r = await fetch(APP.api, {method:'POST', body:JSON.stringify({f:fn, a, n, d:1}), credentials:'omit', keepalive: document.hidden, signal: off.signal});
-      try { j = await r.json(); } catch(e) { throw new Error('NetworkError: ' + r.status); }
-      if (!j.ok) throw new Error(j.e || 'NetworkError');
-    } else j = await new Promise((res, rej) => { off.signal.addEventListener('abort', () => rej(new Error('NetworkError: abort')));
-      google.script.run.withSuccessHandler(r => res(JSON.parse(r))).withFailureHandler(rej).act(fn, a, n, 1); });
+    j = await ROAD[v][1](body, off.signal, document.hidden);
+    if (!j || !j.ok) throw new Error(j && j.e || 'NetworkError');
+    NET.via = v; if (Date.now() - t0 > 8000) note(fn, v, t0, 'slow');
+  } catch(e) {
+    const logic = LOGIC.some(x => msgOf(e).includes(x));
+    if (!logic && why !== 'woke' && !(why === 'lost' && Date.now() - t0 < 3000)) { if (NET.via === v) NET.via = (v + 1) % ROAD.length; note(fn, v, t0, why || msgOf(e)); }
+    throw e;
   } finally { clearTimeout(t); NET.live.delete(stop); }
   if (j.p) later();
   return j.r;
+}
+/* יומן תקלות קטן, בלי תוכן: איזו פעולה, באיזו דרך, כמה זמן ולמה נפלה. נשלח לגיליון (לשונית log) כשהקו עובד, כדי שאפשר יהיה להבין תקיעות בטלפון */
+let LG = ls.get('mmh-log') || [];
+function note(fn, v, t0, why){ LG.push([t0, Date.now() - t0, fn, ROAD[v][0], String(why).slice(0, 60), navigator.onLine ? '' : 'offline', document.hidden ? 'hidden' : ''].join('|')); LG = LG.slice(-40); ls.set('mmh-log', LG); }
+function sendLog(){
+  if (!LG.length || !me || Date.now() - NET.up < 60000) return; NET.up = Date.now(); const l = LG.slice();
+  api.diag(me, l, [APP ? 'app ' + APP.v : 'site', FR ? 'frame' : '', navigator.serviceWorker?.controller ? 'sw' : '', (navigator.userAgent.match(/OS \d+_\d+|Android \d+|Mac OS X/) || [''])[0]].join(' ')).then(() => { LG = LG.filter(x => !l.includes(x)); ls.set('mmh-log', LG); }, () => {});
 }
 // ההתראות לחברים יוצאות בבקשה נפרדת, שאף אחד לא מחכה לה
 function later(){ clearTimeout(NET.deliver); NET.deliver = setTimeout(() => call('deliver').catch(() => {}), 400); }
@@ -1233,6 +1285,7 @@ const api = GAS ? {
   mreact: (pid,m,k) => call('msgreact', pid, m, k),
   wreact: (pid,w,k) => call('wishreact', pid, w, k),
   sync: (pid,have) => call('sync', pid, have),
+  diag: (pid,l,info) => call('diag', pid, l, info),
   mystate: (pid,news,mail) => news == null ? call('mystate', pid) : call('mystate', pid, news, mail),
   nudge: (pid,to,k,t) => call('nudge', pid, to, k || '', t || ''),
   nudged: (pid,from,ts) => call('nudged', pid, from, ts),
@@ -1374,7 +1427,154 @@ function claimHTML(qid){
 }
 const paintClaims = () => document.querySelectorAll('[data-cl]').forEach(el => morph(el, claimHTML(el.dataset.cl)));
 
+// ---------- חגיגת סוף השנה: סצנה חיה על קנבס במסך הפתיחה. עד חצות של 31.12 נפרדים מ-2026, וב-1.1 חוגגים את 2027. אחר כך המסך הרגיל חוזר לבד ----------
+const fest = (() => {
+  const FNT = ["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"];
+  const T26 = Date.parse('2027-01-01T00:00:00+02:00'), T27 = T26 + 864e5, W = 1080, H = 1350, TAU = Math.PI * 2;
+  const mode = () => { if (typeof HEADS === 'undefined' || !HEADS.poster?.[7]) return 0; const n = Date.now(); return n < T26 ? 26 : n < T27 ? 27 : 0; };
+  // שם, מרכז, צוואר, גובה ראש, רוחב גוף, כמה מהראש מוסתר בצווארון
+  const PPL = [['דני',112,632,268,250,.08],['רונלד',322,622,298,250,.05],['קוסטר',540,634,284,250,.05],['אסא',758,628,284,250,.05],['עידו',966,632,282,250,.05],['אלון',262,936,316,330,.03],['אסף',540,950,300,330,0],['ארז',818,936,322,330,.05]];
+  const SHOW = {
+    26:{top:'תודה על הכל', yr:'2026', bot:'נתראה בשנה הבאה!!!', bs:97, bg:['#fffbe0','#ffe27a','#ff9ad0','#e84fd0','#8a35e8','#3f1ba8'], ray:'#ffffff', t0:0, g:['#ff2f92','#ff7a00','#ffd000','#19c37d','#1e7bff'],
+      fit:['leopard','santa','tux','floral','sequinB','sequinP','gold','hawaii'], hat:['cone1','bow','crown','top','cone3','','',''], say:['נשמה טהורה','מתוק של סבתא','משלשל לא מעט','איזה גבר גבר','בלי עין הרע','לב זהב','כפרה עליו','יהלום של בחור'],
+      dec:[['rose',70,1010,150,-20],['rose',150,1080,140,10],['rose',40,1110,130,25],['rose',1010,1010,150,20],['rose',930,1080,140,-10],['rose',1040,1110,130,-25],['blos',250,1105,90,0],['blos',830,1105,90,0],['glass',400,1040,120,-8],['champ',682,1030,120,14],['cake',540,1085,120,0]],
+      fly:[['fly',262,284,92,-18],['fly',876,300,84,18,1],['dove',84,268,92,0],['dove',996,268,92,0,1],['heart',176,340,56,-14],['heart',900,372,50,14],['ball',428,384,76,-8],['ball',642,380,70,8]]},
+    27:{top:'שנה טובה', yr:'2027', bot:'יאללה לעוד שנה ביחד!!!', bs:84, bg:['#fff6c8','#ffd257','#ff7ac0','#8b2fd6','#27178f','#070a3a'], ray:'#ffe27a', t0:3, g:['#ffffff','#8ff3ff','#39b8ff','#8d6bff','#ff4fd0'],
+      fit:['sequinB','tux','gold','sequinP','leopard','silver','hawaii','santa'], hat:['top','cone1','crown','cone3','bow','','',''], say:['בקרוב אצלו','רק שמחות','מלך שלנו! (בהצלחה לאסלה)','בריאות ונחת','שנה של שפע','הצלחה בכל','אהבה ואושר','שישמור על עצמו'],
+      dec:[['pop',80,1040,160,-10],['conf',60,1130,130,10],['pop',1000,1040,160,10,1],['conf',1020,1130,130,-10],['star',250,1105,84,0],['star',830,1105,84,0],['glass',400,1040,120,-8],['champ',682,1030,120,14],['cake',540,1085,120,0]],
+      fly:[['disco',100,262,120,0],['disco',980,262,120,0],['ball',250,320,76,-10],['ball',830,320,76,10],['star',330,398,52,0],['star',748,398,52,0]]}};
+  const COL = ['#ff2f92','#ffd000','#19c37d','#1e7bff','#ff7a00','#b04cff','#ffffff'];
+  const rnd1 = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const back = x => { x = cl(x) - 1; return 1 + 2.7 * x * x * x + 1.7 * x * x; }, spring = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -9 * x) * Math.cos(x * 15), drop = x => { x = cl(x); const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + .75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + .9375 : n * (x -= 2.625 / d) * x + .984375; };
+  // ---------- ציור מראש: כל חלק נצבע פעם אחת, ובכל פריים רק מזיזים אותו ----------
+  const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const g = c.getContext('2d'); f(g, c); return c; };
+  const pic = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const svg = (w, h, s) => pic('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`));
+  const seq = (k, a, b, c) => { let o = `<rect width="96" height="96" fill="${a}"/>`; for (let i = 0; i < 64; i++) { const y = i >> 3, q = rnd1(i + k); o += `<circle cx="${(i % 8) * 12 + 3 + (y % 2) * 6}" cy="${y * 12 + 6}" r="5.6" fill="${q < .22 ? a : q < .68 ? b : q < .9 ? c : '#fff'}" stroke="${a}"/>`; } return [96, 96, o]; };
+  const PAT = {
+    leopard:[54,50,'<rect width="54" height="50" fill="#f0b04c"/><g fill="#7a3f12" stroke="#2c1406" stroke-width="4"><ellipse cx="12" cy="12" rx="7" ry="5"/><ellipse cx="38" cy="20" rx="6" ry="8"/><ellipse cx="18" cy="37" rx="8" ry="5" transform="rotate(30 18 37)"/><ellipse cx="46" cy="44" rx="5" ry="4"/></g>'],
+    santa:[60,60,'<rect width="60" height="60" fill="#d8163a"/><rect y="6" width="60" height="16" fill="#fff"/><path d="M0 22l10-10 10 10 10-10 10 10 10-10 10 10" fill="none" stroke="#138a4b" stroke-width="5"/><path d="M30 53c-9-6-12-10-9-14 3-3 7-2 9 2 2-4 6-5 9-2 3 4 0 8-9 14z" fill="#fff"/>'],
+    floral:[70,70,'<rect width="70" height="70" fill="#ff5fa8"/><g fill="#fff"><circle cx="20" cy="12" r="8"/><circle cx="30" cy="20" r="8"/><circle cx="26" cy="31" r="8"/><circle cx="14" cy="31" r="8"/><circle cx="10" cy="20" r="8"/></g><circle cx="20" cy="22" r="6" fill="#ffc400"/><g fill="#8f2bd6"><circle cx="54" cy="47" r="6"/><circle cx="62" cy="53" r="6"/><circle cx="59" cy="61" r="6"/><circle cx="49" cy="61" r="6"/><circle cx="46" cy="53" r="6"/></g><circle cx="54" cy="55" r="4" fill="#ffe98a"/>'],
+    hawaii:[90,90,'<rect width="90" height="90" fill="#00a7c7"/><g fill="#ffe14a"><path d="M20 40c-14-4-18-18-10-26 4 6 8 8 12 8 0-6 4-12 12-14 4 10-2 20-10 22 8 0 14 4 14 12-8 4-16 2-18-2z"/></g><g fill="#ff5470"><circle cx="66" cy="60" r="8"/><circle cx="76" cy="68" r="8"/><circle cx="72" cy="80" r="8"/><circle cx="60" cy="80" r="8"/><circle cx="56" cy="68" r="8"/></g><circle cx="66" cy="70" r="5" fill="#fff"/>'],
+    sequinB:seq(1, '#1a49d8', '#3f86ff', '#9fd4ff'),
+    sequinP:seq(2, '#8d12b8', '#d63df0', '#ffa8f6'),
+    gold:seq(3, '#c98500', '#ffc72e', '#fff0a6'),
+    silver:seq(4, '#8d97b3', '#c9d2e8', '#ffffff')};
+  function body(w, fit){
+    const cx = w * .66, ny = 50, h = 800, n = w * .17, s = w * .56, k = w / 330, x = v => (cx + v).toFixed(1), p = PAT[fit], fill = fit === 'tux' ? '#16161f' : 'url(#p)';
+    let o = (p ? `<defs><pattern id="p" width="${p[0]}" height="${p[1]}" patternUnits="userSpaceOnUse">${p[2]}</pattern></defs>` : '') + `<g stroke="#2a1040" stroke-width="5" stroke-linejoin="round"><path d="M${x(-n)} ${ny-10}C${x(-n*1.2)} ${ny+22} ${x(-s*.72)} ${ny+30} ${x(-s*.86)} ${ny+52}C${x(-s*1.05)} ${ny+80} ${x(-s*1.08)} ${ny+170} ${x(-s*1.1)} ${ny+h}L${x(s*1.1)} ${ny+h}C${x(s*1.08)} ${ny+170} ${x(s*1.05)} ${ny+80} ${x(s*.86)} ${ny+52}C${x(s*.72)} ${ny+30} ${x(n*1.2)} ${ny+22} ${x(n)} ${ny-10}Q${cx} ${ny+34} ${x(-n)} ${ny-10}Z" fill="${fill}"/>`;
+    const lap = {tux:['#2d2d3d','#e0113c'], sequinB:['#0d2a8a','#ffd12e'], sequinP:['#4d0668','#19d3a2'], gold:['#7a4c00','#e0113c'], silver:['#3a4058','#ff2f92']}[fit];
+    if (lap) { o += `<path d="M${x(-n)} ${ny-10}Q${cx} ${ny+34} ${x(n)} ${ny-10}L${x(n)} ${ny+18}L${cx} ${ny+190*k}L${x(-n)} ${ny+18}Z" fill="#fff"/>`;
+      for (const d of [-1, 1]) o += `<path d="M${x(d*n)} ${ny-8}L${x(d*n*2)} ${ny+44*k}L${x(d*n*1.55)} ${ny+74*k}L${x(d*n*1.9)} ${ny+88*k}L${cx} ${ny+205*k}L${x(d*n*.98)} ${ny+20}Z" fill="${lap[0]}"/>`;
+      const y = ny + 30 * k; for (const d of [-1, 1]) o += `<path d="M${cx} ${y}L${x(d*40*k)} ${y-22*k}Q${x(d*50*k)} ${y} ${x(d*40*k)} ${y+22*k}Z" fill="${lap[1]}"/>`; o += `<circle cx="${cx}" cy="${y}" r="${10*k}" fill="${lap[1]}"/>`; }
+    else if (fit === 'leopard' || fit === 'santa') o += `<path d="M${x(-n*1.12)} ${ny-22}Q${cx} ${ny+22} ${x(n*1.12)} ${ny-22}L${x(n*1.3)} ${ny+16}Q${cx} ${ny+62} ${x(-n*1.3)} ${ny+16}Z" fill="${fit === 'santa' ? '#fff' : '#2c1406'}"/>`;
+    else { for (const d of [-1, 1]) o += `<path d="M${x(d*n)} ${ny-14}L${x(d*n*1.9)} ${ny+26*k}L${x(d*n*1.15)} ${ny+82*k}L${cx} ${ny+42*k}Z" fill="${fit === 'floral' ? '#ff8cc3' : '#22c3e0'}"/>`; o += `<path d="M${cx} ${ny+42*k}V${ny+h}" fill="none"/>`; }
+    return svg(Math.round(w * 1.32), ny + 780, o + '</g>');
+  }
+  const cone = (a, b) => svg(170, 143, `<g stroke="#2a1040" stroke-width="5" stroke-linejoin="round"><path d="M85 18L127 122Q85 138 43 122Z" fill="${a}"/><path d="M57 83Q85 98 113 83M71 49Q85 59 99 49" stroke="${b}" stroke-width="11" fill="none"/><circle cx="85" cy="18" r="13" fill="${b}"/></g>`);
+  const FF = 'FestH, FestL, sans-serif';
+  // אות אחת בצבעים: צל עבה, מסגרת, ומילוי בצבעי קשת
+  function glyph(c, size, st){ const m = size * .42, S = size + m * 2;
+    return cv(S, S + 20, g => { g.font = `${size}px ${FF}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; const x = S / 2, y = m + size * .8; g.lineWidth = size * .17;
+      g.shadowColor = '#3a003a99'; g.shadowBlur = 9; g.shadowOffsetY = 6; g.strokeStyle = st.deep; g.strokeText(c, x, y + 11); g.shadowColor = '#0000'; for (let i = 10; i > 0; i -= 2) { g.strokeStyle = i > 4 ? st.deep : st.side; g.strokeText(c, x, y + i); }
+      g.strokeStyle = st.rim; g.strokeText(c, x, y); const q = g.createLinearGradient(0, y - size * .72, 0, y + size * .06); st.fill.forEach((k, i) => q.addColorStop(i / (st.fill.length - 1), k)); g.fillStyle = q; g.fillText(c, x, y); }); }
+  function arc(t, cx, cy, rad, size, step, up, st, rtl = true){
+    const L = [...t]; if (!rtl) L.reverse(); const ws = L.map(c => c === ' ' ? .34 : "!'".includes(c) ? .36 : 'ון'.includes(c) ? .4 : /\d/.test(c) ? .62 : .64); let a = ws.reduce((x, y) => x + y) / 2; const o = [];
+    L.forEach((c, i) => { a -= ws[i] / 2; const th = a * size * step / rad; a -= ws[i] / 2; if (c !== ' ') o.push({im:glyph(c, size, st), x:cx + rad * Math.sin(th), y:cy + up * (rad - rad * Math.cos(th)), r:up * th}); }); if (!rtl) o.reverse(); return o; }
+  const mg = document.createElement('canvas').getContext('2d'), wide = (t, z) => { mg.font = `${z}px ${FF}`; return mg.measureText(t).width; };
+  const word = (t, size, st) => (size = Math.min(size, size * 930 / wide(t, size)), cv(wide(t, size) + size * 1.2, size * 1.8, (g, c) => { g.font = `${size}px ${FF}`; g.direction = 'rtl'; g.textAlign = 'center'; g.lineJoin = 'round'; const x = c.width / 2, y = size * 1.2; g.lineWidth = size * .2; g.shadowColor = '#3a003a99'; g.shadowBlur = 10; g.shadowOffsetY = 6; g.strokeStyle = st.side; g.strokeText(t, x, y + 6); g.shadowColor = '#0000'; g.strokeStyle = st.rim; g.strokeText(t, x, y); const q = g.createLinearGradient(0, y - size * .72, 0, y); st.fill.forEach((k, i) => q.addColorStop(i / (st.fill.length - 1), k)); g.fillStyle = q; g.fillText(t, x, y); }));
+  const heartPath = (g, s) => { g.beginPath(); g.moveTo(0, s * .92); g.bezierCurveTo(-s * .5, s * .52, -s * 1.12, s * .12, -s, -s * .42); g.bezierCurveTo(-s * .9, -s * .98, -s * .24, -s * 1.02, 0, -s * .5); g.bezierCurveTo(s * .24, -s * 1.02, s * .9, -s * .98, s, -s * .42); g.bezierCurveTo(s * 1.12, s * .12, s * .5, s * .52, 0, s * .92); g.closePath(); };
+
+  let base = null; const sets = {};
+  async function prep(m){
+    if (!base) base = (async () => {
+      const fonts = ['FestH','FestL'].map((n, i) => { const b = atob(FNT[i]), u = new Uint8Array(b.length); for (let j = 0; j < u.length; j++) u[j] = b.charCodeAt(j); return new FontFace(n, u.buffer).load().then(f => document.fonts.add(f)).catch(() => {}); });
+      const E = {}, ek = Object.keys(HEADS.art), [hs, es, c1, c3] = await Promise.all([Promise.all(HEADS.poster.map(pic)), Promise.all(ek.map(k => pic(HEADS.art[k]))), cone('#ff3d7f', '#ffe14a'), cone('#ff7a00', '#fff04a'), ...fonts]);
+      ek.forEach((k, i) => E[k] = es[i]); E.cone1 = c1; E.cone3 = c3;
+      const glow = hs.map((im, i) => { const h = PPL[i][3], w = im ? h * im.width / im.height : 9, p = 22; return Object.assign(cv(w + p * 2, h + p * 2, g => { if (!im) return; for (const [c, b] of [['#fff', 7], ['#fff', 5], ['#3a0a5a88', 12]]) { g.shadowColor = c; g.shadowBlur = b; g.drawImage(im, p, p, w, h); } g.shadowColor = '#0000'; g.drawImage(im, p, p, w, h); }), {hw:w, p}); });
+      return {E, hs, glow};
+    })();
+    if (!sets[m]) sets[m] = (async () => { const B = await base, s = SHOW[m], pink = {rim:'#fff', side:'#d4006f', deep:'#8a004a', fill:s.g}, gold = {rim:'#a3003f', side:'#7a0030', deep:'#52001f', fill:['#fff3a0','#ffc400','#c47600','#ffdf5a','#f0a000']}, bot = {rim:'#fff', side:'#d4006f', deep:'#8a004a', fill:m === 26 ? ['#ff4fb0','#e0006c','#8f1fe0'] : ['#ffb300','#ff4f8b','#b01fe0']};
+      const bod = await Promise.all(PPL.map((p, i) => body(p[4], s.fit[i])));
+      const bg = cv(W / 2, H / 2, g => { const q = g.createRadialGradient(W / 4, H * .23, 0, W / 4, H * .23, 440); s.bg.forEach((c, i) => q.addColorStop([0,.14,.36,.56,.78,1][i], c)); g.fillStyle = q; g.fillRect(0, 0, W, H); });
+      const ray = cv(900, 900, g => { g.translate(450, 450); const q = g.createRadialGradient(0, 0, 40, 0, 0, 440); q.addColorStop(0, s.ray + '80'); q.addColorStop(1, s.ray + '00'); g.fillStyle = q; for (let i = 0; i < 30; i++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 450, i * TAU / 30, (i + .5) * TAU / 30); g.fill(); } });
+      const big = {rim:'#fff', side:'#d4006f', deep:'#8a004a', fill:['#fff3a0','#ffc400','#ff5a00']};
+      return {s, m, ...B, bod, bg, ray, top:arc(s.top, 540, 118, 1500, 132, 1, 1, pink), yr:arc(s.yr, 540, 262, 3000, 150, 1.04, 1, gold, false), bot:arc(s.bot, 540, 1258, 3000, s.bs, .98, -1, bot), nm:PPL.map(p => word(p[0], 150, gold)), sy:s.say.map(t => word(t, 86, pink)), cnt:m === 27 ? ['3','2','1'].map(c => glyph(c, 560, big)) : []}; })();
+    return sets[m];
+  }
+  const DANCE = 5.2, ONE = 1.95, FIN = 5.2, IN = 6.2;   // כניסה, ריקוד, לב לכל אחד, פינאלה, וחוזר לריקוד
+  const CYC = DANCE + ONE * 8 + FIN;
+  let taps = [];
+  function boom(g, x, y, R, a, c, n = 26){ if (a < 0 || a > 1) return; const e = 1 - Math.pow(1 - a, 3), f = 1 - Math.pow(a, 2.2); g.save(); g.globalAlpha = f; g.lineCap = 'round';
+    if (a < .16) { g.globalAlpha = 1 - a / .16; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, R * .3 * (a / .16 + .3), 0, TAU); g.fill(); g.globalAlpha = f; }
+    for (let i = 0; i < n; i++) { const th = i / n * TAU + (i % 2) * .05, r = R * e * (i % 2 ? .66 : 1), r0 = Math.max(0, r - R * .3 * (1 - a)), dy = 90 * a * a, px = x + Math.cos(th) * r, py = y + Math.sin(th) * r + dy; g.strokeStyle = i % 2 ? '#fff' : c; g.lineWidth = i % 2 ? 3.5 : 6; g.beginPath(); g.moveTo(x + Math.cos(th) * r0, y + Math.sin(th) * r0 + dy * .7); g.lineTo(px, py); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 5 * f + 1, 0, TAU); g.fill(); }
+    g.restore(); }
+  // הסצנה כולה היא פונקציה של הזמן: t בשניות, b בפעימות של המוזיקה
+  function draw(g, D, t, b, still){
+    const {s, E} = D, t1 = t - s.t0, put = (im, x, y, w, h, r = 0, sx = 1, sy = 1) => { if (!im) return; g.save(); g.translate(x, y); if (r) g.rotate(r); if (sx !== 1 || sy !== 1) g.scale(sx, sy); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); }, em = (k, x, y, z, r = 0, sx = 1, sy = 1) => put(E[k], x, y, z * 1.25, z * 1.25, r, sx, sy);
+    const beat = Math.abs(Math.sin(b * Math.PI)), sw = Math.sin(b * Math.PI / 2), u = t1 - IN, ph = u < 0 ? -1 : u % CYC, fin = ph >= DANCE + ONE * 8, hot = t1 > 2.6;
+    const qk = t1 > 3 && t1 < 3.9 ? (3.9 - t1) * 16 : t1 > 0 && t1 < .5 && s.t0 ? (.5 - t1) * 50 : 0;
+    g.save(); if (qk && !still) g.translate(Math.sin(t * 91) * qk, Math.cos(t * 77) * qk);
+    g.drawImage(D.bg, -30, -30, W + 60, H + 60); put(D.ray, 540, 640, 1900, 1900, t * .16); g.globalAlpha = .7; put(D.ray, 540, 640, 1900, 1900, -t * .1); g.globalAlpha = 1;
+    if (t1 < 0) { // ספירה לאחור לפני 2027
+      const i = Math.floor(t), k = t - i, z = 1.5 - .5 * back(k * 2.6); g.fillStyle = `rgba(5,5,40,.55)`; g.fillRect(-40, -40, W + 80, H + 80); g.globalAlpha = k > .8 ? (1 - k) * 5 : 1; const im = D.cnt[i]; if (im) put(im, 540, 700, im.width * z, im.height * z, (i - 1) * .08); g.globalAlpha = 1;
+      g.strokeStyle = '#ffd000'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.arc(540, 690, 430, -TAU / 4, -TAU / 4 + TAU * (1 - k)); g.stroke(); g.restore(); return; }
+    // בועות אור
+    for (let i = 0; i < 26; i++) { const r = 10 + rnd1(i) * 44, y = (rnd1(i + 50) * 1500 - t * (14 + rnd1(i + 90) * 30)) % 1500; g.globalAlpha = .1 + .12 * Math.abs(Math.sin(t + i)); g.fillStyle = i % 2 ? '#fff' : '#ffe9a0'; g.beginPath(); g.arc(rnd1(i + 20) * W, (y + 1500) % 1500 - 60, r, 0, TAU); g.fill(); } g.globalAlpha = 1;
+    if (s.t0) for (let i = 0; i < 34; i++) { const a = i / 34 * TAU * 3 + t * .5, r = 160 + rnd1(i) * 700; g.globalAlpha = .28 + .25 * Math.sin(t * 5 + i); g.fillStyle = COL[i % 7]; g.beginPath(); g.ellipse(540 + Math.cos(a) * r, 640 + Math.sin(a) * r, 15, 10, a, 0, TAU); g.fill(); } g.globalAlpha = 1;
+    // זיקוקים מאחורי כולם
+    const gap = fin || (s.t0 && t1 < 5) ? .2 : .5, r0 = Math.floor(t1 / gap); if (t1 > (s.t0 ? 0 : 2.8)) for (let i = r0; i > r0 - 1.5 / gap; i--) { const q = i * gap; if (q < 0) break; const x = rnd1(i * 3.3) * W, y = 40 + rnd1(i * 7.7) * (x > 200 && x < 880 ? 330 : 520); boom(g, x, y, 130 + rnd1(i) * 130, (t1 - q) / 1.35, COL[i % 6], 24); }
+    s.fly.forEach(([k, x, y, z, r, fl], i) => { const p = still ? 1 : spring((t1 - 2.2 - i * .12) / 1); if (p <= 0) return; const f = k === 'fly' ? .55 + .45 * Math.abs(Math.sin(t * 9 + i)) : k === 'disco' ? Math.cos(t * 2.2) > 0 ? 1 : -1 : 1, up = k === 'ball' ? Math.sin(t * 1.7 + i) * 16 : Math.sin(t * 2.3 + i * 2) * 14; if (k === 'disco') { g.strokeStyle = '#ffffffa0'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, -20); g.lineTo(x, y + up); g.stroke(); } em(k, x + Math.sin(t * 1.3 + i) * 10, y + up, z * p * (k === 'heart' ? 1 + beat * .25 : 1), r * Math.PI / 180 + Math.sin(t * 2 + i) * .12, (fl ? -1 : 1) * f); });
+    // החבר׳ה: קופצים פנימה, ואז רוקדים
+    const person = i => { const [, cx, ny, hh, tw, dp] = PPL[i], fr = i > 4, in0 = fr ? 1.35 + (i - 5) * .2 : .3 + [2,1,0,1,2][i] * .2, p = still ? 1 : back((t1 - in0) / .65); if (t1 < in0 && !still) return;
+      const big = fin ? 1.7 : 1, wave = ph >= 0 && !still ? Math.pow(Math.max(0, Math.sin((b * .5 - i * .22) * Math.PI)), 8) * 46 : 0, d = i % 2 ? 1 : -1, y = (1 - p) * 820 - (still ? 0 : beat * 13 * big + wave), lean = still ? 0 : sw * d * .03 * big, tilt = still ? 0 : -sw * d * .1 * big + Math.sin(t * 1.9 + i * 1.7) * .035, x = cx + (still ? 0 : sw * 9 * big);
+      g.save(); g.translate(x, H + 200 + y); g.rotate(lean); g.translate(-x, -H - 200);
+      const G = D.glow[i], top = ny - hh * (1 - dp) + 14, bw = tw * 1.32, hx = i === 5 ? 12 : 0, head = f => { g.save(); g.translate(x, ny); g.rotate(tilt); g.translate(-x, -ny); f(); g.restore(); };
+      head(() => g.drawImage(G, x - G.hw / 2 - G.p, top - G.p)); if (D.bod[i]) g.drawImage(D.bod[i], x - tw * .66, ny - 50);
+      const k = s.hat[i]; if (k) { const q = still ? 1 : cl((t1 - 2 - i * .15) / .8), fall = (1 - drop(q)) * -700, hop = still ? 0 : beat * 7; if (q > 0) head(() => { const hy = top + fall - hop; k === 'crown' ? em(k, x + 3, hy + 2, 99, -.09) : k === 'top' ? em(k, x + 4, hy + 2, 184, .12) : k === 'bow' ? em(k, x + 44, hy + 26, 71, .3) : (() => { g.save(); g.translate(x + hx, hy + 53); g.rotate(k === 'cone1' ? -.28 : .17); g.drawImage(E[k], -85, -143); g.restore(); })(); }); }
+      g.restore(); };
+    for (let i = 0; i < 8; i++) person(i);
+    s.dec.forEach(([k, x, y, z, r, fl], i) => { const p = still ? 1 : spring((t1 - 2.6 - i * .07) / .9); if (p <= 0) return; const c = k === 'glass' || k === 'champ' ? Math.sin(b * Math.PI) * .22 : Math.sin(b * Math.PI / 2 + i) * .09; em(k, x, y - (k === 'cake' ? beat * 14 : 0), z * p, r * Math.PI / 180 + (still ? 0 : c), fl ? -1 : 1); });
+    // בקבוק שמפניה משפריץ
+    if (hot && !still) for (let i = 0; i < 16; i++) { const k = (t * 1.1 + i / 16) % 1, a = -1.15 + (rnd1(i) - .5) * .7; g.globalAlpha = (1 - k) * .9; g.fillStyle = i % 3 ? '#fff' : '#ffe98a'; g.beginPath(); g.arc(655 + (s.t0 ? 1 : -1) * Math.cos(a) * 170 * k, 975 + Math.sin(a) * 260 * k + 330 * k * k, 4 + rnd1(i + 9) * 6, 0, TAU); g.fill(); } g.globalAlpha = 1;
+    // לב ורדים לכל אחד
+    if (ph >= DANCE && !fin && !still) { const j = Math.floor((ph - DANCE) / ONE), k = (ph - DANCE - j * ONE) / ONE, all = ph - DANCE, i = [1,6,7,3,5,0,4,2][j], z = k < .5 ? spring(k * 2.2) : 1 - Math.pow(cl((k - .87) / .13), 2), R = 370 * Math.max(.001, z) * (1 + beat * .025);
+      g.fillStyle = `rgba(60,0,80,${.42 * cl(all * 3) * cl((ONE * 8 - all) * 3)})`; g.fillRect(-40, -40, W + 80, H + 80); g.save(); g.translate(540, 700); g.rotate(Math.sin(t * 2.4) * .04); heartPath(g, R + 26); g.fillStyle = '#fff'; g.fill(); heartPath(g, R + 12); g.fillStyle = COL[j % 6]; g.fill();
+      g.save(); heartPath(g, R - 6); g.clip(); g.fillStyle = '#ffd6ec'; g.fillRect(-500, -500, 1000, 1000); g.globalAlpha = .9; g.rotate(t * .5); g.drawImage(D.ray, -700, -700, 1400, 1400); g.rotate(-t * .5); g.globalAlpha = 1; const im = D.hs[i]; if (im) { const h = 590 * z, w = h * im.width / im.height; g.translate(0, 270 * z); g.rotate(-sw * .13); g.drawImage(im, -w / 2, -h - beat * 12, w, h); } g.restore(); if (s.hat[i] === 'crown') { g.save(); g.translate(0, 270 * z); g.rotate(-sw * .13); em('crown', 5, (-566 - beat * 20) * z, 215 * z, -.08); g.restore(); }
+      for (let q = 0; q < 14; q++) { const a = q / 14 * TAU + t * .55; if (Math.cos(a) > .8) continue; const hx = 16 * Math.pow(Math.sin(a), 3), hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); em(q % 2 ? 'rose' : s.t0 ? 'star' : 'heart', hx * (R + 18) / 16.6, hy * (R + 18) / 17.5 - 20 * z, 74 * z, Math.sin(t * 3 + q) * .3); } g.restore();
+      const zn = spring((k - .1) * 2) * (k > .87 ? z : 1), a = D.nm[i], c = D.sy[i]; put(a, 540, 1000, a.width * zn, a.height * zn, -.05); const zs = spring((k - .24) * 2) * (k > .87 ? z : 1); put(c, 540, 1135, c.width * zs, c.height * zs, .025 + Math.sin(t * 6) * .015); }
+    // כותרות
+    const line = (L, at, gp, kind) => L.forEach((q, i) => { const k = still ? 1 : (t1 - at - i * gp) / (kind ? .5 : .75); if (k <= 0) return; const w = ph >= 0 && !still ? Math.pow(Math.max(0, Math.sin((t * .55 - i * .055) * Math.PI)), 14) : 0, bob = still ? 0 : Math.sin(t * 4 - i * .55) * 5, z = kind === 'y' ? 1 + 3 * Math.pow(1 - cl(k), 3) + (t1 > at + 1 ? beat * .05 : 0) : 1 + w * .22, dy = kind === 'y' ? 0 : kind ? (1 - back(k)) * 260 : -(1 - drop(k)) * 420; g.globalAlpha = cl(k * 4); put(q.im, q.x, q.y + dy + bob - w * 20 + 8, q.im.width * z, q.im.height * z, q.r + (still ? 0 : Math.sin(t * 3 + i) * .03)); g.globalAlpha = 1; });
+    line(D.top, 2.4, .06, ''); line(D.yr, 3, .16, 'y'); line(D.bot, 4, .045, 'b');
+    // נגיעות: זיקוק ולבבות איפה שנוגעים
+    taps = taps.filter(q => t - q.t < 1.4); taps.forEach(q => { const a = (t - q.t) / 1.3; boom(g, q.x, q.y, 240, a, q.c, 30); for (let i = 0; i < 7; i++) { const e = cl(a), th = i / 7 * TAU + q.t; g.globalAlpha = 1 - e; em(['heart','kiss','star'][i % 3], q.x + Math.cos(th) * 190 * e, q.y + Math.sin(th) * 150 * e - 120 * e, 56, th); } g.globalAlpha = 1; });
+    // קונפטי
+    const n = still ? 90 : fin ? 170 : 110; for (let i = 0; i < n; i++) { const v = 130 + rnd1(i) * 190, y = still ? rnd1(i + 300) * H : (rnd1(i + 300) * 1500 + t * v) % 1500 - 70, x = rnd1(i + 600) * W + Math.sin(t * 1.6 + i) * 34, z = 11 + rnd1(i + 800) * 13; if (t1 * v < y + 70 && !still) continue; g.save(); g.translate(x, y); g.rotate(t * (rnd1(i) - .5) * 7 + i); g.scale(1, still ? .8 : Math.cos(t * (3 + rnd1(i + 5) * 5) + i)); g.fillStyle = COL[i % 7]; if (i % 5) g.fillRect(-z / 2, -z / 4, z, z / 2); else { g.beginPath(); g.arc(0, 0, z / 2.4, 0, TAU); g.fill(); } g.restore(); }
+    // נצנצים ומסגרת זהב
+    for (let i = 0; i < 22; i++) { const k = (t * .7 + rnd1(i)) % 1, c = Math.floor(t * .7 + rnd1(i)), z = Math.sin(k * Math.PI) * (12 + rnd1(i + c) * 26), x = rnd1(i * 5 + c) * W, y = rnd1(i * 9 + c * 3) * H; g.fillStyle = '#fff'; g.beginPath(); for (let j = 0; j < 8; j++) { const a = j * TAU / 8, d = j % 2 ? z * .13 : z; g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } g.fill(); }
+    g.lineWidth = 4; g.strokeStyle = '#ffd84a'; for (const o of [12, 22]) { g.strokeRect(o, o, W - o * 2, H - o * 2); } for (let i = 0; i < 44; i++) { const q = i / 44 * (W + H) * 2, x = q < W ? q : q < W + H ? W : q < W * 2 + H ? W * 2 + H - q : 0, y = q < W ? 0 : q < W + H ? q - W : q < W * 2 + H ? H : (W + H) * 2 - q; g.fillStyle = (i + Math.floor(b * 2)) % 2 ? '#fff6b0' : '#ff9d00'; g.beginPath(); g.arc(17 + x * (W - 34) / W, 17 + y * (H - 34) / H, 9, 0, TAU); g.fill(); }
+    if (s.t0 && t1 < .45) { g.fillStyle = `rgba(255,255,255,${1 - t1 / .45})`; g.fillRect(-60, -60, W + 120, H + 120); }
+    g.restore();
+  }
+  let c0 = null, t0 = 0, cur = 0, D = null, raf = 0, res = 2.6, last = 0, slow = 0;
+  const now = () => performance.now() / 1000, calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function frame(){
+    raf = 0; const c = document.getElementById('fest'); if (!c) { snd.fest(0); D = null; cur = 0; return; }
+    const m = mode(); if (!m) { snd.fest(0); render(); return; }
+    if (c !== c0) { c0 = c; const w = Math.min(W, Math.round(c.clientWidth * Math.min(res, devicePixelRatio || 1))) || W; c.width = w; c.height = Math.round(w * H / W); if (!c.fst) { c.fst = 1; c.addEventListener('pointerdown', tap); } }
+    if (m !== cur) { cur = m; D = null; snd.fest(m); prep(m).then(d => { D = d; t0 = now(); go(); }).catch(() => {}); return; }
+    if (!D) return;
+    // טלפון שלא עומד בקצב מקבל תמונה קצת פחות חדה, ותנועה חלקה
+    const n = now(), d = n - last; last = n; if (d < .2) { slow = slow * .95 + (d > .03 ? .05 : 0); if (slow > .6 && res > 1.2) { res *= .75; slow = 0; c0 = null; } }
+    const g = c.getContext('2d'), t = n - t0, still = calm() && !taps.length; g.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); draw(g, D, still ? 9 : t, snd.beat() ?? t * 128 / 60, still); if (!still) go(); else setTimeout(go, 1000);
+  }
+  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  function tap(e){ if (!D) return; const r = c0.getBoundingClientRect(); taps.push({t:now() - t0, x:(e.clientX - r.left) / r.width * W, y:(e.clientY - r.top) / r.height * H, c:COL[taps.length % 6]}); snd.play('pop', taps.length % 6); go(); }
+  return {mode, go, prep, draw, SHOW};
+})();
 function vTitle(){
+  const fm = fest.mode(); if (fm) return `<section class="title ptr"><h1>${letters('מי מהחבר׳ה?')}</h1><div class="pst" role="img" aria-label="${esc(fest.SHOW[fm].top + ' ' + fest.SHOW[fm].yr + ', ' + fest.SHOW[fm].bot)}"><canvas id="fest" width="1080" height="1350"></canvas></div>
+    <button class="btn" data-act="enter"><span>יאללה נכנסים</span></button><small class="fh">${snd.pref.music ? 'נגיעה בסרטון מפעילה מוזיקה וזיקוקים' : 'נגיעה בסרטון = זיקוקים'}</small></section>`;
   return `<section class="title">${shuffle(NAMES).map((n,i) => { const s = headOf(n); const [x,y,r] = SLOTS[i]; return s ? `<img class="floathead" data-act="bonk" src="${s}" alt="" draggable="false" style="--x:${x}%;--y:${y}%;--r:${r}deg;--t:${3 + (i % 4) * .7}s;--dl:${-i * .6}s;--dx:${i % 2 ? -14 : 14}px;--i:${i}">` : ''; }).join('')}<h1>${letters('מי')}<br>${letters('מהחבר׳ה?')}</h1><span class="sub">המשחק</span>
     <div class="mascot feedme"><span class="say" data-idle="" hidden></span><button class="chestb" data-act="box" aria-label="לפתוח את תיבת השאלות">${CHEST}</button></div>
     <p>${esc(rnd(TAGLINES))}</p>
@@ -2547,6 +2747,7 @@ function render(soft){
   document.body.classList.remove('typing');
   if (logged) markSeen(); paintMail();
   if (S.view !== lastView) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); if (S.view === 'stats') countUp(app); lastView = S.view; }
+  if (S.view === 'title') fest.go();
   if (S.view === 'play') setMain('lock', busy ? 'נועל…' : S.sel ? `להחזיק כדי לנעול על ${S.sel}` : 'תבחר מישהו', {dis: !S.sel || busy});
   else if (S.view === 'reveal') S.from === 'archive' ? setMain('tab', 'חזרה להיסטוריה', {v:'archive', ghost:true}) : S.from === 'stats' ? setMain('tab', 'חזרה לסטטיסטיקות', {v:'stats', ghost:true}) : S.from === 'news' ? setMain('tab', 'חזרה לחדשות', {v:'news', ghost:true}) : setMain('next', n ? `לשאלה הבאה (${n})` : 'סיימת הכל');
   else if (['archive','stats','news','help','mini'].includes(S.view)) setMain('tab', n ? `לשחק (${n} מחכות)` : 'לשחק', {v:'play'});
@@ -2966,17 +3167,7 @@ function sure(fn, args, {keep = false, entry = null, still = null} = {}){
     }
   });
 }
-/* ניסיון אחד: אם אין תשובה תוך 5 שניות יוצאת בקשה זהה במקביל, וככה עוד פעמיים. הראשונה שעונה קובעת והשאר מתבטלות.
-   לכל דבר יש מזהה בשרת, אז זה אף פעם לא נרשם פעמיים */
-function send(fn, args, at){
-  if (!GAS) return api[fn](...args);
-  return new Promise((res, rej) => {
-    const stops = [], ts = []; let on = 0, over = false;
-    const end = (f, x) => { if (over) return; over = true; ts.forEach(clearTimeout); f(x); stops.forEach(s => s()); };
-    const go = () => { if (over) return; on++; let p; CTX = {n:at, sig:stops}; try { p = api[fn](...args); } finally { CTX = null; } p.then(r => end(res, r), e => { on--; if (LOGIC.some(x => msgOf(e).includes(x)) || !on) end(rej, e); }); };
-    go(); if (fn !== 'register') [5000, 11000, 18000].forEach(t => ts.push(setTimeout(go, t)));
-  });
-}
+function send(fn, args, at){ CTX = at || null; try { return api[fn](...args); } finally { CTX = null; } }
 // סדר: הודעה בצ׳ט מחכה שהתשובה לשאלה תישמר (אחרת השרת עונה "קודם עונים"), והודעות יוצאות לפי הסדר שנכתבו
 function heldBy(fn, args, entry){
   if (!['comment','vote','dvote','minivote'].includes(fn)) return false;
@@ -3023,7 +3214,7 @@ function bootD(){
   } catch(err) { BASE = null; }
 }
 const kickAll = () => [...KICK].forEach(f => { KICK.delete(f); f(); });
-const wake = () => { pinging = 0; [...NET.live].forEach(f => f()); kickAll(); beat(true); };
+const wake = () => { pinging = 0; [...NET.live].forEach(f => f('woke')); kickAll(); beat(true); };
 addEventListener('online', () => { NET.at = Math.max(NET.at, Date.now() + 300); wake(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { hidAt = Date.now(); if (loaded) saveD(true); return; }
   NET.at = Date.now() + 600; if (hidAt && Date.now() - hidAt > 2000) wake(); else beat(true); });
@@ -3560,7 +3751,7 @@ async function lateNews(was){
 const inGame = () => !!me && !document.hidden && S.view !== 'title' && S.view !== 'onboard';
 let pinging = 0, pingT = 0, LATE = null, CHN = 0;
 async function tick(){
-  if (!inGame() || Date.now() - pinging < 11000) return; const t0 = pinging = Date.now();   // קריאה שנתקעה לא חוסמת לנצח
+  if (!inGame() || Date.now() - pinging < 17000) return; const t0 = pinging = Date.now();   // קריאה שנתקעה לא חוסמת לנצח
   try {
     const w0 = WR, b = BASE, r = await api.sync(me, GAS && loaded && !busy && !hold ? have() : null); if (pinging !== t0) return;
     const o = r.on || {}, now = Date.now();
@@ -3574,7 +3765,7 @@ async function tick(){
     if (r.d && !r.d.same && b === BASE && w0 === WR && !busy && !hold) { LATE ||= seenNow(); const q = S.chat, n = q ? theirs(q) : 0; merge(whole(r.d, b)); if (q && theirs(q) > n) snd.play('tap'); if (q) paintChat(); }
   } catch(e){}
   finally { if (pinging === t0) pinging = 0; }
-  showLate();
+  if (GAS) sendLog(); showLate();
 }
 const theirs = q => cmtsOf(q).filter(c => c.p !== me).length;
 // כשחלון פתוח מעל המסך (צ׳ט, הגדרות) מה שמתחתיו מתעדכן רק כשהוא נסגר
@@ -3583,7 +3774,7 @@ function showLate(){
   if ($('#layer').innerHTML) { paintMail(); return; }
   const was = LATE; LATE = null; try { showNew(was); } catch(e){}
 }
-function beat(now){ clearTimeout(pingT); pingT = setTimeout(async () => { try { await Promise.race([tick(), wait(11000)]); } catch(e){} beat(); }, now === true ? 30 : S.chat || [...ONL].some(x => x !== me) ? 4000 : 10000); }
+function beat(now){ clearTimeout(pingT); pingT = setTimeout(async () => { try { await Promise.race([tick(), wait(17000)]); } catch(e){} beat(); }, now === true ? 30 : S.chat || [...ONL].some(x => x !== me) ? 4000 : 10000); }
 const ping = () => beat(true);
 beat();
 
