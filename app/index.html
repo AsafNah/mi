@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "9382048fb3", "hv": "6cf463a1e5"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "1de7f37b3f", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -3957,7 +3957,8 @@ const G27 = Date.parse('2027-01-01T00:00:00+02:00'), gamesOn = () => Date.now() 
   ['🕵️','נחש מי ואיש תלוי','מי מהחבר׳ה הוא בחר? ומי נופל ראשון לכריש?'],
   ['💨','רולטת פלוץ','שש כריות, אחת מפליצה. עד שמונה סביב השולחן.'],
   ['❌','מישהו עזב באמצע?','תקבל על זה הודעה. כנראה הוא שם עליך זין.']];
-const open27 = () => { if (!NEWS[0].plus.includes(N27)) NEWS[0].plus.push(N27); };
+// הרשימה הריקה לפניה: מי שכבר ראה את ההכרזה של חצות (תשעה משחקים) מקבל אותה שוב, ומי שלא ראה מקבל אותה פעם אחת
+const open27 = () => { if (!NEWS[0].plus.includes(N27)) NEWS[0].plus.push([], N27); };
 if (gamesOn()) open27(); else setTimeout(() => { open27(); const go = () => { if ((ls.get('mmh-rev') || 0) >= REVN()) return; if (!inGame() || GM || $('#layer').innerHTML || $('#show') || busy || trRunning()) return void setTimeout(go, 3000); softRender(); hello(); }; go(); }, G27 - Date.now() + 1500);
 const AGAIN = {v:8, at:Date.parse('2026-12-26T07:00:00+02:00')};
 const PINV = 8;   // ״התחילה גרסה X!״ בראש החדשות, עד שאסף אומר אחרת או עד הגרסה הבאה
