@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "46fd87e33e", "hv": "6cf463a1e5"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "864e41c354", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -698,6 +698,80 @@ textarea{width:100%;font-size:19px;padding:12px 14px;border:3px solid var(--line
 .pingb:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 .pingb:disabled{background:var(--card);color:var(--ink);box-shadow:none}.pingb.got{background:var(--mint);color:#1b1130}
 .pgrp{display:flex;gap:8px;flex:none}
+/* משחקים עם חבר */
+.pingb.gmb{flex:1 0 100%!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#b77bff;height:40px;font-size:16px}
+.gpk{display:grid;gap:9px}.gpk button{display:flex;align-items:center;gap:13px;width:100%;padding:10px 13px;border:3px solid var(--line);border-radius:18px;background:var(--c);color:#1b1130;text-align:start;box-shadow:0 4px 0 var(--line)}.gpk button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.gpk i{flex:none;display:grid;place-items:center;width:48px;height:48px;border:2.5px solid var(--line);border-radius:14px;background:#fff;font-size:28px;font-style:normal}.gpk b{display:block;font:900 18px/1.15 var(--hd)}.gpk small{display:block;font:600 13.5px/1.25 Fredoka,Rubik,sans-serif}
+.grec{margin:0 0 12px;font:800 15px/1.3 var(--hd);color:var(--mute)}.gmy{display:grid;gap:8px;margin-bottom:16px}.gmy button{display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 13px;border:2.5px solid var(--line);border-radius:16px;background:var(--soft);color:var(--ink)}.gmy b{flex:1;text-align:start;font:800 17px/1.2 var(--hd)}.gmy i{width:28px;height:28px;display:grid;place-items:center;border:2.5px solid var(--line);border-radius:9px;background:var(--card);font:900 17px/1 var(--hd)}.gmy [aria-pressed=true]{background:#b6e34a;color:#1b1130}.gmy [aria-pressed=true] i{background:#fff}
+.ginv{z-index:320!important}.ginv .pfig{position:relative}.ginv .pfig em{position:absolute;bottom:-6px;inset-inline-end:-8px;display:grid;place-items:center;width:36px;height:36px;border:2.5px solid var(--line);border-radius:12px;background:var(--c);font-size:20px;font-style:normal}.giv{display:flex;gap:8px;margin-top:9px}.giv .btn{min-width:0;flex:1 1 auto;min-height:46px;padding:0 8px;font-size:15.5px;white-space:nowrap;box-shadow:0 4px 0 var(--line)}
+body.ingm{overflow:hidden}
+#gm{position:fixed;inset:0;z-index:130;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:7px;padding:calc(10px + env(safe-area-inset-top)) max(14px,calc(50vw - 250px)) calc(12px + env(safe-area-inset-bottom));background:var(--g);color:#1b1130;overflow:hidden;animation:viewin .3s ease both;user-select:none;-webkit-user-select:none}
+.gmr{position:absolute;left:50%;top:45%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;background:repeating-conic-gradient(#ffffff26 0 10deg,transparent 10deg 20deg);animation:spin 60s linear infinite;pointer-events:none}#gm>*:not(.gmr){position:relative;z-index:1}
+.gmh{display:flex;align-items:center;gap:10px}.gmh h2{flex:1;margin:0;text-align:center;font:900 24px/1.1 var(--hd);color:#fff;-webkit-text-stroke:5px #1b1130;paint-order:stroke fill}.gmh .x{background:#fff;color:#1b1130;border-color:#1b1130;box-shadow:0 3px 0 #1b1130}.gmh>span{width:46px;text-align:center;font-size:28px}
+#gm .gh{display:block;object-fit:contain;filter:drop-shadow(0 3px 0 rgb(27 17 48/.45));pointer-events:none}
+.gvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px 10px;border:3px solid #1b1130;border-radius:20px;background:#fff;box-shadow:0 5px 0 #1b1130}.gp{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 8px;min-width:0;padding:5px 8px;border-radius:14px;transition:background .2s}.gp .gh,.gp .av{grid-row:span 2;width:44px;height:50px}.gp b{font:800 15.5px/1.15 var(--hd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}.gp b:last-child{grid-row:span 2}.gp small{font:700 12px/1.2 var(--hd);white-space:nowrap;overflow:hidden}.gp.on{background:var(--c)}.gp.on .gh{animation:gnod .8s ease-in-out infinite}@keyframes gnod{50%{transform:translateY(-5px) rotate(5deg)}}
+.gsc{display:flex;align-items:center;gap:5px;font:900 30px/1 var(--hd)}.gsc i{font-style:normal;opacity:.5}.gsc em{font:800 13px/1 var(--hd);opacity:.5}
+#gmst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0;overflow:auto;padding:4px 2px;scrollbar-width:none}#gmst::-webkit-scrollbar{display:none}#gmft{display:grid;gap:9px;min-height:64px;align-content:end}
+.gms{margin:0;padding:15px 12px;text-align:center;font:800 18px/1.25 var(--hd);color:#fff;-webkit-text-stroke:4px #1b1130;paint-order:stroke fill}.gms.slow{padding:4px;font-size:14px}
+.gdots{display:inline-flex;gap:4px;margin-inline-start:7px}.gdots u{width:7px;height:7px;border-radius:50%;background:#1b1130;animation:gdt 1s ease-in-out infinite}.gdots u:nth-child(2){animation-delay:.15s}.gdots u:nth-child(3){animation-delay:.3s}@keyframes gdt{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-6px);opacity:1}}
+.gbg{margin:0;min-height:1.2em;text-align:center;font:900 24px/1.2 var(--hd);color:#fff;-webkit-text-stroke:5px #1b1130;paint-order:stroke fill;text-wrap:balance}
+.glb{display:grid;justify-items:center;gap:16px;text-align:center}.glb h3{margin:0;font:900 26px/1.2 var(--hd);color:#fff;-webkit-text-stroke:5px #1b1130;paint-order:stroke fill;text-wrap:balance}.gbig .gh,.gbig .av{width:auto;height:min(210px,30vh);animation:gnod 1.1s ease-in-out infinite}.gbig.no .gh{animation:none;filter:grayscale(1)!important}.glb .btn{min-width:200px}.gll{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:min(330px,84vw)}.gll li{display:flex;align-items:center;gap:11px;padding:6px 12px;border:3px solid #1b1130;border-radius:16px;background:#ffffffb0}.gll li.in{background:#fff}.gll li.no{opacity:.6}.gll .gh{width:38px;height:44px}.gll b{flex:1;text-align:start;font:800 17px/1.2 var(--hd)}.gll small{font:700 14px/1 var(--hd)}
+/* סיום, עזיבה, שאלה */
+.gov{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgb(20 8 50/.62);animation:viewin .25s ease both}.gcd{width:min(360px,100%);display:grid;justify-items:center;gap:12px;padding:22px 18px 18px;text-align:center;background:#fff;color:#1b1130;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}.gcd h3{margin:0;font:900 27px/1.2 var(--hd);text-wrap:balance}.gcd p{margin:0;font:600 16px/1.4 Fredoka,Rubik,sans-serif;overflow-wrap:anywhere}.gcd .grec{color:#5c4d86;font:800 15px/1.3 var(--hd)}.win .gcd{background:#fff3b8}.gwn{display:flex;gap:12px}.gwn span{position:relative}.gwn .gh,.gwn .av{width:auto;height:128px;animation:gnod .7s ease-in-out infinite}.lose .gwn .gh{animation-duration:1.4s}.gcr{position:absolute;top:-24px;left:50%;translate:-50%;z-index:1;font-size:40px;font-style:normal}.win .gwn,.lose .gwn{padding-top:18px}
+.gx{display:grid;place-items:center;width:92px;height:92px;border:4px solid #1b1130;border-radius:50%;background:#ff3b3b;color:#fff;font:900 52px/1 var(--hd);font-style:normal;animation:gxp .5s cubic-bezier(.3,1.9,.5,1) both}@keyframes gxp{from{transform:scale(0) rotate(-120deg)}}
+.gbt{display:flex;gap:10px;width:100%}.gbt .btn{flex:1;padding:0 10px;font-size:18px}.gbt .btn.ghost{background:#fff;color:#1b1130}
+.gban{position:absolute!important;z-index:6;top:calc(66px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:11px 14px;border:3px solid #1b1130;border-radius:18px;background:#fff;box-shadow:0 5px 0 #1b1130;animation:drop .4s cubic-bezier(.3,1.5,.5,1) both}.gban i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ff3b3b;color:#fff;font:900 22px/1 var(--hd);font-style:normal}.gban b{font:800 16px/1.25 var(--hd)}
+#gmst>*{flex:none}#gmst>.gbg{width:100%}
+@media (max-width:360px){.ginv{padding:12px!important;gap:12px!important}.ginv .pfig{width:66px;height:66px}.ginv .pfig .ph{max-width:58px;max-height:62px}.giv{gap:6px}.giv .btn{padding:0 5px!important;font-size:14.5px}.gvs{padding:5px 6px;gap:4px}.gp{padding:4px 5px;gap:0 5px}.gp .gh,.gp .av{width:34px}.gsc{font-size:25px;gap:3px}.gpd{gap:2px}.gpd u{width:8px;height:8px;border-width:1.5px}.gwb .gh{height:min(58px,8.6vh)!important}.gbn{font-size:8px}}
+.gpd{display:inline-flex;gap:3px;margin-top:3px}.gpd u{width:10px;height:10px;border:2px solid #1b1130;border-radius:50%;background:#fff}.gpd .y{background:#2fd9a0}.gpd .n{background:#ff3b3b}
+/* נחש מי */
+.gsec{display:flex;align-items:center;gap:7px;margin:2px 0 0;padding:5px 14px;border:2.5px solid #1b1130;border-radius:99px;background:#ffd23f;font:700 14px/1 var(--hd)}.gsec .gh{width:auto;height:30px}.ghint{margin:0;text-align:center;font:700 14.5px/1.35 Fredoka,Rubik,sans-serif;color:#1b1130;text-wrap:balance}.glg{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}.glg li{display:flex;align-items:center;gap:8px}.glg li.me{flex-direction:row}.glg span{flex:1;min-width:0;padding:7px 12px;border:2.5px solid #1b1130;border-radius:14px;background:#fff;font:600 15px/1.3 Fredoka,Rubik,sans-serif;overflow-wrap:anywhere}.glg .me span{background:#dff6ec}.glg span b{margin-inline-end:7px;font:800 13px/1 var(--hd);opacity:.65}.glg em{flex:none;min-width:46px;padding:7px 9px;border:2.5px solid #1b1130;border-radius:12px;text-align:center;font:900 15px/1 var(--hd);font-style:normal}.glg .y,.gan .y{background:#2fd9a0}.glg .n,.gan .n{background:#ff8a7a}
+.gan{display:grid;gap:10px;padding:13px;border:3px solid #1b1130;border-radius:20px;background:#fff}.gan p{margin:0;text-align:center;font:900 21px/1.25 var(--hd);overflow-wrap:anywhere}.gan div{display:flex;gap:10px}.gan .btn{flex:1}.gqk{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.gqk button{flex:none;min-height:38px;padding:0 13px;border:2.5px solid #1b1130;border-radius:99px;background:#ffffffd0;color:#1b1130;font:700 14px/1 var(--hd)}#gm .cin{margin:0}#gm .cin textarea{background:#fff;color:#1b1130;border-color:#1b1130;user-select:text;-webkit-user-select:text}.ggs{min-height:46px;border:3px solid #1b1130;border-radius:15px;background:#ffd23f;color:#1b1130;box-shadow:0 4px 0 #1b1130;font:900 17px/1 var(--hd)}
+/* איש תלוי */
+.gmk{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 17px;margin-top:min(72px,9.5vh)}.gmk span{display:flex;gap:4px}.gmk i{display:grid;place-items:center;width:clamp(21px,6.3vw,30px);height:clamp(30px,8.6vw,40px);border:2.5px solid #1b1130;border-radius:8px;background:#ffffffb8;font:900 clamp(17px,5vw,23px)/1 var(--hd);font-style:normal}.gmk i.f{background:#fff;animation:pop .3s cubic-bezier(.3,1.7,.5,1)}.gmk u{align-self:center;text-decoration:none;font:900 22px/1 var(--hd)}.gph{margin:0;padding:14px 20px;border:3px solid #1b1130;border-radius:18px;background:#fff;font:900 24px/1.3 var(--hd);text-align:center;overflow-wrap:anywhere}.gbn{display:block;font-size:10px;letter-spacing:-2px}.gmm{letter-spacing:2px;font-weight:800}
+.gkb{display:grid;gap:6px}.gkb div{display:flex;justify-content:center;gap:5px}.gkb button{flex:1 1 0;max-width:46px;min-height:44px;padding:0;border:2.5px solid #1b1130;border-radius:11px;background:#fff;color:#1b1130;box-shadow:0 3px 0 #1b1130;font:800 20px/1 var(--hd)}.gkb .y{background:#2fd9a0;box-shadow:none}.gkb .n{background:#ff8a7a;opacity:.5;box-shadow:none}.gkb .q{background:#ffd23f;box-shadow:none}
+/* רולטת פלוץ */
+.gfp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:7px;border:3px solid #1b1130;border-radius:20px;background:#fff;box-shadow:0 5px 0 #1b1130}.gfp .gp{flex:0 1 calc(25% - 6px);display:grid;grid-template-columns:1fr;justify-items:center;gap:2px;padding:4px 2px;text-align:center}.gfp .gp .gh,.gfp .gp .av{grid-row:auto;width:auto;height:44px}.gfp .gp b{max-width:100%;font-size:13px}.gfp .out{opacity:.45}.gfp .out .gh{filter:grayscale(1)!important}
+@media (max-height:640px){.gbg{font-size:20px}.gp .gh{height:40px}.gms{padding:9px;font-size:16px}#gm{gap:6px}.gkb button{min-height:38px}}
+:root[data-motion=off] .gdots u{opacity:1}
+
+/* ===== הזירה בתלת־ממד ומה שמעליה ===== */
+#gm #gmc{position:absolute!important;z-index:0!important;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;animation:viewin .5s ease both}
+#gm.d3{background:#140a2a}#gm.d3>.gmr{display:none}#gm.d3{touch-action:none}#gm.d3 #gmst{pointer-events:none;overflow:hidden;padding:0}#gm.d3::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#0d0524b8,#0d052400 150px,#0d052400 calc(100% - 190px),#0d0524a8)}
+.gmh{grid-row:1}#gmvs{grid-row:2}#gmtn{grid-row:3}#gmst{grid-row:4}#gmft{grid-row:5}#gmtn:empty{display:none}.gld{position:absolute!important;left:0;right:0;top:46%;z-index:2;margin:0;text-align:center;font:900 22px/1.2 var(--hd);color:#fff;-webkit-text-stroke:5px #1b1130;paint-order:stroke fill;animation:pulse 1.2s ease-in-out infinite}
+.gvs,.gfp{background:linear-gradient(#fff,#efe9ff)}.gp.on{background:linear-gradient(color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 0 0 2.5px #1b1130}
+/* תור מי */
+.gtn{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 14px 5px 16px;border:3px solid #1b1130;border-radius:18px;background:linear-gradient(#3a2b66,#271b4a);color:#fff;box-shadow:0 4px 0 #1b1130;transition:background .25s}.gtn .gh,.gtn .av{flex:none;width:38px;height:42px}.gtn div{flex:1;min-width:0}.gtn b{display:block;font:900 19px/1.1 var(--hd)}.gtn small{display:block;font:600 14px/1.25 Fredoka,Rubik,sans-serif;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gtn.me{background:linear-gradient(#5cf0b9,#1fc48b);color:#0e2a1e}.gtn.me:not(.off){animation:gtp 1.3s ease-in-out infinite}@keyframes gtp{50%{box-shadow:0 4px 0 #1b1130,0 0 0 5px #5cf0b966,0 0 26px #5cf0b9}}.gtn.me.off{filter:saturate(.5) brightness(.9)}.gtn .gdots u{background:#fff}
+.gcu{position:absolute!important;z-index:4!important;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:center;gap:12px;height:104px;margin-top:-52px;background:linear-gradient(90deg,#1fc48b00,#1fc48bf5 18%,#1fc48bf5 82%,#1fc48b00);pointer-events:none;animation:gcu 1.15s cubic-bezier(.2,.9,.3,1) both}.gcu .gh,.gcu .av{height:120px;width:auto;margin-top:-26px}.gcu b{font:900 50px/1 var(--hd);color:#fff;-webkit-text-stroke:9px #1b1130;paint-order:stroke fill}@keyframes gcu{0%{transform:translateX(100%);opacity:0}20%,72%{transform:none;opacity:1}100%{transform:translateX(-100%);opacity:0}}
+#gmsay{position:absolute!important;z-index:3!important;left:8px;right:8px;top:calc(228px + env(safe-area-inset-top));display:grid;place-items:center;pointer-events:none}#gmsay p{margin:0;text-align:center;font:900 clamp(34px,10.5vw,50px)/1.05 var(--hd);color:#fff;-webkit-text-stroke:10px #1b1130;paint-order:stroke fill;text-wrap:balance;animation:gsy .42s cubic-bezier(.3,1.9,.5,1) both}#gmsay .good{color:#7dffb8}#gmsay .bad{color:#ff8a7a}#gmsay .mid{font-size:clamp(26px,7.6vw,36px)}#gmsay .cnt{font-size:clamp(40px,13vw,62px);color:#ffd23f}@keyframes gsy{from{transform:scale(.3) rotate(-9deg);opacity:0}}
+#gm .gpd{gap:2px}#gm .gpd u{width:8.5px;height:8.5px;border-width:1.8px}.gvs .gp{padding-inline:6px;gap:0 6px}.gvs .gp .gh{width:38px}
+/* פתיחה */
+.gin{position:absolute!important;inset:0;z-index:5!important;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--g) 85%,#fff),color-mix(in srgb,var(--g) 55%,#12062e) 75%);animation:viewin .2s ease both}.gin.bye{animation:gbye .26s ease both}@keyframes gbye{to{opacity:0;transform:scale(1.15)}}.gi2{display:flex;align-items:center;gap:8px}.gi2>div{display:grid;justify-items:center;width:136px;padding:12px 6px 9px;border:4px solid #1b1130;border-radius:24px;background:linear-gradient(#fff,var(--c));box-shadow:0 7px 0 #1b1130;animation:gir .45s cubic-bezier(.2,1.4,.4,1) both}.gi2>div:last-child{animation-name:gil}@keyframes gir{from{transform:translateX(70vw) rotate(20deg)}}@keyframes gil{from{transform:translateX(-70vw) rotate(-20deg)}}.gin .gi2 .gh,.gin .gi2 .av{width:auto;height:128px}.gin b{font:900 20px/1.2 var(--hd);color:#1b1130}.gi2 em{font:900 30px/1 var(--hd);font-style:normal;-webkit-text-stroke:7px #1b1130;paint-order:stroke fill;animation:pop .4s .3s cubic-bezier(.3,1.9,.5,1) both}.gin h3{margin:10px 0 0;font:900 clamp(34px,10vw,46px)/1.05 var(--hd);-webkit-text-stroke:8px #1b1130;paint-order:stroke fill}.gin p{margin:0;max-width:29ch;font:700 17px/1.4 Fredoka,Rubik,sans-serif;text-wrap:balance;text-shadow:0 1px 3px #0008}.gin strong{margin-top:6px;padding:12px 24px;border:3px solid #1b1130;border-radius:99px;background:#ffd23f;color:#1b1130;font:900 22px/1 var(--hd);box-shadow:0 5px 0 #1b1130;animation:pop .45s .55s cubic-bezier(.3,1.7,.5,1) both}
+.gio{list-style:none;counter-reset:a;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:350px}.gio li{counter-increment:a;position:relative;display:grid;justify-items:center;width:78px;padding:9px 3px 6px;border:3px solid #1b1130;border-radius:17px;background:linear-gradient(#fff,var(--c));box-shadow:0 4px 0 #1b1130;animation:pop .4s calc(.09s * var(--n,1)) both}.gio li::before{content:counter(a);position:absolute;top:-9px;right:-7px;display:grid;place-items:center;width:27px;height:27px;border:2.5px solid #1b1130;border-radius:50%;background:#ffd23f;color:#1b1130;font:900 15px/1 var(--hd)}.gio .gh,.gio .av{width:auto;height:60px}.gin .gio b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gpp{display:inline-flex;gap:2.5px;margin-top:3px}.gpp u{width:9px;height:11px;border:1.8px solid #1b1130;border-radius:50% 50% 45% 45%;background:#fff}.gpp .y{background:var(--p)}
+.gfp{flex-wrap:nowrap!important;gap:4px!important;padding:6px 5px!important}.gfp .gp{position:relative;flex:1 1 0!important;padding:4px 1px!important}.gfp .gp .gh,.gfp .gp .av{height:38px!important}.gfp .gp b{font-size:12.5px!important}.gfp .gp small{font:900 14px/1.1 var(--hd)!important}.g-fart .gfp .gp small{font-size:10.5px!important;letter-spacing:-1px}.gfp.n6 .gp b,.gfp.n7 .gp b,.gfp.n8 .gp b{font-size:11px!important}.gfp em{position:absolute;z-index:2;top:-13px;padding:2px 7px;border:2px solid #1b1130;border-radius:99px;background:#ffd23f;font:800 11px/1.1 var(--hd);font-style:normal}
+.grb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grb button{display:grid;justify-items:center;gap:5px;padding:9px 4px 10px;border:3px solid #1b1130;border-radius:20px;background:linear-gradient(#fff,#ffd9e8);color:#1b1130;box-shadow:0 6px 0 #1b1130;font:800 15px/1 var(--hd);transition:transform .15s,opacity .2s}.grb button:active{transform:translateY(5px);box-shadow:0 1px 0 #1b1130}.grb span{font-size:44px;line-height:1.1}.grb.wait button{opacity:.45}.grb .on{opacity:1!important;background:#ffd23f;transform:translateY(-5px)}
+/* לוח החקירה */
+#gm.g-who{background:radial-gradient(circle at 50% 30%,#3d5a9e,#16204a 70%,#0b1030)}.g-who .gmr{opacity:.35}.g-who #gmst{justify-content:flex-start;padding-top:5px}
+.gcork{position:relative;width:100%;padding:11px 9px 12px;border:9px solid #8a5228;border-image:linear-gradient(135deg,#b87a43,#6b3b18 45%,#a8693a) 1;background:radial-gradient(#0002 1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(#fff2 1px,transparent 1.5px) 3px 4px/9px 9px,radial-gradient(circle at 50% 0,#e9b983,#c08a52 75%);box-shadow:0 9px 22px #0008,inset 0 3px 12px #0007}
+.gstr{position:absolute;inset:14px 9px;width:calc(100% - 18px);height:calc(100% - 28px);fill:none;stroke:#d62a35;stroke-width:.7;opacity:.85;filter:drop-shadow(0 1px 1px #0007)}
+.gwb{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;perspective:700px}.gwb button{padding:0;border:0;background:none;color:#1b1130;min-width:0;transform:rotate(calc((var(--i) * 7 - 11) * .22deg));transition:transform .25s}.gwb button:nth-child(even){transform:rotate(calc((14 - var(--i) * 5) * .2deg))}.gwi{position:relative;display:block;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,1.5,.5,1)}.gwb .off .gwi{transform:rotateY(180deg)}
+.gwf,.gwk{display:grid;justify-items:center;gap:2px;padding:6px 5px 5px;background:linear-gradient(160deg,#fff,#ece6dc);box-shadow:0 5px 9px #0006;backface-visibility:hidden;-webkit-backface-visibility:hidden}.gwf .gh,.gwf .av{width:100%!important;height:min(96px,11.4vh)!important;background:linear-gradient(#bcd6ff,#7f9fe0);object-position:50% 100%}.gwf b{max-width:100%;font:800 13px/1.35 var(--hd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gwk{position:absolute;inset:0;align-content:center;transform:rotateY(180deg);background:linear-gradient(200deg,#d9d2c5,#b8ae9c)}.gwk u{padding:5px 8px;border:3px solid #c22f2f;border-radius:7px;color:#c22f2f;text-decoration:none;font:900 15px/1.05 var(--hd);text-align:center;transform:rotate(-14deg)}
+.gpn{position:absolute;z-index:2;top:-6px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3b3,#e0202c 55%,#8a0d16);box-shadow:1px 5px 4px #0007}.gwb .on .gwf{background:#ffd23f}.gwb button.on{transform:scale(1.1);z-index:2}.gwb .aim{animation:pulse 1.1s ease-in-out infinite}.gaim{position:absolute;z-index:3;left:50%;top:-24px;margin:0;padding:6px 16px;transform:translateX(-50%);border:3px solid #1b1130;border-radius:99px;background:#ffd23f;font:900 16px/1.1 var(--hd);white-space:nowrap}
+.g-who .gsec{margin:0;padding:4px 16px 4px 12px;border:0;border-radius:4px;background:linear-gradient(160deg,#fff7c2,#ffe27a);box-shadow:0 5px 9px #0006;transform:rotate(-1.2deg)}.g-who .gsec .gh{height:38px}.gsec span{font:700 13px/1.15 Fredoka,Rubik,sans-serif}.gsec span b{display:block;font:900 17px/1.1 var(--hd)}.g-who .ghint{color:#fff}
+.g-who .glg span{border-radius:16px 16px 4px 16px;background:linear-gradient(#fff,#eef2ff);box-shadow:0 3px 0 #1b1130}.g-who .glg .me span{border-radius:16px 16px 16px 4px;background:linear-gradient(#e3fff3,#bff3dc)}
+/* איש תלוי */
+.gh2{width:100%;margin-top:auto;display:grid;gap:7px;justify-items:center}.ghr{width:100%;padding:7px 8px 9px;border:3px solid #1b1130;border-radius:17px;background:#ffffffc4;text-align:center;opacity:.72;transition:opacity .25s}.ghr.on{opacity:1;background:#fff;box-shadow:0 0 0 4px #ffd23f}.ghr small{display:block;margin-bottom:5px;font:800 13.5px/1.1 var(--hd)}.ghr .gmk{margin:0;gap:6px 13px}.ghr .gmk span{gap:3px}.ghr .gmk i{width:clamp(18px,5.6vw,26px);height:clamp(25px,7.4vw,34px);border-width:2px;background:#e9e2fb;font-size:clamp(15px,4.6vw,20px)}.ghr .gmk i.f{background:#5cf0b9}.ghr .gmk i.pk{color:#8a7bb5;background:#f4f0ff}.ghr.sm{padding:5px 8px 7px}.ghr.sm .gmk i{width:clamp(14px,4.3vw,19px);height:clamp(19px,5.6vw,25px);font-size:clamp(12px,3.6vw,15px);border-radius:5px}.gph small{display:block;font:700 14px/1.3 Fredoka,Rubik,sans-serif;opacity:.7}.g-hang .ghint{padding:8px 14px;border-radius:13px;background:#ffffffd0}
+.gkb.wait button:not(.y):not(.n){opacity:.5}
+.gfs{display:inline-flex;gap:3px;margin-top:3px}.gfs svg{width:23px;height:14px;fill:#3a6bff;stroke:#1b1130;stroke-width:2.4;stroke-linejoin:round}.gfs .x{fill:#d8d2e6;opacity:.45}
+.gtb{list-style:none;width:100%;margin:0;padding:0;display:grid;gap:4px}.gtb li{display:flex;justify-content:space-between;padding:6px 12px;border-radius:10px;background:#1b11300f;font:700 15px/1.2 var(--hd)}.gtb .me{background:#5cf0b980}.gtb b{font-weight:900}
+.ngm{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:2px 0 14px}.ngm i{display:grid;place-items:center;aspect-ratio:1;border:2.5px solid var(--line);border-radius:11px;background:var(--c);font-size:clamp(14px,4.6vw,20px);font-style:normal;box-shadow:0 3px 0 var(--line);animation:pop .4s var(--d) both}
+.gmu{background:#fff!important}.gmu svg{width:25px;height:25px}.gmu .no{display:none}.gmu[aria-pressed=false]{opacity:.75}.gmu[aria-pressed=false] .no{display:inline;stroke:#ff3b3b}
+.gpw{position:absolute;left:4px;top:50%;width:34px;height:min(230px,48%);transform:translateY(-50%);display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:4px;transition:opacity .25s}.gpw.hid{opacity:0}.gpw b{font:800 11.5px/1 var(--hd);color:#fff;text-shadow:0 1px 3px #000}.gpw div{position:relative;width:15px;border:2.5px solid #1b1130;border-radius:99px;background:linear-gradient(#ff5a3c,#ffb02e 24%,#fff 50%,#9fd2ff 76%,#4f8dff);box-shadow:0 2px 6px #0007}.gpw s{position:absolute;left:-5px;right:-5px;border:2.5px solid #5cf0b9;border-radius:7px;box-shadow:0 0 0 1.5px #1b1130}.gpw u{position:absolute;left:-7px;right:-7px;top:calc(50% - 1px);height:2.5px;background:#1b1130}.gpw i{position:absolute;left:-9px;width:28px;height:9px;margin-bottom:-5px;border:2.5px solid #1b1130;border-radius:99px;background:#ffd23f;opacity:0;transition:bottom .18s cubic-bezier(.3,1.5,.5,1)}.gpw i.on{opacity:1}
+.ghd{position:absolute;left:50%;bottom:4%;font-size:54px;line-height:1;margin-left:-27px;filter:drop-shadow(0 4px 4px #0009);animation:ghd 1.5s cubic-bezier(.5,0,.3,1) infinite}@keyframes ghd{0%{transform:none;opacity:0}15%{opacity:1}60%{transform:translateY(-190px);opacity:1}80%,100%{transform:translateY(-210px);opacity:0}}
+.gov{z-index:8!important}.gban{z-index:7!important}
+@media (max-height:700px){.gtn{min-height:44px;padding-block:2px}.gtn .gh{height:34px}.gtn b{font-size:17px}.gtn small{font-size:13px}.gp .gh,.gp .av{height:40px}#gm{gap:5px}.gmh h2{font-size:21px}.gwf .gh{height:min(54px,8.4vh)!important}.gwb{gap:9px 7px}#gmsay{top:calc(196px + env(safe-area-inset-top))}.grb span{font-size:34px}.ghr{padding-block:4px 5px}}
+:root[data-motion=off] .gcu{transform:none}
 .olist li{flex-wrap:wrap}.pgrp{order:3;flex:1 0 100%;padding-bottom:4px}.pgrp .pingb{flex:1 1 auto;justify-content:center}
 @media (max-width:420px){.pgrp{gap:6px}.pgrp .pingb{padding-inline:7px;font-size:13.5px}.pgrp .goz svg{width:27px}}@media (max-width:460px){.pgrp{flex-wrap:wrap}.pgrp .pingb{flex:1 1 40%}}
 .pingpop{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));left:50%;width:min(400px,calc(100vw - 24px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 16px;border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 7px 0 var(--line),0 18px 40px rgb(0 0 0/.35);animation:pingin .5s cubic-bezier(.25,1.7,.5,1) both}
@@ -1150,7 +1224,8 @@ const snd = (() => {
       nextT += STEP; step++;
     }
   }
-  function startMusic(){ if (!pref.music || !ensure() || timer) return; nextT = beat0 = ctx.currentTime + .05; if (fst) step = 0; timer = setInterval(tick, 60); }
+  function startMusic(){ gid ? gplay() : plain(); }
+  function plain(){ if (!pref.music || !ensure() || timer) return; nextT = beat0 = ctx.currentTime + .05; if (fst) step = 0; timer = setInterval(tick, 60); }
   function stopMusic(){ clearInterval(timer); timer = null; }
   function duck(sec){ if (!ctx) return; const t = ctx.currentTime; mus.gain.cancelScheduledValues(t); mus.gain.setValueAtTime(mus.gain.value, t); mus.gain.linearRampToValueAtTime(.1, t + .15); mus.gain.setValueAtTime(.1, t + sec); mus.gain.linearRampToValueAtTime(.5, t + sec + .8); }
   const SFX = {
@@ -1182,15 +1257,28 @@ const snd = (() => {
     rise(sec = 1){ tone(110, sec, {to:880, v:.1, type:'sawtooth', lp:1800}); noise(sec, {f:300, fto:5000, q:.6, v:.16, atk:sec * .8}); },
     slam(i = 0){ tone(120 + i * 14, .22, {to:50, v:.35, type:'square', lp:900}); noise(.14, {f:1600, fto:300, v:.3}); tone(520 + i * 60, .16, {to:900 + i * 80, v:.12, type:'square', at:.05}); },
     crowd(sec = 2.5){ noise(sec, {f:1100, fto:1700, q:.5, v:.2, atk:.35}); for (let i = 0; i < 9; i++) tone(420 + Math.random() * 500, .3 + Math.random() * .4, {to:700 + Math.random() * 700, vib:9, vd:.04, v:.035, at:.1 + Math.random() * sec * .6}); },
+    // בלון: גומי שנמתח, ואז פיצוץ חד עם הד קצר
+    stretch(){ tone(420, .3, {to:1250, type:'triangle', vib:34, vd:.07, v:.13}); noise(.3, {f:1800, fto:4200, q:3, v:.07, atk:.2}); },
+    bang(){ noise(.045, {f:900, ft:'highpass', v:1, atk:.0008}); noise(.13, {f:2600, q:.5, v:.75, atk:.001}); tone(240, .13, {to:52, v:.6}); noise(.09, {f:2200, q:.6, v:.22, atk:.001, at:.085}); noise(.12, {f:1500, q:.6, v:.1, atk:.001, at:.18}); },
     ding(){ tone(1568, .45, {v:.17}); tone(2093, .6, {v:.12, at:.08}); },
     babble(n = 8){ for (let i = 0; i < n; i++) { const f = 170 + Math.random() * 240; tone(f, .09, {type:'sawtooth', v:.09, to:f * (Math.random() < .5 ? .7 : 1.4), lp:1400, at:1 + i * .1}); } }
   };
+  /* ---------- מוזיקת אקשן, אחת לכל משחק ----------
+     קבצים קטנים מוכנים (כ־150 קילו), נטענים רק כשפותחים את המשחק. הקובץ מחזורי וקצת ארוך מהלופ, ולכן אפשר לחתוך לופ מדויק מכל נקודה והתפר לא נשמע */
+  const GLEN = {rps:13.52113, pen:14.32837, pong:15.0, darts:11.42857, sub:15.73771, four:16.27118, who:14.54546, hang:12.30769, fart:13.91304}; let gid = null, gsrc = null; const gbuf = {};
+  // שתי דרכים לקובץ: בקשה רגילה, ואם היא חסומה, קובץ סקריפט שמחזיק את אותו שיר
+  const gjs = id => new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'm-' + id + '.js'; e.onload = () => { const b = window.MMH_SONG?.[id]; e.remove(); if (!b) return no(0); const x = atob(b), u = new Uint8Array(x.length); for (let i = 0; i < x.length; i++) u[i] = x.charCodeAt(i); delete window.MMH_SONG[id]; ok(u.buffer); }; e.onerror = no; document.head.append(e); });
+  const gfile = async id => { const r = await fetch((APP ? '' : 'https://asafnah.github.io/mi/app/') + 'm-' + id + '.mp3', {credentials:'omit'}); if (!r.ok) throw 0; return r.arrayBuffer(); };
+  const gload = id => gbuf[id] ||= (async () => { const a = await (window.MMH_MUSJS ? gjs(id) : gfile(id)); return await new Promise((ok, no) => ctx.decodeAudioData(a, ok, no)); })().catch(e => { console.warn('song', id, e); delete gbuf[id]; return null; });
+  function gstop(f = .5){ if (!gsrc) return; const [s, g] = gsrc, t = ctx.currentTime; gsrc = null; try { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + f); s.stop(t + f + .05); } catch(e){} }
+  async function gplay(){ const id = gid; if (!id || gsrc || !pref.music || !ensure()) return; const b = await gload(id); if (gid !== id || gsrc || !pref.music) return; if (!b) { plain(); return; } stopMusic(); const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = b; s.loop = true; s.loopStart = .15; s.loopEnd = .15 + GLEN[id]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.8, t + .25); s.connect(g).connect(mus); s.start(t + .02, .15); gsrc = [s, g]; for (const k in gbuf) if (k !== id && Object.keys(gbuf).length > 3) delete gbuf[k]; }
+  function game(id){ if (id === gid) return; gid = id; gstop(id ? .3 : .6); if (id) gplay(); else if (pref.music && ctx) startMusic(); }
   const S = {
-    pref, nods:NODW,
+    pref, nods:NODW, game, prep:id => { if (pref.music && ctx) gload(id); }, mus:() => gsrc && gid,
     fest(k){ if (k === fst) return; fst = k; step = 0; if (timer) { nextT = beat0 = Math.max(nextT, ctx.currentTime + .05); } },
     beat:() => timer && ctx && ctx.state === 'running' ? Math.max(0, (ctx.currentTime - beat0) * BPM / 60) : null,
     unlock(){ if (pref.music || pref.sfx) { ensure(); startMusic(); } },
-    set(k, v){ pref[k] = v; ls.set('mmh-snd', pref); if (k === 'music') v ? (ensure(), startMusic()) : stopMusic(); },
+    set(k, v){ pref[k] = v; ls.set('mmh-snd', pref); if (k === 'music') v ? (ensure(), startMusic()) : (stopMusic(), gstop(.2)); },
     play(name, arg){ if (!pref.sfx || !ensure()) return; try { SFX[name]?.(arg); } catch(e){} },
     duck(sec){ try { duck(sec); } catch(e){} },
     // פסקול שיושב בקובץ (ההשקה). clip = להביא ולפענח, run = לנגן ולתת שעון שהתמונה הולכת לפיו
@@ -1233,7 +1321,7 @@ const viaTag = (body, sig) => new Promise((res, rej) => {
 const viaRun = (body, sig) => new Promise((res, rej) => { sig.addEventListener('abort', () => rej(new Error('NetworkError: abort'))); const b = JSON.parse(body);
   google.script.run.withSuccessHandler(r => { const j = JSON.parse(r); j.ok = 1; res(j); }).withFailureHandler(rej).act(b.f, b.a, b.n, 1); });
 const ROAD = APP ? [['frame', viaFetch(() => FR || window)], ['tag', viaTag], ['page', viaFetch(() => window)]] : [['run', viaRun], ['tag', viaTag]];
-const LIM = {sync:12000, load:25000, heads:40000, photos:40000, register:40000}, ONCE = ['bye','deliver','diag','register','photos','heads','pushtest'], AGAINS = {sync:[4000], load:[6000, 12000]};
+const LIM = {sync:12000, gstate:15000, load:25000, heads:40000, photos:40000, register:40000}, ONCE = ['bye','deliver','diag','register','photos','heads','pushtest'], AGAINS = {gstate:[8500], sync:[4000], load:[6000, 12000]};
 let CTX = null;   // send() ממלא אותו לרגע הקריאה בלבד
 /* אם אין תשובה תוך כמה שניות יוצאת בקשה זהה בדרך אחרת. הראשונה שעונה קובעת והשאר מתבטלות. לכל דבר יש מזהה בשרת, אז זה אף פעם לא נרשם פעמיים.
    n: הרגע שבו לחצו, כדי שבקשה ישנה שהתעכבה לא תדרוס בחירה חדשה יותר */
@@ -1257,7 +1345,7 @@ async function callN(n, fn, a, stops, v){
   try {
     j = await ROAD[v][1](body, off.signal, document.hidden);
     if (!j || !j.ok) throw new Error(j && j.e || 'NetworkError');
-    NET.via = v; if (Date.now() - t0 > 8000) note(fn, v, t0, 'slow');
+    NET.via = v; if (Date.now() - t0 > (fn === 'gstate' ? 12500 : 8000)) note(fn, v, t0, 'slow');
   } catch(e) {
     const logic = LOGIC.some(x => msgOf(e).includes(x));
     if (!logic && why !== 'woke' && !(why === 'lost' && Date.now() - t0 < 3000)) { if (NET.via === v) NET.via = (v + 1) % ROAD.length; note(fn, v, t0, why || msgOf(e)); }
@@ -1301,6 +1389,7 @@ const api = GAS ? {
   wreact: (pid,w,k) => call('wishreact', pid, w, k),
   sync: (pid,have) => call('sync', pid, have),
   diag: (pid,l,info) => call('diag', pid, l, info),
+  gnew: (pid,g,to,id) => call('gnew', pid, g, to, id), gjoin: (pid,id,y) => call('gjoin', pid, id, y), gstart: (pid,id) => call('gstart', pid, id), gmove: (pid,id,n,m) => call('gmove', pid, id, n, m), gstate: (pid,id,s) => call('gstate', pid, id, s), gleave: (pid,id) => call('gleave', pid, id), gsave: (pid,id) => call('gsave', pid, id),
   mystate: (pid,news,mail) => news == null ? call('mystate', pid) : call('mystate', pid, news, mail),
   nudge: (pid,to,k,t) => call('nudge', pid, to, k || '', t || ''),
   nudged: (pid,from,ts) => call('nudged', pid, from, ts),
@@ -1357,7 +1446,7 @@ const api = GAS ? {
 };
 
 /* ===== מצב ===== */
-let D = {players:[],questions:[],votes:[],comments:[],reactions:[],trivia:[],daily:[],dvotes:[],mrx:[],wishes:[],claims:[],skips:[],stars:[],helps:[],ideas:[],mini:[],mv:[],today:''};
+let D = {players:[],questions:[],votes:[],comments:[],reactions:[],trivia:[],daily:[],dvotes:[],mrx:[],wishes:[],claims:[],skips:[],stars:[],helps:[],ideas:[],games:[],mini:[],mv:[],today:''};
 let me = ls.get('mmh-me');
 let S = {view:'title', cur:null, sel:null, order:[], from:'play', fresh:false};
 let busy = false, hold = null, sayTimer = null;
@@ -1848,7 +1937,7 @@ function markSeen(){
 let FNEW = 0;   // החדשה האחרונה שכבר השמיעה פלוץ
 function paintMail(){
   const b = $('#mailBtn .mbadge'); if (!b || !me || !player(me) || !loaded || S.view === 'title') return;
-  const un = mailItems().filter(e => e.un), n = un.length, top = Math.max(0, ...un.map(e => e.ts)); if (FNEW && top > FNEW && Date.now() - top < 12e4 && push.st.fart && !document.hidden && !$('#show')) snd.play('fart'); FNEW = Math.max(FNEW, top, 1);
+  const un = mailItems().filter(e => e.un), n = un.length, top = Math.max(0, ...un.map(e => e.ts)); if (FNEW && top > FNEW && Date.now() - top < 12e4 && push.st.fart && !document.hidden && !GM && !$('#show')) snd.play('fart'); FNEW = Math.max(FNEW, top, 1);
   b.hidden = !n; b.textContent = n > 99 ? '99+' : n; $('#mailBtn').setAttribute('aria-label', n ? `חדשות, ${n} חדשות` : 'חדשות'); $('#mailBtn').classList.toggle('has', !!n);
 }
 /* הודעה נחשבת נקראה רק כשהיא הייתה מול העיניים. כל הודעה נשמרת לבד (rd['#מזהה']), וכשכל מה שישן יותר כבר נקרא מקדמים את seen ומנקים */
@@ -1963,9 +2052,722 @@ const BUL = `<svg viewBox="0 0 72 72" aria-hidden="true" stroke="#1b1130" stroke
 const GOOSE = `<svg viewBox="0 0 220 150" aria-hidden="true" stroke="#1b1130" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g class="gw far"><path d="M128 74C120 44 134 14 160 4c4 12 2 20-2 26 8-4 14-4 20-2-2 14-10 22-18 26 6 0 10 2 14 6-10 12-24 18-46 14z" fill="#d9dde8"/></g><path d="M176 92l26 6-6 5 8 6-30-4z" fill="#ff9d2e"/><path d="M196 66c10-2 16-6 20-10 0 10-2 16-6 20 2 2 2 6 0 8-10 14-32 24-58 24-32 0-54-12-64-28-10-14-26-22-48-20-10 0-16-8-14-18 2-8 10-13 20-12 34 2 52 16 70 24 26 10 56 18 80 12z" fill="#fff"/><path d="M28 36 4 30l4 11-6 9 26 2z" fill="#ff9d2e"/><path d="M8 41h16" fill="none" stroke-width="3"/><circle cx="38" cy="38" r="5" fill="#1b1130" stroke="none"/><circle cx="36.500" cy="36.500" r="1.600" fill="#fff" stroke="none"/><path d="M30 28l14 4" fill="none"/><g class="gw"><path d="M118 72C106 46 116 16 142 2c6 12 4 22 0 28 8-4 16-4 22-2-2 14-10 24-20 28 8 0 12 2 16 6-10 14-28 18-42 10z" fill="#fff"/></g><path d="M92 92c2 14-2 18 2 24 4 5 9 0 8-7-1-6 0-8 1-13M130 104c0 9-3 12 1 17 4 4 8 0 7-5-1-5 0-7 1-11" fill="#ffd45a" stroke-width="3"/></svg>`;
 const pingBtn = id => { const k = PST[id]?.k; return `<button class="pingb ${k || ''}" data-act="nudge" data-p="${esc(id)}" ${k ? 'disabled' : ''}>${k === 'sent' ? 'נשלח…' : k === 'got' ? 'הגיע ✓' : k === 'miss' ? 'לא הגיע' : '👋 פינג'}</button>` + (k ? '' : `<button class="pingb bul" data-act="nudge" data-k="b" data-p="${esc(id)}" aria-label="לשלוח פין">${BUL}פין</button><button class="pingb goz" data-act="nudge" data-k="s" data-p="${esc(id)}" aria-label="לשלוח שמאלץ אווז">${GOOSE}שמאלץ אווז</button><button class="pingb ndb" data-act="nudge" data-k="n" data-p="${esc(id)}" aria-label="לשלוח נוד"><span aria-hidden="true">💨</span>נוד</button><button class="pingb dcb" data-act="dcl" data-p="${esc(id)}" aria-label="למסור הצהרה"><span aria-hidden="true">📣</span>הצהרה</button>`); };
 const onlineList = () => D.players.slice().sort((a,b) => (ONL.has(b.id) || b.id === me) - (ONL.has(a.id) || a.id === me)).map(p => { const on = ONL.has(p.id) || p.id === me;
-  return `<li class="${on ? 'on' : ''}">${av(p,40)}<b>${nameOf(p)}</b>${on && p.id !== me ? `<span class="pgrp">${pingBtn(p.id)}</span>` : ''}<span class="st">${p.id === me ? 'זה אתה' : on ? '<em>מחובר</em>' : 'לא מחובר'}</span></li>`; }).join('');
+  return `<li class="${on ? 'on' : ''}">${av(p,40)}<b>${nameOf(p)}</b>${on && p.id !== me ? `<span class="pgrp">${gamesOn() ? `<button class="pingb gmb" data-act="gpick" data-p="${esc(p.id)}"><span aria-hidden="true">🎮</span>לשחק נגדו</button>` : ''}${pingBtn(p.id)}</span>` : ''}<span class="st">${p.id === me ? 'זה אתה' : on ? '<em>מחובר</em>' : 'לא מחובר'}</span></li>`; }).join('');
 function openOnline(){ snd.play('pop', 4); sheet(`<div class="sh-h"><h3 style="flex:1">מי מחובר?</h3>${X}</div><ul class="olist" id="olist">${onlineList()}</ul>`); ping(); }
 
+/* ===== משחקים עם חבר שמחובר =====
+   השרת מחזיק את המשחק ומחשב הכול. הטלפון שולח מהלך, מבקש ״מה חדש״ (השרת עונה ברגע שמשהו משתנה) ומנגן את מה שקרה.
+   GM.show = מה שעל המסך, GM.q = מצבים שמחכים לתורם אחרי האנימציה, GM.pend = המהלך שלי שבדרך */
+const GL = {
+  rps:{t:'אבן נייר ומספריים', e:'✊', s:'קרב ידיים בזירה. ראשון לשלוש', h:'שניכם בוחרים ביחד. ראשון לשלוש ניצחונות', c:'#ff5c9a'},
+  pen:{t:'פנדלים', e:'⚽', s:'הכדור הוא ראש של חבר', h:'חמש בעיטות לכל אחד. למעלה קשה לעצור, אבל לפעמים זה עף ליציע', c:'#22b573'},
+  pong:{t:'ביר פונג', e:'🍺', s:'מי ששותה יותר, רועד יותר', h:'שני כדורים בתור, מחליקים קדימה כדי לזרוק. כל כוס ששתית מסובבת לך את הראש', c:'#ff7a5c'},
+  darts:{t:'דארטס', e:'🎯', s:'שלושה חצים בתור. עד שמונה ביחד', h:'שלושה חצים בתור. מחליקים קדימה עם האצבע: מהר יותר, גבוה יותר', c:'#ffd23f', many:1},
+  sub:{t:'צוללות', e:'🚢', s:'מי שנפגע שומע פלוץ', h:'יורים בתורות לים של השני. פגעת? עוד תור', c:'#1fa9c9'},
+  four:{t:'ארבע בשורה', e:'🔴', s:'עם הפרצופים שלכם', h:'בתורות. ארבעה פרצופים בשורה, בטור או באלכסון', c:'#ff9a2e'},
+  who:{t:'נחש מי', e:'🕵️', s:'שאלות כן ולא, עד שעולים על מי הוא בחר', h:'בתורות: שאלת כן ולא, או ניחוש. ניחוש לא נכון מפסיד', c:'#5b86ff'},
+  hang:{t:'איש תלוי', e:'🎈', s:'על בלונים, מעל כרישים', h:'כל אחד כותב משפט. אחר כך בתורות: אות נכונה ממשיכה, טעות מפוצצת בלון', c:'#b77bff'},
+  fart:{t:'רולטת פלוץ', e:'💨', s:'שש כריות, אחת מפליצה. עד שמונה ביחד', h:'בתורות. אחת מהכריות מפליצה, ומי שיושב עליה מאבד לב', c:'#8fbf2a', many:1}
+};
+let GM = null; const INV = new Set();
+const gname = n => esc(player(n)?.name || n), gN = i => GM.v.ps[i], gn = i => gname(gN(i));
+const ghead = (n, cls = 'gh') => { const l = (typeof HEADS !== 'undefined' && HEADS[n]) || []; if (!l.length) return av(player(n) || {id:n, name:n}, 56); let k = 0; for (const c of (GM ? GM.id : '') + n) k = (k * 31 + c.charCodeAt(0)) >>> 0; return `<img class="${cls}" src="${l[k % l.length]}" alt="" draggable="false">`; };
+// פרצוף נקי ועגול (מהסרטון), לכדור, לדיסקיות ולמי שתלוי על הבלונים
+const GFACE = ['דני','רונלד','קוסטר','אסא','עידו','אלון','אסף','ארז'], gface = n => { const s = typeof HEADS !== 'undefined' && HEADS.poster?.[GFACE.indexOf(n)]; return s ? `<img class="gh" src="${s}" alt="" draggable="false">` : ghead(n); };
+const gopp = v => v.ps[1 - v.me];
+const gcan = () => !!GM && GM.show && GM.show.on && !GM.show.over && !GM.run && GM.pend === null && GM.show.act.includes(GM.show.me);
+
+/* ---------- בוחרים משחק ---------- */
+const recOf = (a, b, g) => { const l = (D.games || []).filter(x => x.ps.length === 2 && x.ps.includes(a) && x.ps.includes(b) && (!g || x.g === g)); return {n:l.length, a:l.filter(x => x.w[0] === a).length, b:l.filter(x => x.w[0] === b).length}; };
+function openGpick(p){
+  snd.play('pop', 5); load3().catch(() => {}); const nm = gname(p), r = recOf(me, p);
+  sheet(`<div class="sh-h"><h3 style="flex:1">לשחק נגד ${nm}</h3>${X}</div>${r.n ? `<p class="grec">המאזן שלכם: ${r.a === r.b ? `תיקו ${r.a}:${r.b}` : r.a > r.b ? `<bdi>${r.a}:${r.b}</bdi> לטובתך` : `<bdi>${r.b}:${r.a}</bdi> לטובת ${nm}`}</p>` : ''}
+    <div class="gpk">${Object.entries(GL).map(([k, x]) => `<button data-act="gask" data-g="${k}" data-p="${esc(p)}" style="--c:${x.c}"><i aria-hidden="true">${x.e}</i><span><b>${x.t}</b><small>${x.s}</small></span></button>`).join('')}</div>`);
+  SHB = () => openOnline();
+}
+let GSEL = new Set();
+function openGmany(p, g = 'fart'){
+  GSEL = new Set([p].filter(x => x)); const on = () => [...ONL].filter(x => x !== me && player(x));
+  sheet(`<div class="sh-h"><h3 style="flex:1">${GL[g].e} מי משחק?</h3>${X}</div><div class="gmy" id="gmy"></div><button class="btn" data-act="gmany" data-g="${g}" style="width:100%"><span>להזמין</span></button>`);
+  SHB = () => openGpick(p); paintGmany(on());
+}
+const paintGmany = l => { const el = $('#gmy'); if (el) morph(el, l.map(x => `<button data-act="gsel" data-p="${esc(x)}" aria-pressed="${GSEL.has(x)}">${av(player(x), 34)}<b>${gname(x)}</b><i aria-hidden="true">${GSEL.has(x) ? '✓' : ''}</i></button>`).join('')); };
+
+/* ---------- פותחים, מחכים, סוגרים ---------- */
+async function gInvite(g, to){
+  load3().catch(() => {});
+  if (GM && !GM.done) return; closeLayer(); const id = newId(), ps = [me, ...to];
+  gmOpen({id, g, ps, me:0, j:ps.map((p, i) => i ? 0 : 1), lf:ps.map(() => 0), in:[], on:0, over:0, n:0, sig:''}); const G = GM; snd.play('whoosh');
+  for (let i = 0; i < 4 && GM === G; i++) { try { gmIn(await api.gnew(me, g, to, id)); G.live = true; gmLoop(G); return; } catch(e) { if (LOGIC.some(x => msgOf(e).includes(x))) break; await wait(900); } }
+  if (GM === G) { gmClose(); snd.play('nope'); toast('ההזמנה לא יצאה, נסו שוב'); }
+}
+function gmOpen(v){
+  load3().catch(() => {}); setTimeout(() => { if (GM && GM.id === v.id) snd.prep(v.g); }, 350);
+  gmClose(); hidePing(); const x = GL[v.g]; GM = {id:v.id, g:v.g, v, show:null, q:[], run:false, pend:null, live:false, done:false, t0:Date.now(), flip:new Set(), lq:[]};
+  const el = document.createElement('div'); el.id = 'gm'; el.className = 'g-' + v.g; el.style.setProperty('--g', x.c); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', x.t);
+  el.innerHTML = `<div class="gmr" aria-hidden="true"></div><header class="gmh"><button class="x" data-act="gmx" aria-label="לצאת מהמשחק">×</button><h2>${x.t}</h2><button class="x gmu" data-act="gmus" aria-pressed="${snd.pref.music}" aria-label="מוזיקה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v12"/><circle cx="6.500" cy="18" r="2.700" fill="currentColor"/><circle cx="17.500" cy="15.500" r="2.700" fill="currentColor"/><path class="no" d="M3 3l18 18"/></svg></button></header><div id="gmvs"></div><div id="gmtn" aria-live="polite"></div><div id="gmst"></div><div id="gmsay" aria-live="polite"></div><div id="gmft"></div><div id="gmov" aria-live="polite"></div>`;
+  document.body.append(el); document.body.classList.add('ingm'); GM.show = v; gmPaint(); if (v.on && !v.over) gmStart(GM);
+}
+// מי שהצטרף למשחק שכבר התחיל (או חזר אליו): בונים את הזירה, פתיחה, ורק אז מתחילים לנגן מהלכים
+async function gmStart(G){ G.run = true; await gmScene(G); if (GM !== G) return; gmPaint(); if (!gsum(G.v)) await gmIntro(G, G.show); if (GM !== G) return; snd.game(G.g); G.run = false; gmRun(G); }
+function gmClose(){ if (GM) { GM.sc?.end(); snd.game(null); } const el = $('#gm'); if (el) el.remove(); document.body.classList.remove('ingm'); GM = null; ls.del('mmh-gm'); }
+function gmLeave(){ const G = GM; if (!G) return; if (!G.done) sure('gleave', [me, G.id]).catch(() => {}); gmClose(); snd.play('tap'); }
+// ״מה חדש״ בלולאה. השרת מחזיק את הבקשה עד שמשהו קורה, ולכן המהלך של השני מגיע כמעט מיד
+async function gmLoop(G){
+  let bad = 0;
+  while (GM === G && !G.done) {
+    if (document.hidden) { await wait(400); continue; }
+    try { const v = await api.gstate(me, G.id, G.v.sig || '-'); if (GM !== G) return; bad = 0; G.slow = false; ls.set('mmh-gm', {id:G.id, at:Date.now(), p:me}); gmIn(v); if (v.over) return; await wait(60); }
+    catch(e) { if (GM !== G) return; if (msgOf(e).includes('המשחק נגמר')) { gmGone(); return; } if (++bad > 2 && !G.slow) { G.slow = true; gmFoot(); } await wait(Math.min(2500, 500 * bad)); }
+  }
+}
+const gsum = v => v.sig ? v.sig.split('/')[0].split('.').reduce((a, x) => a + Number(x), 0) : -1;
+function gmIn(v){
+  const G = GM; if (!G || v.id !== G.id) return; if (gsum(v) < gsum(G.v) || v.sig === G.v.sig && v.over === G.v.over) return;   // תשובה ישנה שהתעכבה
+  const was = G.v; G.v = v; if (G.pend !== null && v.n > G.pn) G.pend = null;
+  v.lf.forEach((x, i) => { if (x && !was.lf[i] && i !== v.me && v.on && v.ps.length > 2 && !(v.over && v.in.length === 2)) gmBan(gmGoneTxt(v.ps[i])); });
+  G.q.push(v); gmRun(G);
+}
+async function gmRun(G){
+  if (G.run) return; G.run = true;
+  while (GM === G && G.q.length) { const nx = G.q.shift(), pv = G.show; if (nx.on && !pv.on) { vib(30); G.show = nx; gmPaint(); await gmScene(G); if (GM !== G) return; gmPaint(); if (!nx.over && !gsum(nx)) await gmIntro(G, nx); continue; }
+    if (nx.on) await gmScene(G); if (GM !== G) return;
+    if (nx.on && pv.on && GG[G.g].play) try { await GG[G.g].play(pv, nx, G); } catch(e){ console.warn(e); } if (GM !== G) return; G.fx = null; gmSay(''); G.show = nx; gmPaint(); }
+  G.run = false; if (GM !== G) return; gmPaint(); gmCue(G); if (G.show.over && !G.done) gmEnd(G);
+}
+async function gmMove(mv){
+  const G = GM; if (!gcan()) return; G.pend = mv; G.pn = G.v.n; gmPaint();
+  for (let i = 0; GM === G && !G.done; i++) {
+    try { const v = await api.gmove(me, G.id, G.pn, mv); if (GM === G) { if (v.n <= G.pn && !v.over) G.pend = null; gmIn(v); gmPaint(); } return; }
+    catch(e) { if (GM !== G) return; if (LOGIC.some(x => msgOf(e).includes(x))) { G.pend = null; gmPaint(); snd.play('nope'); return; } await wait(700 + i * 400); }
+  }
+}
+// הטלפון נטען מחדש באמצע? אם עברו פחות מ-40 שניות ממשיכים
+async function gmResume(){
+  const k = ls.get('mmh-gm'); if (!k || k.p !== me || GM) return; ls.del('mmh-gm'); if (Date.now() - k.at > 4e4) return;
+  try { const v = await api.gstate(me, k.id, ''); if (v.over || GM) return; gmOpen(v); GM.live = true; gmLoop(GM); } catch(e){}
+}
+
+/* ---------- הזמנה שהגיעה אליי ---------- */
+function gotInv(x){
+  if (INV.has(x.id) || !GL[x.g] || !player(x.p)) return;
+  if (GM && !GM.done) {
+    if (!GM.show.on && GM.v.me === 0 && GM.g === x.g && GM.v.ps.length === 2 && gopp(GM.v) === x.p) {   // הזמנו זה את זה באותו רגע: הראשון ברשימה מארח
+      if (NAMES.indexOf(me) < NAMES.indexOf(x.p)) return; INV.add(x.id); api.gleave(me, GM.id).catch(() => {}); gJoin(x.id); return; }
+    INV.add(x.id); api.gjoin(me, x.id, -1).catch(() => {}); return;
+  }
+  INV.add(x.id); x.at = Date.now(); showInv(x);
+}
+function showInv(x){
+  if (Date.now() - x.at > 6e4) return; if (!inGame() || trRunning() || busy || hold || pingShown || $('#show') || $('.ginv')) { setTimeout(showInv, 1200, x); return; }
+  const el = document.createElement('div'), g = GL[x.g]; el.className = 'pingpop ginv'; el.setAttribute('role', 'alert'); el.dataset.id = x.id; el.style.setProperty('--c', g.c);
+  el.innerHTML = `<div class="pfig">${hd(x.p, 'ph') || av(player(x.p), 64)}<em aria-hidden="true">${g.e}</em></div><div class="ptx"><b>${gname(x.p)}</b><span>מזמין אותך ל${g.t}${x.k > 1 ? ` עם עוד ${x.k - 1}` : ''}</span><div class="giv"><button class="btn" data-act="gyes" data-id="${esc(x.id)}"><span>יאללה</span></button><button class="btn ghost" data-act="gno" data-id="${esc(x.id)}"><span>לא עכשיו</span></button></div></div>`;
+  document.body.append(el); vib([50,60,50,60,160]); snd.play('horn'); setTimeout(() => el.remove(), Math.max(4000, 6e4 - (Date.now() - x.at)));
+}
+async function gJoin(id){
+  document.querySelectorAll('.ginv').forEach(e => e.remove()); snd.unlock(); snd.play('yay');
+  for (let i = 0; i < 3; i++) try { const v = await api.gjoin(me, id, 1); closeLayer(); gmOpen(v); GM.live = true; if (v.over) { GM.v = {...v, sig:''}; gmIn(v); } else gmLoop(GM); return; } catch(e) { if (msgOf(e).includes('המשחק נגמר')) break; await wait(700); }
+  snd.play('nope'); toast('ההזמנה כבר לא בתוקף');
+}
+
+/* ---------- ציור ---------- */
+function gmPaint(){
+  const G = GM; if (!G || !$('#gm')) return; const v = G.show, R = GG[G.g];
+  $('#gm').classList.toggle('mine', gcan());
+  if (!v.on) { morph($('#gmvs'), ''); morph($('#gmst'), gmLobby(v)); morph($('#gmft'), ''); return; }
+  morph($('#gmvs'), R.vs ? R.vs(v) : gmVS(v)); morph($('#gmtn'), gmTurn(v, G)); morph($('#gmst'), R.html ? R.html(v, G) : ''); gmFoot(); $('#gm').classList.add('on');
+  if (SC[G.g] && !G.sc && !G.scp) gmScene(G); if (G.sc) G.sc.set(v, G);
+}
+/* הזירה נבנית כשהמשחק מתחיל. עד שהספרייה נטענת רואים ״בונים את הזירה״ */
+function gmScene(G){
+  if (!SC[G.g] || G.sc) return Promise.resolve(); return G.scp ||= (async () => {
+    const el = $('#gm'), ld = document.createElement('p'); ld.className = 'gld'; ld.textContent = 'בונים את הזירה…'; el.append(ld);
+    try { await load3(); if (document.fonts?.load) await Promise.race([Promise.all([document.fonts.load('900 60px Rubik', 'אבג'), document.fonts.load('900 60px Rubik', '123')]), wait(1500)]).catch(() => {}); await wait(30); if (GM !== G) return; G.sc = G3.make(G, el, SC[G.g]); el.classList.add('d3'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
+    catch(e) { console.warn(e); if (GM === G) { gmCard('left', `<h3>הגרפיקה לא נטענה</h3><p>כנראה החיבור חלש. אפשר לנסות שוב.</p><div class="gbt"><button class="btn" data-act="gm3"><span>לנסות שוב</span></button><button class="btn ghost" data-act="gmbye"><span>לצאת</span></button></div>`); G.scp = null; await new Promise(r => { G.re3 = r; }); return gmScene(G); } }
+    finally { ld.remove(); }
+  })();
+}
+// כתובת גדולה מעל הזירה: גוווול, פגיעה, שלוש־שתיים־אחת
+function gmSay(t, c = ''){ const el = $('#gmsay'); if (!el) return; el.innerHTML = t ? `<p class="${c}">${esc(t)}</p>` : ''; }
+const gOrder = v => { const f = v.v.first ?? v.in[0], k = Math.max(0, v.in.indexOf(f)); return v.in.slice(k).concat(v.in.slice(0, k)); };
+const gSim = v => v.g === 'rps' || v.g === 'pen' || v.g === 'who' && v.v.ph === 'pick' || v.g === 'sub' && !v.v.ready.every(Boolean) || v.g === 'hang' && !v.v.me;
+const gKind = v => { const m = v.act.includes(v.me); return gSim(v) ? m ? 'both' : 'done' : m ? 'me' : 'him'; };
+// הפס שאומר תור מי. ירוק = אתה, אפור עם הפרצוף שלו = הוא
+function gmTurn(v, G){
+  if (!v.on || v.over) return ''; const R = GG[G.g], k = gKind(v), pend = G.pend !== null, a = v.act.find(i => i !== v.me) ?? (v.in.length === 2 ? 1 - v.me : v.act[0]), nm = gname(v.ps[a]), away = v.aw?.[a] ? `${nm} נעלם לרגע, מחכים לו` : '', dots = '<i class="gdots"><u></u><u></u><u></u></i>', f = i => ghead(v.ps[i], 'gh');
+  const b = (c, i, t, s, d) => `<div class="gtn ${c}" style="--c:${COL[v.ps[i]] || '#fff'}">${f(i)}<div><b>${t}</b><small>${s}</small></div>${d ? dots : ''}</div>`;
+  if (k === 'both' && !pend) return b('me' + (G.run ? ' off' : ''), v.me, R.head ? R.head(v) : 'שניכם בוחרים עכשיו', R.todo(v)); if (k === 'both' || k === 'done') return b('him', a, `מחכים ל${nm}`, away || 'אתה כבר בחרת', true);
+  if (k === 'me') return b('me' + (pend || G.run ? ' off' : ''), v.me, 'התור שלך', R.todo(v)); return b('him', a, `התור של ${nm}`, away || (R.his ? R.his(v) : 'אתה מחכה'), true);
+}
+// ״תורך!״ שנכנס לכל המסך כשהתור עובר אליי
+function gmCue(G){ const v = G.show, k = v.on && !v.over ? gKind(v) : ''; if (k === G.kind) return; const was = G.kind; G.kind = k; if (k !== 'me' || !was) return; const el = document.createElement('div'); el.className = 'gcu'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = `${ghead(v.ps[v.me])}<b>תורך!</b>`; $('#gm').append(el); snd.play('ding'); vib([25,40,25]); setTimeout(() => el.remove(), 1150); }
+// פתיחה: מי נגד מי, מה עושים, ומי מתחיל
+async function gmIntro(G, v){
+  snd.game(G.g);
+  const x = GL[G.g], el = document.createElement('div'), sim = v.g === 'rps' || v.g === 'pen', o = gOrder(v), two = v.in.length === 2; el.className = 'gin'; el.style.setProperty('--g', x.c);
+  const nm = i => i === v.me ? 'אתה' : gname(v.ps[i]), first = v.v.first; el.innerHTML = two ? `<div class="gi2"><div style="--c:${COL[v.ps[v.me]]}">${ghead(v.ps[v.me])}<b>אתה</b></div><em>נגד</em><div style="--c:${COL[v.ps[1 - v.me]]}">${ghead(v.ps[1 - v.me])}<b>${nm(1 - v.me)}</b></div></div>` : `<ol class="gio">${o.map(i => `<li style="--c:${COL[v.ps[i]]}">${ghead(v.ps[i])}<b>${nm(i)}</b></li>`).join('')}</ol>`;
+  el.innerHTML += `<h3>${x.t}</h3><p>${x.h}</p><strong>${sim ? 'משחקים ביחד, בלי תורות' : first === v.me ? 'אתה מתחיל!' : `${nm(first)} מתחיל`}</strong>`; $('#gm').append(el); snd.play('whoosh'); setTimeout(() => { if (GM === G) snd.play('slam'); }, 330);
+  await Promise.race([wait(two ? 3000 : 3600), new Promise(r => el.addEventListener('pointerup', r, {once:true}))]); el.classList.add('bye'); await wait(260); el.remove();
+}
+function gmFoot(){ const G = GM; if (!G || !G.show.on) return; morph($('#gmft'), (G.slow && !G.done ? '<p class="gms slow">החיבור חלש, מנסה שוב…</p>' : '') + (G.done || G.show.over || !GG[G.g].foot ? '' : GG[G.g].foot(G.show, G) || '')); }
+const gmS = t => `<p class="gms">${t}</p>`, gmWait = v => gmS(`${v.aw?.[1 - v.me] ? `${gname(gopp(v))} נעלם לרגע, מחכים לו` : `מחכים ל${gname(gopp(v))}`}<i class="gdots"><u></u><u></u><u></u></i>`);
+function gmVS(v, mid = '', sub = ['','']){
+  const side = i => `<div class="gp ${!v.over && v.act.includes(i) && !(i === v.me && GM.pend !== null) ? 'on' : ''}" style="--c:${COL[v.ps[i]] || '#fff'}">${ghead(v.ps[i])}<b>${i === v.me ? 'אתה' : gname(v.ps[i])}</b>${sub[i] ? `<small>${sub[i]}</small>` : ''}</div>`;
+  return `<div class="gvs">${side(v.me)}<div class="gsc">${mid || '<em>נגד</em>'}</div>${side(1 - v.me)}</div>`;
+}
+const gsc = v => `<b>${v.v.sc[v.me]}</b><i>:</i><b>${v.v.sc[1 - v.me]}</b>`;
+function gmLobby(v){
+  const host = v.me === 0, two = v.ps.length === 2 && !GL[v.g].many, say = j => j === 1 ? 'בפנים ✓' : j === -1 ? 'לא רוצה' : j === -2 ? 'באמצע משחק אחר' : 'מחכים…';
+  if (two) { const o = gopp(v), j = v.j[1]; return `<div class="glb"><div class="gbig ${j < 0 ? 'no' : ''}">${ghead(o)}</div><h3>${host ? j === -1 ? `${gname(o)} לא רוצה לשחק איתך` : j === -2 ? `${gname(o)} באמצע משחק אחר` : `מחכים ל${gname(o)}` : 'רגע, מתחילים…'}</h3>${j < 0 ? '' : '<i class="gdots"><u></u><u></u><u></u></i>'}${host ? `<button class="btn ghost" data-act="gmx"><span>${j < 0 ? 'טוב נו' : 'לבטל'}</span></button>` : ''}</div>`; }
+  const n = v.j.filter((x, i) => x === 1 && !v.lf[i]).length;
+  return `<div class="glb"><h3>${host ? 'מי בא?' : `מחכים ש${gname(v.ps[0])} יתחיל`}</h3><ul class="gll">${v.ps.map((p, i) => `<li class="${v.j[i] === 1 && !v.lf[i] ? 'in' : v.j[i] < 0 || v.lf[i] ? 'no' : ''}">${ghead(p)}<b>${i === v.me ? 'אתה' : gname(p)}</b><small>${v.lf[i] ? 'יצא' : i ? say(v.j[i]) : 'המארח'}</small></li>`).join('')}</ul>${host ? `<button class="btn" data-act="gmgo" ${n < 2 ? 'disabled' : ''}><span>${n < 2 ? 'צריך לפחות שניים' : `מתחילים (${n})`}</span></button>` : '<i class="gdots"><u></u><u></u><u></u></i>'}</div>`;
+}
+const gmGoneTxt = n => `${player(n)?.name || n} עזב את המשחק, כנראה הוא שם עליך זין`;
+function gmBan(t){ document.querySelectorAll('.gban').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'gban'; el.setAttribute('role', 'alert'); el.innerHTML = `<i aria-hidden="true">✕</i><b>${esc(t)}</b>`; ($('#gm') || document.body).append(el); snd.play('buzz'); vib([40,40,120]); setTimeout(() => el.remove(), 5200); }
+const gmCard = (cls, html) => { const el = $('#gmov'); if (el) el.innerHTML = `<div class="gov ${cls}"><div class="card gcd">${html}</div></div>`; };
+const gmBtn = (again, t = 'סיימנו') => `<div class="gbt">${again ? '<button class="btn" data-act="gmagain"><span>עוד אחד</span></button>' : ''}<button class="btn ${again ? 'ghost' : ''}" data-act="gmdone"><span>${t}</span></button></div>`;
+function gmGone(){ if (!GM) return; GM.done = true; gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>המשחק הזה כבר נגמר</h3>${gmBtn(false, 'סגור')}`); }
+async function gmEnd(G){
+  const v = G.show; G.done = true; ls.del('mmh-gm'); gmFoot(); const quit = v.ps.map((p, i) => i).filter(i => v.lf[i] && i !== v.me);
+  if (v.lf[v.me]) { snd.play('sad'); return gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>יצאת ליותר מדי זמן</h3><p>המשחק נסגר, והשני חושב ששמת עליו זין.</p>${gmBtn(false, 'סגור')}`); }
+  if (!v.on) { snd.play('nope'); return gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>${gname(v.ps[0])} ביטל את ההזמנה</h3>${gmBtn(false, 'סגור')}`); }
+  if (quit.length && (v.in.length === 2 || !v.win || !v.win.length)) { snd.play('buzz'); vib([60,50,160]); return gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>${esc(gmGoneTxt(v.ps[quit[quit.length - 1]]))}</h3>${gmBtn(false, 'לצאת')}`); }
+  await wait(500); if (GM !== G) return;
+  const w = v.win || [], won = w.includes(v.me), two = v.in.length === 2, h = !w.length ? 'תיקו!' : w.length > 1 ? `${w.map(i => i === v.me ? 'אתה' : gn(i)).join(' ו')} ניצחתם ביחד!`.replace(/^((?!אתה).)*$/, t => t.replace('ניצחתם', 'ניצחו')) : won ? 'ניצחת!' : two ? 'הפסדת' : `${gn(w[0])} ניצח!`;
+  if (!D.games.some(x => x.id === v.id)) D.games.push({id:v.id, g:v.g, ps:v.in.map(i => v.ps[i]), w:w.map(i => v.ps[i]), ts:Date.now(), _tmp:true});
+  const r = two ? recOf(me, gopp(v)) : null, o = two ? gname(gopp(v)) : '';
+  gmCard(won ? 'win' : w.length ? 'lose' : 'draw', `<div class="gwn">${(w.length ? w : v.in.slice(0, 2)).map(i => `<span>${w.length ? '<i class="gcr" aria-hidden="true">👑</i>' : ''}${ghead(v.ps[i])}</span>`).join('')}</div><h3>${h}</h3>${GG[G.g].tell ? GG[G.g].tell(v) : ''}${r ? `<p class="grec">המאזן שלכם: ${r.a === r.b ? `תיקו <bdi>${r.a}:${r.b}</bdi>` : r.a > r.b ? `<bdi>${r.a}:${r.b}</bdi> לטובתך` : `<bdi>${r.b}:${r.a}</bdi> לטובת ${o}`}</p>` : ''}${gmBtn(two || v.me === 0)}`);
+  if (won) { snd.play('fanfare'); confetti(); setTimeout(confetti, 700); vib([40,60,40,60,120]); } else snd.play(w.length ? 'sad' : 'boing');
+  sure('gsave', [me, v.id]).then(r => { if (r && r.games) D.games = r.games.concat(D.games.filter(x => x._tmp && !r.games.some(y => y.id === x.id))); }).catch(() => {});
+}
+
+/* ---------- המשחקים עצמם: מה כתוב, מה לוחצים, ומה מנגנים בזירה ---------- */
+const RPSE = {r:'✊', p:'✋', s:'✌️'}, RPSN = {r:'אבן', p:'נייר', s:'מספריים'}, RPSW = {rs:'אבן שוברת מספריים', pr:'נייר עוטף אבן', sp:'מספריים גוזרים נייר'};
+const HMAX = 7, ABC = ['אבגדהוזח','טיכלמנס','עפצקרשת'], SN = 6, SHIPS = [3,2,2];
+const gship = () => { for (;;) { const all = new Set(), o = []; for (const n of SHIPS) { const d = Math.random() < .5 ? 1 : SN, s = Math.floor(Math.random() * SN * SN), l = Array.from({length:n}, (_, k) => s + k * d); if (l.some(x => x >= SN * SN || all.has(x)) || d === 1 && Math.floor(s / SN) !== Math.floor(l[n - 1] / SN)) break; l.forEach(x => all.add(x)); o.push(l); } if (o.length === SHIPS.length) return o; } };
+const gPips = (n, on, c) => `<span class="gpp">${Array.from({length:n}, (_, i) => `<u class="${i < on ? 'y' : ''}" style="--p:${c}"></u>`).join('')}</span>`;
+// שורת השחקנים כשיש יותר משניים: לפי סדר התורות, מימין לשמאל
+const gRow = (v, cur, sub, out) => { const o = gOrder(v), al = o.filter(i => !out(i)), nx = cur >= 0 && al.length > 2 ? al[(al.indexOf(cur) + 1) % al.length] : -1; return `<div class="gfp n${o.length}">${o.map(i => `<div class="gp ${!v.over && cur === i ? 'on' : ''} ${out(i) ? 'out' : ''}" style="--c:${COL[v.ps[i]]}">${nx === i ? '<em>הבא</em>' : ''}${ghead(v.ps[i])}<b>${i === v.me ? 'אתה' : gname(v.ps[i])}</b><small>${sub(i)}</small></div>`).join('')}</div>`; };
+// מד הכוח בצד, והאצבע שמראה איך זורקים (עד הזריקה הראשונה)
+const gSwipe = (z, mid) => { const c = gcan(); return `<div class="gpw ${GM.show.act.includes(GM.show.me) ? '' : 'hid'}" aria-hidden="true"><b>חזק</b><div><s style="bottom:${z[0]}%;height:${z[1] - z[0]}%"></s>${mid ? '<u></u>' : ''}<i class="${GM.pw ? 'on' : ''}" style="bottom:${(GM.pw ?? .5) * 100}%"></i></div><b>חלש</b></div>${c && !ls.get('mmh-sw') ? '<div class="ghd" aria-hidden="true">👆</div>' : ''}`; };
+const GG = {
+  rps:{
+    vs: v => gmVS(v, gsc(v)), todo: () => 'תבחר למטה',
+    foot: (v, G) => v.act.includes(v.me) ? `<div class="grb ${gcan() ? '' : 'wait'}">${['r','p','s'].map(k => `<button data-act="gm" data-m='"${k}"' class="${G.pend === k ? 'on' : ''}" ${gcan() ? '' : 'disabled'}><span aria-hidden="true">${RPSE[k]}</span>${RPSN[k]}</button>`).join('')}</div>` : '',
+    async play(pv, nx, G){ for (let k = pv.v.rd.length; k < nx.v.rd.length; k++) { const r = nx.v.rd[k], w = r[2] < 0 ? -1 : r[2] === nx.me ? 0 : 1, p = G.sc.round(r[nx.me], r[1 - nx.me], w, gmSay); await wait(motion ? 2600 : 1900); if (GM !== G) return; if (r[2] >= 0) { G.show = {...G.show, v:{...G.show.v, sc:G.show.v.sc.map((x, i) => x + (i === r[2] ? 1 : 0))}}; morph($('#gmvs'), GG.rps.vs(G.show)); } await p; if (GM !== G) return; } }
+  },
+  pen:{
+    vs: v => gmVS(v, gsc(v), [0, 1].map(i => { const l = v.v.rd.filter(r => r[0] === i); return `<span class="gpd">${Array.from({length:Math.max(5, l.length + (v.v.k === i && l.length >= 5 && !v.over ? 1 : 0))}, (_, q) => `<u class="${l[q] ? l[q][3] ? 'y' : 'n' : ''}"></u>`).join('')}</span>`; })),
+    head: v => v.v.k === v.me ? 'אתה בועט' : 'אתה בשער', todo: v => v.v.k === v.me ? 'לוחצים על מטרה' : 'לוחצים לאן לקפוץ',
+    async play(pv, nx, G){ for (let r = pv.v.rd.length; r < nx.v.rd.length; r++) { await G.sc.shot(nx, r, gmSay); if (GM !== G) return; const [k, , , goal] = nx.v.rd[r]; G.show = {...G.show, v:{...G.show.v, rd:nx.v.rd.slice(0, r + 1), sc:G.show.v.sc.map((x, i) => x + (i === k ? goal : 0))}}; morph($('#gmvs'), GG.pen.vs(G.show)); if (r + 1 < nx.v.rd.length) { G.show.v.k = nx.v.rd[r + 1][0]; morph($('#gmtn'), gmTurn(G.show, G)); } } }
+  },
+  four:{
+    todo: () => 'גוררים לטור ומשחררים', his: () => 'חושב איפה להפיל',
+    async play(pv, nx, G){ if (nx.v.t <= pv.v.t) return; const i = nx.v.last; if (nx.v.b[i] === nx.me && G.anim) await G.anim; else await G.sc.drop(nx.v.b[i], i); G.anim = null; if (GM !== G) return; nx.v.b.forEach((p, k) => { if (p >= 0) G.sc.drop(p, k); }); if (nx.v.line) await G.sc.win_(nx.v.line); }
+  },
+  who:{
+    todo: v => v.v.ph === 'pick' ? 'בחר מישהו בסוד' : v.v.ph === 'ans' ? 'תענה לו על השאלה' : 'שאל שאלת כן ולא, או נחש', his: v => v.v.ph === 'ans' ? 'חושב מה לענות לך' : 'חושב על שאלה',
+    html(v, G){
+      const w = v.v, pick = w.ph === 'pick', gs = G.gs && gcan() && w.ph === 'ask', done = pick && (w.mine >= 0 || G.pend !== null), sel = pick ? (G.pend !== null ? G.pend : w.mine) : -1;
+      const log = w.log.slice(innerHeight < 620 ? -1 : innerHeight < 760 ? -2 : -3).map(x => { const m = x.p === v.me, nm = m ? 'אתה' : gname(v.ps[x.p]); return x.q !== undefined ? `<li class="${m ? 'me' : ''}"><span><b>${nm}</b>${esc(x.q)}</span>${x.a < 0 ? '' : `<em class="${x.a ? 'y' : 'n'}">${x.a ? 'כן' : 'לא'}</em>`}</li>` : `<li class="${m ? 'me' : ''}"><span><b>${nm}</b>זה ${gname(NAMES[x.g])}!</span><em class="${x.ok ? 'y' : 'n'}">${x.ok ? 'נכון' : 'טעות'}</em></li>`; }).join('');
+      return `<div class="gcork">${gs ? '<p class="gaim">על מי אתה חושב?</p>' : ''}<svg class="gstr" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M12 8L38 34L63 8L88 34M12 34L38 8M63 34L88 8" /></svg><div class="gwb">${NAMES.map((n, i) => { const off = !pick && G.flip.has(i); return `<button style="--i:${i}" class="${off ? 'off' : ''} ${sel === i ? 'on' : ''} ${gs ? 'aim' : ''}" data-act="${pick ? 'gm' : gs ? 'gwg' : 'gwf'}" ${pick ? `data-m="${i}"` : `data-i="${i}"`} ${pick && done ? 'disabled' : ''} aria-pressed="${off}"><span class="gwi"><span class="gwf"><i class="gpn"></i>${ghead(n)}<b>${gname(n)}</b></span><span class="gwk" aria-hidden="true"><i class="gpn"></i><u>לא<br>הוא</u></span></span></button>`; }).join('')}</div></div>
+        ${pick ? '' : `<div class="gsec">${ghead(NAMES[w.mine])}<span>הסוד שלך<b>${gname(NAMES[w.mine])}</b></span></div>${log ? `<ul class="glg">${log}</ul>` : '<p class="ghint">לחיצה על תמונה הופכת אותה. רק אתה רואה את הלוח שלך.</p>'}`}`;
+    },
+    foot(v, G){
+      const w = v.v; if (w.ph === 'pick' || !gcan()) return '';
+      if (w.ph === 'ans') return `<div class="gan"><p>${esc(w.log[w.log.length - 1].q)}</p><div><button class="btn y" data-act="gm" data-m='{"a":1}'><span>כן</span></button><button class="btn n" data-act="gm" data-m='{"a":0}'><span>לא</span></button></div></div>`;
+      return G.gs ? `<div class="gbt"><button class="btn ghost" data-act="gwx"><span>רגע, עוד שאלה</span></button></div>` : `<div class="gqk">${(G.qk ||= shuffle(GWQ).slice(0, 3)).map(q => `<button data-act="gwk" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div><div class="cin"><textarea id="gq" rows="1" maxlength="100" placeholder="שאלת כן ולא" enterkeyhint="send"></textarea><button class="send" data-act="gwq" aria-label="לשאול">${SENDI}</button></div><button class="ggs" data-act="gwn">יודע מי זה. לנחש!</button>`;
+    },
+    async play(pv, nx, G){ const a = pv.v.log, b = nx.v.log; G.gs = false; if (nx.v.ph === 'ask' && pv.v.ph !== 'ask') G.qk = null; const l = b[b.length - 1]; if (!l) return; const old = a[b.length - 1], nm = l.p === nx.me ? gname(gopp(nx)) : 'אתה';
+      if (l.q !== undefined && l.a >= 0 && (!old || old.a < 0)) { G.show = {...nx, act:[]}; gmPaint(); snd.play(l.a ? 'ding' : 'boing'); if (l.p === nx.me) { gmSay(l.a ? 'כן!' : 'לא!', l.a ? 'good' : 'bad'); await wait(950); } } else if (l.q !== undefined && !old && l.p !== nx.me) { snd.play('pop', 5); vib(25); }
+      else if (l.g !== undefined && !old) { G.show = {...nx, act:[], over:0}; gmPaint(); gmSay(`זה ${player(NAMES[l.g])?.name || NAMES[l.g]}…`, 'mid'); snd.play('roll', 1); await wait(1300); gmSay(l.ok ? 'בול!' : 'ממש לא', l.ok === (l.p === nx.me ? 1 : 0) ? 'good' : 'bad'); snd.play(l.ok ? 'tada' : 'buzz'); await wait(1000); } },
+    tell: v => `<p>${v.v.his >= 0 ? `${gname(gopp(v))} בחר את ${gname(NAMES[v.v.his])}` : ''}</p>`
+  },
+  sub:{
+    vs: v => gmVS(v, '<em>נגד</em>', v.v.mine && v.v.ready.every(Boolean) ? (() => { const l = [SHIPS.length - v.v.lost.length, SHIPS.length - v.v.sunk.length], f = n => `<span class="gfs">${[0,1,2].map(i => `<svg class="${i < n ? '' : 'x'}" viewBox="0 0 34 20" aria-hidden="true"><path d="M3 13q0-5 6-5h4V4h6v4h5q7 0 8 5t-8 5H9q-6 0-6-5zM17 4V1h4"/></svg>`).join('')}</span>`; return v.me ? [f(l[1]), f(l[0])] : [f(l[0]), f(l[1])]; })() : ['', '']),
+    head: () => 'מסדרים את הצי', todo: v => v.v.mine ? 'זה הים שלו. בוחרים משבצת ויורים' : 'גוררים כדי להזיז, לוחצים כדי לסובב', his: () => 'זה הים שלך. הוא מכוון אליך',
+    foot: (v, G) => !v.v.mine && v.act.includes(v.me) ? `<div class="gbt"><button class="btn ghost" data-act="gshuf" ${gcan() ? '' : 'disabled'}><span>לערבב</span></button><button class="btn" data-act="gfleet" ${gcan() ? '' : 'disabled'}><span>מוכן לקרב</span></button></div>` : '',
+    async play(pv, nx, G){ for (let k = pv.v.n; k < nx.v.n; k++) { const [p, c, hit, sank] = nx.v.log[k]; G.show = {...G.show, act:[p]}; morph($('#gmtn'), gmTurn(G.show, G)); morph($('#gmvs'), GG.sub.vs(G.show)); await G.sc.fire(p, c, hit, sank, nx, gmSay); if (GM !== G) return; } G.show = {...nx, over:0}; morph($('#gmvs'), GG.sub.vs(nx)); if (nx.over) { G.run = false; G.sc.set(nx, G); G.run = true; await wait(2200); } }
+  },
+  hang:{
+    vs: v => gmVS(v, '', [0, 1].map(i => { const s = i === v.me ? v.v.me : v.v.his; return s ? gPips(HMAX, HMAX - s.miss, '#ffd23f') : v.v.wrote[i] ? 'מוכן' : 'כותב…'; })),
+    head: () => 'שניכם כותבים עכשיו', todo: v => v.v.me ? 'בחר אות. נכונה? ממשיכים' : `כתוב משפט ש${gname(gopp(v))} ינחש`, his: () => 'הוא מנחש אות מהמשפט שלך',
+    html(v, G){
+      const w = v.v, o = gname(gopp(v)), cur = v.act[0]; if (!w.me) return `<div class="gh2">${w.mine || G.pend !== null ? `<p class="gph"><small>המשפט שלך</small>${esc(w.mine || G.pend)}</p>` : '<p class="ghint">עד 32 תווים. שיר, קללה, משהו שרק אתם מבינים.</p>'}</div>`;
+      const mk = (m, full) => `<div class="gmk">${m.split(' ').map((x, a, l) => { const st = l.slice(0, a).join(' ').length + (a ? 1 : 0); return `<span>${[...x].map((c, k) => c === '_' ? `<i class="${full ? 'pk' : ''}">${full ? esc(full[st + k] || '') : ''}</i>` : /[א-ת]/.test(c) ? `<i class="f">${c}</i>` : `<u>${esc(c)}</u>`).join('')}</span>`; }).join('')}</div>`;
+      return `<div class="gh2"><div class="ghr ${!v.over && cur === v.me ? 'on' : ''}"><small>אתה מפצח את ${o}</small>${mk(w.me.mask, w.tell)}</div><div class="ghr sm ${!v.over && cur !== v.me ? 'on' : ''}"><small>${o} מפצח אותך</small>${mk(w.his.mask, w.mine)}</div></div>`;
+    },
+    foot(v, G){
+      const w = v.v; if (!w.me) return w.mine || G.pend !== null ? '' : `<div class="cin"><textarea id="gq" rows="1" maxlength="32" placeholder="המשפט שלך" enterkeyhint="send"></textarea><button class="send" data-act="ghs" aria-label="לשלוח">${SENDI}</button></div>`;
+      const c1 = gcan(); return `<div class="gkb ${v.act.includes(v.me) ? '' : 'wait'}">${ABC.map(r => `<div>${[...r].map(c => { const u = w.me.used.includes(c); return `<button data-act="ghl" data-c="${c}" class="${u ? w.me.ok.includes(c) ? 'y' : 'n' : G.pend === c ? 'q' : ''}" ${u || !c1 ? 'disabled' : ''}>${c}</button>`; }).join('')}</div>`).join('')}</div>`;
+    },
+    async play(pv, nx, G){
+      if (!nx.v.me) return; if (!pv.v.me) { G.show = {...nx, act:nx.v.log.length ? [nx.v.log[0][0]] : nx.act}; gmPaint(); }
+      for (let k = pv.v.me ? pv.v.log.length : 0; k < nx.v.log.length; k++) { const [p, c, ok, miss] = nx.v.log[k], mine = p === nx.me, end = nx.over && k === nx.v.log.length - 1; if (k === nx.v.log.length - 1) { G.show = {...nx, act:[p], over:0}; morph($('#gmst'), GG.hang.html(G.show, G)); morph($('#gmvs'), GG.hang.vs(G.show)); } morph($('#gmtn'), gmTurn({...nx, act:[p], over:0}, G)); gmSay(`${mine ? '' : gname(nx.ps[p]) + ': '}${c} ${ok ? '✓' : '✕'}`, ok === (mine ? 1 : 0) ? 'good' : 'bad'); await G.sc.hit(p, ok, {miss}, gmSay); if (GM !== G) return; if (!end) await wait(mine ? 60 : 350); }
+      if (nx.over) { const l = nx.v.log[nx.v.log.length - 1], fell = !l[2]; if (fell) { gmSay(l[0] === nx.me ? 'נפלת לכריש' : `${gname(nx.ps[l[0]])} נפל לכריש`, l[0] === nx.me ? 'bad' : 'good'); await G.sc.fall(l[0]); } else { gmSay(l[0] === nx.me ? 'פיצחת!' : 'הוא פיצח אותך', l[0] === nx.me ? 'good' : 'bad'); await G.sc.win(l[0]); } }
+    },
+    tell: v => `<p>המשפט שלו: ״${esc(v.v.tell)}״<br>המשפט שלך: ״${esc(v.v.mine)}״</p>`
+  },
+  fart:{
+    vs(v){ const f = GM.fx, life = f ? f.life : v.v.life; return gRow(v, v.over ? -1 : f ? f.p : v.v.cur, i => life[i] > 0 && !v.lf[i] ? '❤️'.repeat(life[i]) : '💨', i => life[i] <= 0 || v.lf[i]); },
+    todo: () => 'בוחרים כרית. אחת מהן מפליצה', his: v => v.v.life[v.me] > 0 ? 'הוא בוחר כרית' : 'אתה בחוץ. תיהנה מהריח',
+    async play(pv, nx, G){ let life = {...pv.v.life}; for (const [p, b, boom] of nx.v.log.slice(pv.v.log.length)) { G.fx = {p, life}; G.show = {...G.show, act:[p]}; morph($('#gmvs'), GG.fart.vs(G.show)); morph($('#gmtn'), gmTurn(G.show, G)); const l = life[p] - (boom ? 1 : 0), q = G.sc.press(p, b, boom, l, nx, gmSay); if (boom) { await wait(1500); life = {...life, [p]:l}; if (GM !== G) return; G.fx = {p, life}; morph($('#gmvs'), GG.fart.vs(G.show)); } await q; if (GM !== G) return; } }
+  },
+  darts:{
+    vs(v){ const f = GM.fx; return gRow(v, v.over ? -1 : f ? f.p : v.v.cur, i => String((f ? f.sc : v.v.sc)[i] || 0), i => v.lf[i]); },
+    todo: v => `סיבוב ${v.v.round + 1} מ־${v.v.rounds}, נשארו ${v.v.left === 1 ? 'חץ אחד' : v.v.left + ' חצים'}`, his: v => `סיבוב ${v.v.round + 1} מ־${v.v.rounds}`,
+    html: () => gSwipe([26, 74], true), foot: (v, G) => gcan() ? gmS('מחליקים קדימה עם האצבע') : '',
+    async play(pv, nx, G){ for (let k = pv.v.log.length; k < nx.v.log.length; k++) { const [p, , , pts] = nx.v.log[k], sc = {}; nx.in.forEach(i => { sc[i] = 0; }); nx.v.log.slice(0, k).forEach(q => { sc[q[0]] += q[3]; }); G.fx = {p, sc}; G.show = {...G.show, act:[p]}; morph($('#gmvs'), GG.darts.vs(G.show)); morph($('#gmtn'), gmTurn(G.show, G)); const q = G.sc.one(k, nx, gmSay); await wait(520); if (GM !== G) return; sc[p] += pts; morph($('#gmvs'), GG.darts.vs(G.show)); await q; if (GM !== G) return; } },
+    tell: v => `<ul class="gtb">${v.in.slice().sort((a, b) => v.v.sc[b] - v.v.sc[a]).map(i => `<li class="${i === v.me ? 'me' : ''}"><span>${i === v.me ? 'אתה' : gname(v.ps[i])}</span><b>${v.v.sc[i]}</b></li>`).join('')}</ul>`
+  },
+  pong:{
+    vs: v => { const c = GM.fx ? GM.fx.c : v.v.cups; return gmVS(v, '', [0, 1].map(i => gPips(6, [0,1,2,3,4,5].filter(k => c[i] >> k & 1).length, '#ff3b3b'))); },
+    todo: v => v.v.left === 2 ? 'שני כדורים' : 'כדור אחד', his: () => 'הוא מכוון לכוסות שלך',
+    html: () => gSwipe([38, 61]), foot: (v, G) => gcan() ? gmS('מחליקים קדימה עם האצבע') : '',
+    async play(pv, nx, G){ const c = pv.v.cups.slice(); for (let k = pv.v.log.length; k < nx.v.log.length; k++) { const [p, h] = nx.v.log[k]; G.fx = {c}; G.show = {...G.show, act:[p], v:{...G.show.v, left:0}}; morph($('#gmtn'), gmTurn({...G.show, v:nx.v}, G)); await G.sc.one(k, nx, gmSay); if (GM !== G) return; if (h >= 0) { c[1 - p] &= ~(1 << h); morph($('#gmvs'), GG.pong.vs(G.show)); } } }
+  }
+};
+const GWQ = ['יש לו זקן?','הוא גבוה ממני?','הוא מאחר תמיד?','הוא היה עונה לי עכשיו לטלפון?','הוא ישן עכשיו?','הוא מבשל טוב?','היית נותן לו לנהוג?','הוא יודע לשמור סוד?','הוא הכי רעשן בחבורה?','היית גר איתו?','הוא רוקד טוב?','הוא חייב לי כסף?'];
+const GACTS = {
+  gpick(b){ openGpick(b.dataset.p); },
+  gask(b){ const {g, p} = b.dataset; if (!ONL.has(p)) { snd.play('nope'); toast('הוא כבר לא מחובר'); return; } GL[g].many ? (snd.play('pop', 3), openGmany(p, g)) : gInvite(g, [p]); },
+  gsel(b){ const p = b.dataset.p; GSEL.has(p) ? GSEL.delete(p) : GSEL.add(p); snd.play('pop', 2); paintGmany([...ONL].filter(x => x !== me && player(x))); },
+  gmany(b){ const l = [...GSEL].filter(x => ONL.has(x)); if (!l.length) { snd.play('nope'); toast('תבחר מישהו'); return; } gInvite(b.dataset.g, l); },
+  gyes(b){ gJoin(b.dataset.id); },
+  gno(b){ const id = b.dataset.id; b.closest('.ginv').remove(); snd.play('tap'); sure('gjoin', [me, id, 0]).catch(() => {}); },
+  gmgo(b){ const G = GM; b.disabled = true; sure('gstart', [me, G.id]).then(v => { if (GM === G) gmIn(v); }, () => { b.disabled = false; snd.play('nope'); }); },
+  gmx(){ const G = GM; if (!G) return; if (G.done || !G.show.on) return gmLeave(); snd.play('tap'); gmCard('ask', `<h3>לעזוב באמצע?</h3><p>${G.v.in.length > 2 ? 'כולם יקבלו' : gname(gopp(G.v)) + ' יקבל'} הודעה ששמת עליו זין.</p><div class="gbt"><button class="btn" data-act="gmstay"><span>נשאר</span></button><button class="btn ghost" data-act="gmbye"><span>עוזב</span></button></div>`); },
+  gmstay(){ snd.play('tap'); $('#gmov').innerHTML = ''; }, gmbye(){ gmLeave(); }, gmdone(){ snd.play('tap'); gmClose(); },
+  gmagain(){ const v = GM.v, l = v.ps.filter((p, i) => i !== v.me && !v.lf[i]); gInvite(v.g, l); },
+  gm(b){ if (!gcan()) return; const m = JSON.parse(b.dataset.m); snd.play('pop', 4); vib(12); gmMove(m); },
+  gshuf(){ GM.ships = gship(); snd.play('boing'); gmPaint(); }, gfleet(){ snd.play('lock'); gmMove(GM.ships); },
+  gwf(b){ const i = Number(b.dataset.i); GM.flip.has(i) ? GM.flip.delete(i) : GM.flip.add(i); snd.play('tap'); gmPaint(); },
+  gwn(){ GM.gs = true; snd.play('roll', .4); gmPaint(); }, gwx(){ GM.gs = false; snd.play('tap'); gmPaint(); },
+  gwg(b){ const i = Number(b.dataset.i); if (GM.gc !== i) { GM.gc = i; snd.play('tap'); gmCard('ask', `<div class="gwn"><span>${ghead(NAMES[i])}</span></div><h3>זה ${gname(NAMES[i])}?</h3><p>טעית, הפסדת.</p><div class="gbt"><button class="btn" data-act="gwg" data-i="${i}"><span>בטוח!</span></button><button class="btn ghost" data-act="gwc"><span>רגע</span></button></div>`); return; } GM.gc = null; $('#gmov').innerHTML = ''; gmMove({g:i}); },
+  gwc(){ GM.gc = null; $('#gmov').innerHTML = ''; snd.play('tap'); },
+  gwk(b){ gmMove({q:b.dataset.q}); snd.play('whoosh'); },
+  gwq(){ const el = $('#gq'), q = (el?.value || '').replace(/\s+/g, ' ').trim(); if (q.length < 2) { el?.focus(); return; } el.value = ''; el.blur(); snd.play('whoosh'); gmMove({q}); },
+  ghs(){ const el = $('#gq'), s = (el?.value || '').replace(/\s+/g, ' ').trim(); if (new Set(s.replace(/[^א-ת]/g, '')).size < 3) { snd.play('nope'); toast('צריך לפחות שלוש אותיות שונות בעברית'); el?.focus(); return; } el.blur(); snd.play('whoosh'); gmMove(s); },
+  ghl(b){ if (!gcan()) return; snd.play('tap'); vib(8); gmMove(b.dataset.c); },
+  gmus(b){ const on = !snd.pref.music; snd.set('music', on); b.setAttribute('aria-pressed', on); if (snd.pref.sfx) snd.play('tap'); },
+  gm3(){ $('#gmov').innerHTML = ''; const f = GM?.re3; if (f) f(); }
+};
+document.addEventListener('keydown', e => { if (e.target.id === 'gq' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); GACTS[GM.g === 'who' ? 'gwq' : 'ghs'](); } });
+
+/* ===== תלת־ממד למשחקים =====
+   ספרייה אחת (three.js) נטענת רק כשפותחים משחק. G3.make בונה זירה: אור, צללים, מצלמה שמתיישרת לפי השטח הפנוי בין הלוח למעלה לכפתורים למטה,
+   חלקיקים, ודמויות עם הראשים של החבר׳ה. SC[משחק] בונה את הזירה של כל משחק ומנגן בה את מה שקרה */
+let P3 = null;
+const load3 = () => P3 ||= (async () => {
+  if (window.THREE) return; const l = window.MMH_THREE || (APP ? ['three.min.js'] : ['https://asafnah.github.io/mi/app/three.min.js']);
+  for (const u of [...l, 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js', ...l]) { try { await new Promise((res, rej) => { const s = document.createElement('script'), t = setTimeout(rej, 14000); s.src = u; s.onload = () => { clearTimeout(t); res(); }; s.onerror = () => { clearTimeout(t); rej(); }; document.head.append(s); }); if (window.THREE) return; } catch(e){} }
+  P3 = null; throw new Error('three');
+})();
+const EZ = {io:k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, out:k => 1 - (1 - k) ** 3, in:k => k * k * k, lin:k => k, back:k => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, el:k => k === 0 || k === 1 ? k : 2 ** (-9 * k) * Math.sin((k * 8 - .75) * 2.094) + 1, bo:k => { const n = 7.5625, d = 2.75; return k < 1 / d ? n * k * k : k < 2 / d ? n * (k -= 1.5 / d) * k + .75 : k < 2.5 / d ? n * (k -= 2.25 / d) * k + .9375 : n * (k -= 2.625 / d) * k + .984375; }};
+const G3 = (() => {
+  let R = null, ENV = null, T = {}; const HD = {}, TX = {}; const rnd = (a, b) => a + Math.random() * (b - a);
+  function boot(){
+    if (R) return; const t = THREE; R = new t.WebGLRenderer({antialias:true, powerPreference:'high-performance'}); R.shadowMap.enabled = true; R.shadowMap.type = t.PCFSoftShadowMap; R.toneMapping = t.ACESFilmicToneMapping; R.toneMappingExposure = 1.08; R.domElement.id = 'gmc'; R.domElement.setAttribute('aria-hidden', 'true');
+    const e = new t.Scene(), box = (c, i, p, z) => { const m = new t.Mesh(new t.SphereGeometry(1, 16, 12), new t.MeshBasicMaterial({color:new t.Color(c).multiplyScalar(i)})); m.position.set(...p); m.scale.set(...z); e.add(m); };
+    e.background = new t.Color('#3b3560'); box('#fff4dd', 9, [0, 9, 3], [5, .6, 4]); box('#ffb0d8', 4, [-9, 3, 2], [.6, 4, 3]); box('#9fd2ff', 4, [9, 3, 2], [.6, 4, 3]); box('#fff', 3, [0, 3, 9], [4, 2, .5]); box('#2a1b48', 1, [0, -8, 0], [12, 1, 12]);
+    const pm = new t.PMREMGenerator(R); ENV = pm.fromScene(e, .04).texture; pm.dispose();
+  }
+  const tex = (w, h, draw, key) => { if (key && TX[key]) return TX[key]; const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; if (key) TX[key] = x; return x; };
+  const soft = () => tex(64, 64, g => { const d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, '#fff'); d.addColorStop(.35, '#ffffffb0'); d.addColorStop(1, '#fff0'); g.fillStyle = d; g.fillRect(0, 0, 64, 64); }, 'soft');
+  const puff = () => tex(128, 128, g => { for (const [x, y, r] of [[64,66,44],[38,74,28],[90,74,28],[50,44,28],[80,46,26]]) { const d = g.createRadialGradient(x - r * .3, y - r * .35, r * .1, x, y, r); d.addColorStop(0, '#fff'); d.addColorStop(.7, '#e6e6e6f0'); d.addColorStop(1, '#ccc0'); g.fillStyle = d; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }, 'puff');
+  // רשת של אור על מים, אריח שחוזר על עצמו בלי תפרים
+  const caus = () => { if (TX.caus) return TX.caus; const N = 192, P = Array.from({length:26}, () => [Math.random() * N, Math.random() * N]), x = tex(N, N, g => { const im = g.createImageData(N, N), D = im.data; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let a = 1e9, b = 1e9; for (const p of P) { let u = Math.abs(p[0] - i), w = Math.abs(p[1] - j); if (u > N / 2) u = N - u; if (w > N / 2) w = N - w; const d = u * u + w * w; if (d < a) { b = a; a = d; } else if (d < b) b = d; } const e = Math.sqrt(b) - Math.sqrt(a), k = Math.max(0, 1 - e / 7) ** 2, q = (j * N + i) * 4; D[q] = D[q + 1] = D[q + 2] = 255 * k; D[q + 3] = 255; } g.putImageData(im, 0, 0); }, 'caus'); x.wrapS = x.wrapT = THREE.RepeatWrapping; return x; };
+  const star = () => tex(128, 128, g => { g.translate(64, 64); g.beginPath(); for (let i = 0; i < 20; i++) { const r = i % 2 ? 26 : i % 4 ? 48 : 60, a = i * Math.PI / 10; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fillStyle = '#fff'; g.fill(); }, 'star');
+  // ראש של חבר, עם קו מתאר לבן כמו מדבקה
+  function headTex(n){
+    if (HD[n]) return HD[n]; const c = document.createElement('canvas'); c.width = 300; c.height = 340; const g = c.getContext('2d'), x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; const o = HD[n] = {t:x, a:.88, c, on:[]}; let src = '';
+    const m = /src="([^"]+)"/.exec(gface(n)); if (m) src = m[1];
+    if (!src) { delete HD[n]; g.fillStyle = '#fff'; g.beginPath(); g.arc(150, 170, 140, 0, 7); g.fill(); g.fillStyle = COL[n] || '#ffd23f'; g.beginPath(); g.arc(150, 170, 126, 0, 7); g.fill(); g.fillStyle = '#1b1130'; g.font = '900 150px Rubik'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((player(n)?.name || n)[0], 150, 180); x.needsUpdate = true; return o; }
+    const im = new Image(); im.onload = () => {
+      const k = Math.min(272 / im.width, 312 / im.height), w = im.width * k, h = im.height * k, px = (300 - w) / 2, py = 340 - h - 14, s = document.createElement('canvas'); s.width = 300; s.height = 340; const q = s.getContext('2d'); q.drawImage(im, px, py, w, h); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#fff'; q.fillRect(0, 0, 300, 340);
+      for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283; g.drawImage(s, Math.cos(a) * 8, Math.sin(a) * 8); } g.drawImage(im, px, py, w, h); o.im = im; x.needsUpdate = true; o.on.forEach(f => f()); }; im.src = src; return o;
+  }
+  const rb = (w, h, d, r, b = .04) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); const g = new THREE.ExtrudeGeometry(s, {depth:Math.max(.001, d - 2 * b), bevelEnabled:true, bevelSize:b, bevelThickness:b, bevelSegments:3, curveSegments:8}); g.translate(0, 0, -d / 2 + b); return g; };
+  const deep = n => { const x = new THREE.Color(COL[n] || '#ffd23f'), h = {}; x.getHSL(h, THREE.SRGBColorSpace); return '#' + x.setHSL(h.h, Math.min(1, h.s * 1.15 + .08), h.l * .74, THREE.SRGBColorSpace).getHexString(); };
+  const shade = (c, k) => { const x = new THREE.Color(c); x.multiplyScalar(k); return x; };
+
+  function make(G, el, build){
+    boot(); const t = THREE, sc = new t.Scene(), cam = new t.PerspectiveCamera(34, 1, .1, 120), tws = new Set(), ticks = new Set(), pool = [], own = []; let raf = 0, dead = false, last = 0, W = 0, H = 0, rc = null, fr = 0, slow = 0, shk = 0, pr = Math.min(devicePixelRatio || 1, 2);
+    sc.environment = ENV; el.prepend(R.domElement); R.shadowMap.enabled = true; R.setPixelRatio(pr);
+    const v = {d:new t.Vector3(0, .3, 1), p:new t.Vector3(), w:5, h:5, pan:0};
+    const s = {T:t, sc, cam, G, el, rnd, tex:(w, h, f, k) => { const x = tex(w, h, f, k); if (!k) own.push(x); return x; }, rb, shade, deep, pad:0, t:0, roll:0, headTex, v,
+      M: (c, o = {}) => new t.MeshStandardMaterial({color:c, roughness:.5, metalness:0, envMapIntensity:.55, ...o}),
+      B: (c, o = {}) => new t.MeshBasicMaterial({color:c, toneMapped:false, ...o}),
+      add(geo, mat, x = 0, y = 0, z = 0, to = sc, sh = 3){ const m = new t.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = !!(sh & 1); m.receiveShadow = !!(sh & 2); to.add(m); return m; },
+      grp(x = 0, y = 0, z = 0, to = sc){ const g = new t.Group(); g.position.set(x, y, z); to.add(g); return g; },
+      cap: (r, l) => new t.CapsuleGeometry(r, l, 6, 14), cyl: (a, b, h, n = 24) => new t.CylinderGeometry(a, b, h, n), sph: (r, n = 24) => new t.SphereGeometry(r, n, Math.ceil(n * .7)),
+      bg(...c){ sc.background = s.tex(8, 512, (g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); c.forEach((x, i) => d.addColorStop(i / (c.length - 1), x)); g.fillStyle = d; g.fillRect(0, 0, w, h); }); },
+      light({sun = '#fff3dc', i = 2.6, p = [4, 9, 6], sky = '#cfe4ff', gr = '#5b4a78', hi = 1.1, r = 6} = {}){ const l = new t.DirectionalLight(sun, i * .72); l.position.set(...p); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); Object.assign(l.shadow.camera, {left:-r, right:r, top:r, bottom:-r, near:.5, far:40}); l.shadow.bias = -.0006; l.shadow.normalBias = .03; l.shadow.radius = 5; sc.add(l, l.target); sc.add(new t.HemisphereLight(sky, gr, hi * .62)); s.sun = l; return l; },
+      spot(c, i, p, q, a = .4){ const l = new t.SpotLight(c, i * .55, 0, a, .6, 1.2); l.position.set(...p); l.target.position.set(...q); sc.add(l, l.target); return l; },
+      beam(c, p, q, r, o = .16){ const a = new t.Vector3(...p), b = new t.Vector3(...q), h = a.distanceTo(b), m = new t.Mesh(new t.ConeGeometry(r, h, 24, 1, true), new t.MeshBasicMaterial({map:tex(4, 128, (g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, '#fff'); d.addColorStop(1, '#000'); g.fillStyle = d; g.fillRect(0, 0, w, h); }, 'beam'), color:c, transparent:true, opacity:o, blending:t.AdditiveBlending, depthWrite:false, side:t.DoubleSide, toneMapped:false})); m.position.copy(a).lerp(b, .5); m.quaternion.setFromUnitVectors(new t.Vector3(0, 1, 0), a.clone().sub(b).normalize()); sc.add(m); return m; },
+      // מדבקה שתמיד פונה למצלמה
+      spr(map, w, h, x = 0, y = 0, z = 0, to = sc, o = {}){ const m = new t.Sprite(new t.SpriteMaterial({map, transparent:true, toneMapped:false, depthWrite:false, ...o})); m.scale.set(w, h, 1); m.position.set(x, y, z); to.add(m); return m; },
+      head(n, h, x = 0, y = 0, z = 0, to = sc){ const o = headTex(n), m = s.spr(o.t, h * o.a, h, x, y, z, to, {alphaTest:.25, depthWrite:true}); m.center.set(.5, .06); m.h0 = h; return m; },
+      txt(str, size, {c = '#fff', st = '#1b1130', f = '900', bw = 14} = {}){ const w = Math.max(128, Math.min(1024, 60 + str.length * 74)); const x = s.tex(w, 160, g => { g.font = f + ' 104px Rubik, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; g.lineJoin = 'round'; if (st) { g.lineWidth = bw * 1.6; g.strokeStyle = st; g.strokeText(str, w / 2, 84); } g.fillStyle = c; g.fillText(str, w / 2, 84); }, 't' + str + c + st); return {map:x, w:size * w / 160, h:size}; },
+      label(str, size, x, y, z, to = sc, o){ const a = s.txt(str, size, o); return s.spr(a.map, a.w, a.h, x, y, z, to); },
+      // דמות: גוף בצבע של השחקן וראש גדול
+      man(n, x = 0, y = 0, z = 0, k = 1, to = sc, o = {}){
+        const g = s.grp(x, y, z, to), c = o.c || deep(n), m = s.M(c, {roughness:.62}), dk = s.M(shade(c, .55), {roughness:.7}), sk = s.M('#e9b48e', {roughness:.6}), limb = (px, py, l, r, mt, end, er) => { const a = s.grp(px, py, 0, g); s.add(s.cap(r, l), mt, 0, -l / 2, 0, a, 1); const e = s.add(s.sph(er, 14), end, 0, -l - r * .6, 0, a, 1); a.end = e; return a; };
+        const b = s.add(s.cap(.34, .42), m, 0, .95, 0, g, 1); b.scale.z = .78; s.add(new t.TorusGeometry(.335, .035, 8, 28), s.M('#fff'), 0, .78, 0, g, 0).rotation.x = Math.PI / 2; g.body = b;
+        g.aL = limb(-.4, 1.2, .42, .105, m, o.gl ? s.M(o.gl) : sk, o.gl ? .17 : .12); g.aR = limb(.4, 1.2, .42, .105, m, o.gl ? s.M(o.gl) : sk, o.gl ? .17 : .12); g.aL.rotation.z = -.35; g.aR.rotation.z = .35;
+        if (o.legs !== false) { g.lL = limb(-.16, .5, .28, .12, dk, s.M('#1b1130'), .15); g.lR = limb(.16, .5, .28, .12, dk, s.M('#1b1130'), .15); }
+        g.neck = s.grp(0, 1.42, 0, g); g.hd = s.head(n, o.hh || 1.25, 0, 0, .1, g.neck); g.scale.setScalar(k); g.n = n; return g; },
+      // מאחדים את החלקים הקבועים של דגם לפי חומר, כדי שהטלפון יצייר מעט חלקים גדולים במקום הרבה קטנים
+      merge(g){ const by = new Map(); g.children.slice().forEach(m => { if (!m.isMesh || m.children.length || m.userData.free) return; const k = by.get(m.material) || by.set(m.material, []).get(m.material); k.push(m); });
+        by.forEach((l, mt) => { if (l.length < 2) return; const P = [], N = []; let sh = false; l.forEach(m => { m.updateMatrix(); const q = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); q.applyMatrix4(m.matrix); P.push(q.attributes.position.array); N.push(q.attributes.normal.array); q.dispose(); sh ||= m.castShadow; g.remove(m); m.geometry.dispose(); }); const n = P.reduce((a, x) => a + x.length, 0), p = new Float32Array(n), o = new Float32Array(n); let i = 0; P.forEach((x, k) => { p.set(x, i); o.set(N[k], i); i += x.length; }); const bg = new t.BufferGeometry(); bg.setAttribute('position', new t.BufferAttribute(p, 3)); bg.setAttribute('normal', new t.BufferAttribute(o, 3)); const m = s.add(bg, mt, 0, 0, 0, g, 3); m.castShadow = sh; }); return g; },
+      // ים: גלים, רשת אור שזזה בשני כיוונים, ונצנוצים
+      water(w, d, z, y, o = {}){ const g = new t.PlaneGeometry(w, d, o.nx || 30, o.ny || 44), p = g.attributes.position, b = p.array.slice(), a = o.a || .07, h = (x, zz, T) => Math.sin(x * .9 + T * 1.5) * a + Math.sin(zz * 1.2 - T * 1.3 + x * .4) * a + Math.sin((x + zz) * 2.1 + T * 2.2) * a * .4, lay = (rx, ry) => { const m = caus().clone(); m.needsUpdate = true; m.repeat.set(rx, ry); own.push(m); return m; };
+        const c1 = lay(w / 5.2, d / 5.2), c2 = lay(w / 3.4, d / 3.4), m = s.add(g, s.M(o.c || '#07579c', {roughness:.14, transparent:true, opacity:o.op || .78, envMapIntensity:1, emissive:o.e || '#37b6ff', emissiveMap:c1, emissiveIntensity:o.ei || .42}), 0, y, z, sc, 2), m2 = s.add(g, new t.MeshBasicMaterial({map:c2, color:'#bff0ff', transparent:true, opacity:o.o2 || .3, blending:t.AdditiveBlending, depthWrite:false, toneMapped:false}), 0, y + .015, z, sc, 0); m.rotation.x = m2.rotation.x = -Math.PI / 2; let f = 0;
+        s.tick((dt, T) => { c1.offset.set(T * .02, T * .035); c2.offset.set(-T * .03, T * .018); if (++f % 2) return; for (let i = 0; i < p.count; i++) p.array[i * 3 + 2] = h(b[i * 3], z - b[i * 3 + 1], T); p.needsUpdate = true; g.computeVertexNormals(); }); return {m, h}; },
+      blob(r, x, z, to = sc, y = .012, o = .4){ const m = s.add(new t.PlaneGeometry(r * 2, r * 2), new t.MeshBasicMaterial({map:soft(), color:'#0a0418', transparent:true, opacity:o, depthWrite:false}), x, y, z, to, 0); m.rotation.x = -Math.PI / 2; return m; },
+      // קהל של ראשים קופצים
+      crowd(rows, n, {z, y, dx, dy, dz, h = .8, all = NAMES}){ const g = s.grp(); g.l = []; g.wild = 0; for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) { const q = all[(i * 3 + r * 5 + (r % 2)) % all.length], x = (i - (n - 1) / 2 + (r % 2) * .5) * dx, m = s.head(q, h, x, y + r * dy, z - r * dz, g); m.material = m.material.clone(); m.material.color.setScalar(.92 - r * .13); m.toneMapped = false; const b = s.add(s.cap(h * .33, h * .3), s.M(PAL[(i + r * 2) % 8], {roughness:.9}), x, y + r * dy - h * .28, z - r * dz - .05, g, 0); g.l.push({m, b, y:m.position.y, by:b.position.y, f:rnd(0, 6.3), v:rnd(2, 4)}); }
+        s.tick((d, T) => { g.wild = Math.max(0, g.wild - d); const a = g.wild > 0 ? .34 : .05; g.l.forEach(o => { const j = Math.abs(Math.sin(T * (g.wild > 0 ? o.v * 2.3 : o.v * .6) + o.f)) * a; o.m.position.y = o.y + j; o.b.position.y = o.by + j; o.m.material.rotation = Math.sin(T * o.v * .7 + o.f) * (g.wild > 0 ? .25 : .06); }); }); return g; },
+      tick(f){ ticks.add(f); return () => ticks.delete(f); },
+      tw(ms, f, ez = 'io'){ if (dead) return Promise.resolve(); return new Promise(res => { const o = {a:performance.now(), ms:Math.max(1, ms), f, e:EZ[ez] || ez, res}; tws.add(o); f(0); }); },
+      wait: ms => s.tw(ms, () => {}),
+      mv(o, to, ms, ez){ const a = o.position.clone(), b = new t.Vector3(...to); return s.tw(ms, k => o.position.lerpVectors(a, b, k), ez); },
+      rot(o, to, ms, ez){ const a = [o.rotation.x, o.rotation.y, o.rotation.z]; return s.tw(ms, k => o.rotation.set(...a.map((x, i) => x + ((to[i] ?? x) - x) * k)), ez); },
+      shake(a){ if (motion) shk = Math.max(shk, a); },
+      // המצלמה: מאיפה מסתכלים, על מה, וכמה עולם חייב להיכנס למסך
+      view(d, p, w, h, ms = 0, ez = 'io'){ const a = {d:v.d.clone(), p:v.p.clone(), w:v.w, h:v.h}, b = new t.Vector3(...d).normalize(), q = new t.Vector3(...p); if (v.d.distanceTo(b) < .001 && v.p.distanceTo(q) < .001 && v.w === w && v.h === h) return Promise.resolve(); v.id = (v.id || 0) + 1; const id = v.id; if (!ms) { v.d.copy(b); v.p.copy(q); v.w = w; v.h = h; return Promise.resolve(); } return s.tw(ms, k => { if (v.id !== id) return; v.d.lerpVectors(a.d, b, k).normalize(); v.p.lerpVectors(a.p, q, k); v.w = a.w + (w - a.w) * k; v.h = a.h + (h - a.h) * k; }, ez); },
+      burst(p, {n = 14, c = ['#fff'], sp = 3, up = 2, sz = .3, life = .8, g = 6, tx = 'soft', add = false, gr = 0, fl = -99, op = 1, spread = 0} = {}){
+        const map = {soft, puff, star}[tx](); if (!motion) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { let o = pool.find(x => !x.on); if (!o) { if (pool.length > 190) return; o = {m:new t.Sprite(new t.SpriteMaterial({transparent:true, depthWrite:false, toneMapped:false}))}; sc.add(o.m); pool.push(o); }
+          const a = rnd(0, 6.283), e = rnd(-.5, 1), q = sp * rnd(.35, 1); o.on = true; o.t = 0; o.l = life * rnd(.6, 1.2); o.v = [Math.cos(a) * q, up * rnd(.4, 1.1) + e * q * .5, Math.sin(a) * q]; o.g = g; o.z = sz * rnd(.6, 1.35); o.gr = gr; o.fl = fl; o.op = op; o.r = rnd(-3, 3); const mt = o.m.material; mt.map = map; mt.color.set(c[i % c.length]); mt.blending = add ? t.AdditiveBlending : t.NormalBlending; mt.needsUpdate = true; mt.rotation = rnd(0, 6); o.m.visible = true; o.m.position.set(p[0] + rnd(-spread, spread), p[1] + rnd(-spread, spread) * .5, p[2] + rnd(-spread, spread)); } },
+      boom(p, k = 1){ s.burst(p, {n:12, c:['#fff6c8','#ffd23f','#ff8a1e'], sp:3 * k, up:2.4, sz:.9 * k, life:.45, g:0, add:true}); s.burst(p, {n:14, c:['#ff8a1e','#ff4a1e','#5b5266','#3a3348'], sp:2 * k, up:2.6, sz:.7 * k, life:1.1, g:-1, tx:'puff', gr:1.4}); s.burst(p, {n:10, c:['#1b1130','#ffd23f'], sp:5 * k, up:5, sz:.14, life:.9, g:11}); },
+      conf(p, n = 40){ s.burst(p, {n, c:PAL, sp:4, up:6, sz:.24, life:1.8, g:6, tx:'star'}); },
+      ring(p, c, r, ms = 700, flat = true){ const m = s.add(new t.RingGeometry(.86, 1, 40), new t.MeshBasicMaterial({color:c, transparent:true, side:t.DoubleSide, depthWrite:false, toneMapped:false}), ...p, sc, 0); if (flat) m.rotation.x = -Math.PI / 2; s.tw(ms, k => { m.scale.setScalar(.1 + r * k); m.material.opacity = 1 - k; }, 'out').then(() => { sc.remove(m); m.geometry.dispose(); }); },
+      ndc(e){ const r = R.domElement.getBoundingClientRect(); return new t.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); },
+      hit(e, objs, rec = true){ const r = new t.Raycaster(); r.setFromCamera(s.ndc(e), cam); return r.intersectObjects(objs, rec)[0]; },
+      plane(e, n, k){ const r = new t.Raycaster(); r.setFromCamera(s.ndc(e), cam); const p = new t.Vector3(); return r.ray.intersectPlane(new t.Plane(new t.Vector3(...n), k), p); },
+      px(p){ const q = new t.Vector3(...p).project(cam), r = R.domElement.getBoundingClientRect(); return [(q.x + 1) / 2 * r.width + r.left, (1 - q.y) / 2 * r.height + r.top]; },
+      get dead(){ return dead; }, info: () => [R.info.render.calls, R.info.render.triangles, R.info.memory.textures], geo: () => R.info.memory.geometries, bench(){ const g = R.getContext(), k = ["drawElements","drawArrays","drawElementsInstanced","drawArraysInstanced","clear"], o = k.map(x => g[x]); k.forEach(x => { g[x] = () => {}; }); const a = performance.now(); for (let i = 0; i < 40; i++) { ticks.forEach(f => f(.016, s.t += .016)); fit(); R.render(sc, cam); } const m = (performance.now() - a) / 40; k.forEach((x, i) => { g[x] = o[i]; }); return Math.round(m * 10) / 10 + " ms"; }
+    };
+    const fit = () => {
+      const f = Math.tan(cam.fov * Math.PI / 360), st = rc || {x:0, y:0, w:W, h:H}, k = Math.min(st.w / v.w, st.h / v.h), d = H / (2 * f * k), dx = shk ? rnd(-shk, shk) : 0, dy = shk ? rnd(-shk, shk) : 0;
+      cam.position.copy(v.p).addScaledVector(v.d, d); cam.position.x += dx; cam.position.y += dy; cam.lookAt(v.p.x + dx * .6, v.p.y + dy * .6, v.p.z); if (s.roll) cam.rotateZ(s.roll); cam.setViewOffset(W, H, W / 2 - (st.x + st.w / 2), H / 2 - (st.y + st.h / 2), W, H);
+    };
+    const size = () => { const w = el.clientWidth, h = el.clientHeight; if (w !== W || h !== H) { W = w; H = h; R.setSize(w, h, false); cam.aspect = w / h; } const a = $('#gmst'), b = a && a.getBoundingClientRect(), c = el.getBoundingClientRect(); if (b) rc = {x:b.left - c.left, y:b.top - c.top, w:b.width, h:Math.max(60, b.height - s.pad)}; };
+    const loop = now => {
+      if (dead) return; raf = requestAnimationFrame(loop); const dt = last ? now - last : 16; last = now; const d = Math.min(.05, dt / 1000); s.t += d; fr++;
+      if (dt < 400) { slow = slow * .95 + dt * .05; if (fr > 90 && slow > 27 && pr > 1) { pr = Math.max(1, pr - .5); R.setPixelRatio(pr); R.setSize(W, H, false); fr = 30; slow = 16; } else if (fr > 200 && slow > 36 && pr <= 1 && s.sun && s.sun.castShadow) { s.sun.castShadow = false; fr = 0; } }
+      if (fr % 6 === 1) size(); const n = performance.now();
+      for (const o of [...tws]) { const k = Math.min(1, (n - o.a) / o.ms); if (k >= 1) tws.delete(o); try { o.f(o.e(k)); } catch(e){} if (k >= 1) o.res(); }
+      ticks.forEach(f => f(d, s.t)); shk *= .88; if (shk < .004) shk = 0;
+      for (const o of pool) if (o.on) { o.t += d; const k = o.t / o.l; if (k >= 1) { o.on = false; o.m.visible = false; continue; } o.v[1] -= o.g * d; const q = o.m.position; q.x += o.v[0] * d; q.y += o.v[1] * d; q.z += o.v[2] * d; if (q.y < o.fl) { q.y = o.fl; o.v[1] *= -.4; } o.m.material.rotation += o.r * d; o.m.material.opacity = o.op * (k < .1 ? k * 10 : 1 - (k - .1) / .9); o.m.scale.setScalar(o.z * (1 + o.gr * k)); }
+      fit(); R.render(sc, cam);
+    };
+    const api = build(s); s.api = api; size(); fit(); R.render(sc, cam);
+    // נגיעה בזירה: כל מה שלא כפתור
+    const pt = k => e => { if (e.target.closest('button,textarea,header,.gov,.gban')) { if (k !== 'up') return; } if (api.ptr) api.ptr(k, e); }, L = {pointerdown:pt('down'), pointermove:pt('move'), pointerup:pt('up'), pointercancel:pt('cancel')};
+    for (const k in L) el.addEventListener(k, L[k]);
+    api.s = s; api.end = () => { if (dead) return; dead = true; cancelAnimationFrame(raf); for (const k in L) el.removeEventListener(k, L[k]); tws.forEach(o => o.res()); tws.clear(); ticks.clear(); R.domElement.remove(); sc.traverse(o => { o.geometry?.dispose?.(); if (o.isLight) o.dispose?.(); [].concat(o.material || []).forEach(m => m.dispose()); }); own.forEach(x => x.dispose()); };
+    R.domElement.sc = api; raf = requestAnimationFrame(loop); return api;
+  }
+  return {make};
+})();
+const SC = {};
+
+/* ---------- אבן נייר ומספריים: זירת אגרוף, שתי ידיים ---------- */
+SC.rps = s => {
+  const {T, G} = s, v = G.show, op = gopp(v); s.bg('#12062e', '#3c1466', '#a02a78'); s.light({p:[3, 9, 7], i:2.3, hi:1.2, r:5}); s.spot('#ff9ad0', 60, [-4, 7, 3], [-1, 1, 0], .5); s.spot('#8fd0ff', 60, [4, 7, 3], [1, 1, 0], .5);
+  s.beam('#ffb0e0', [-3.4, 7, -1], [-1.2, 0, -.6], 1.7, .2); s.beam('#a8dcff', [3.4, 7, -1], [1.2, 0, -.6], 1.7, .2);
+  const fl = s.add(new T.PlaneGeometry(14, 9), s.M('#fff', {roughness:.75, map:s.tex(512, 330, (g, w, h) => { g.fillStyle = '#e9ddff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ff4f8b'; g.lineWidth = 9; g.beginPath(); g.ellipse(w / 2, h / 2, 96, 70, 0, 0, 7); g.stroke(); g.fillStyle = '#ff4f8b30'; g.fill(); }, 'ringfl')}), 0, 0, -.6); fl.rotation.x = -Math.PI / 2;
+  ['#ff4141', '#fff', '#3a6bff'].forEach((c, i) => { const r = s.add(s.cyl(.045, .045, 12, 10), s.M(c, {roughness:.35}), 0, .75 + i * .55, -2.7, s.sc, 1); r.rotation.z = Math.PI / 2; });
+  for (const x of [-3.2, 3.2]) { s.add(s.cyl(.13, .13, 2.5), s.M('#ffd23f', {metalness:.6, roughness:.3}), x, 1.25, -2.7); s.add(s.rb(.4, 1.5, .4, .1), s.M('#fff'), x, 1.3, -2.55); }
+  const cr = s.crowd(3, 8, {z:-4.2, y:.9, dx:1.02, dy:.72, dz:.7, h:.92});
+  const SK = ['#efbd97', '#e0a37a'];
+  // יד: שורש, כף, ארבע אצבעות בשני פרקים ואגודל
+  const hand = (n, sd) => {
+    const g = s.grp(sd * 1.02, 1.28, 0), a = s.grp(sd * 1.7, 0, 0, g), h = s.grp(-sd * 1.7, 0, 0, a); if (sd > 0) h.scale.x = -1; const sk = s.M(SK[sd > 0 ? 0 : 1], {roughness:.55}), c = s.deep(n);
+    const sl = s.add(s.cyl(.4, .52, 1.9, 28), s.M(c, {roughness:.7}), -1.52, 0, 0, h); sl.rotation.z = -Math.PI / 2; const cf = s.add(new T.TorusGeometry(.4, .09, 12, 30), s.M('#fff', {roughness:.6}), -.58, 0, 0, h); cf.rotation.y = Math.PI / 2; const w = s.add(s.cyl(.25, .28, .4), sk, -.45, 0, 0, h); w.rotation.z = -Math.PI / 2;
+    s.add(s.rb(.78, .82, .34, .2, .1), sk, 0, 0, 0, h); const F = [];
+    [.32, .11, -.11, -.32].forEach((y, i) => { const l = [.3, .36, .33, .24][i], q = s.grp(.36, y, 0, h), r = .118; s.add(s.cap(r, l), sk, l / 2 + .03, 0, 0, q).rotation.z = Math.PI / 2; const q2 = s.grp(l + .06, 0, 0, q); s.add(s.cap(r * .96, l * .86), sk, l * .43 + .03, 0, 0, q2).rotation.z = Math.PI / 2; const nl = s.add(s.sph(.07, 10), s.M('#ffe3d3', {roughness:.3}), l * .86 + .05, 0, -.075, q2, 0); nl.scale.set(1, .85, .45); F.push([q, q2]); });
+    const th = s.grp(-.12, .34, .1, h); s.add(s.cap(.135, .2), sk, .12, .06, 0, th).rotation.z = Math.PI / 2 - .3; const th2 = s.grp(.27, .11, 0, th); s.add(s.cap(.125, .18), sk, .11, 0, 0, th2).rotation.z = Math.PI / 2;
+    const cur = {c:[1,1,1,1], z:[0,0,0,0], t:1}, POSE = {r:{c:[1,1,1,1], z:[0,0,0,0], t:1}, p:{c:[0,0,0,0], z:[.2,.06,-.06,-.22], t:0}, s:{c:[0,0,1,1], z:[.27,-.2,0,0], t:.92}};
+    const put = () => { F.forEach(([q, q2], i) => { q.rotation.set(0, -cur.c[i] * 1.45, cur.z[i]); q2.rotation.set(0, -cur.c[i] * 1.75 - .06, 0); }); th.rotation.set(0, -.35 - cur.t * .75, .95 * (1 - cur.t) - .5 * cur.t); th.position.set(-.12 + cur.t * .08, .34 - cur.t * .06, .1 + cur.t * .16); th2.rotation.set(0, -cur.t * .55, -.2 - cur.t * .5); }; put();
+    const o = {g, a, h, sd, put, cur, to(p, ms = 160){ const A = {c:cur.c.slice(), z:cur.z.slice(), t:cur.t}, B = POSE[p]; return s.tw(ms, k => { cur.c = A.c.map((x, i) => x + (B.c[i] - x) * k); cur.z = A.z.map((x, i) => x + (B.z[i] - x) * k); cur.t = A.t + (B.t - A.t) * k; put(); }, 'back'); }};
+    o.hd = s.head(n, 1.5, sd * 1.12, 2.35, -.75); return o;
+  };
+  const me_ = hand(v.ps[v.me], 1), ot = hand(op, -1), H = [me_, ot]; let idle = true, mode = '';
+  const q = s.label('?', .85, -1.02, 2.12, .7); q.visible = false; const ok = s.label('✓', .7, -1.02, 2.12, .7, s.sc, {c:'#2fd9a0'}); ok.visible = false;
+  s.tick((d, t) => { H.forEach((h, i) => { h.hd.material.rotation = Math.sin(t * 2 + i * 2) * .06 + (h.tilt || 0); if (idle) { h.a.rotation.z = Math.sin(t * 2.2 + i) * .035; h.g.position.y = 1.28 + Math.sin(t * 2.2 + i * 1.5) * .04; } }); q.position.y = 2.1 + Math.sin(t * 4) * .07; });
+  s.view([0, .1, 1], [0, 1.95, 0], 4.75, 4.5);
+  return {
+    set(v, G){ if (G.run || mode === 'end') return; const my = G.pend || v.v.mine, r = !v.act.includes(1 - v.me); if (!v.over) { me_.to(my || 'r', 200); q.visible = !r; ok.visible = r; } else q.visible = ok.visible = false; },
+    async round(a, b, w, say){
+      q.visible = ok.visible = false; idle = false; H.forEach(h => h.to('r', 120)); s.view([0, .02, 1], [0, 1.75, 0], 4.3, 4.1, 500);
+      for (const t of ['אבן', 'נייר', 'ומספריים!']) { say(t, 'cnt'); snd.play('tick'); vib(12); await Promise.all(H.map(h => s.tw(motion ? 400 : 180, k => { h.a.rotation.z = -h.sd * Math.sin(k * Math.PI) * .52; }))); s.shake(.03); if (s.dead) return; }
+      snd.play('whoosh'); me_.to(a, 130); ot.to(b, 130); say(''); s.burst([0, 1.4, .3], {n:8, c:['#fff', '#ffd23f'], sp:3, sz:.3, tx:'star'}); await s.wait(520); if (s.dead) return;
+      if (w < 0) { snd.play('boing'); await Promise.all(H.map(h => s.tw(420, k => { h.g.position.x = h.sd * (1.02 - Math.sin(k * Math.PI) * .32); }))); say('תיקו, שוב!'); await s.wait(1000); }
+      else {
+        const W = H[w], L = H[1 - w], p = w ? b : a; await s.tw(180, k => { W.g.position.x = W.sd * (1.02 + k * .35); }, 'out');
+        const hitF = () => { s.boom([0, 1.35, .35], .8); s.shake(.16); snd.play('slam'); vib(30); }, y0 = 1.28;
+        if (p === 's') { const c0 = W.cur.z.slice(); await s.tw(210, k => { W.g.position.x = W.sd * (1.37 - k * .87); }, 'in'); for (let i = 0; i < 2; i++) { snd.play('tick'); await s.tw(190, k => { const m = Math.sin(k * Math.PI); W.cur.z = [c0[0] * (1 - m), c0[1] * (1 - m), 0, 0]; W.put(); }); s.burst([0, 1.35, .4], {n:9, c:['#fff', '#eadfff'], sp:2.4, up:3, sz:.2, tx:'star'}); } hitF(); }
+        else if (p === 'r') { await s.tw(230, k => { W.g.position.x = W.sd * (1.37 - k * 1.1); W.g.position.y = y0 + Math.sin(k * Math.PI) * .8; W.a.rotation.z = -W.sd * Math.sin(k * Math.PI) * .5; }, 'in'); hitF(); }
+        else { await s.tw(260, k => { W.g.position.x = W.sd * (1.37 - k * 1.15); W.g.position.z = k * .5; W.g.position.y = y0 + Math.sin(k * Math.PI) * .5; }, 'io'); hitF(); }
+        cr.wild = 2.4; snd.play('crowd', .9); L.tilt = L.sd * .5; say(RPSW[w ? b + a : a + b], w ? 'bad' : 'good'); if (!w) { s.conf([1, 2.8, .4], 22); setTimeout(() => snd.play('yay'), 200); }
+        await Promise.all([s.tw(650, k => { L.g.position.x = L.sd * (1.02 + k * .55); L.g.position.y = y0 - k * .5; L.a.rotation.z = L.sd * k * .55; }, 'out'), s.wait(1350)]);
+      }
+      if (s.dead) return; say(''); await Promise.all(H.map(h => { const f = [h.g.position.x, h.g.position.y, h.g.position.z, h.a.rotation.z, h.tilt || 0]; return s.tw(380, k => { h.g.position.set(f[0] + (h.sd * 1.02 - f[0]) * k, f[1] + (1.28 - f[1]) * k, f[2] * (1 - k)); h.a.rotation.z = f[3] * (1 - k); h.tilt = f[4] * (1 - k); }); })); idle = true; s.view([0, .1, 1], [0, 1.95, 0], 4.75, 4.5, 500);
+    }
+  };
+};
+
+/* ---------- פנדלים: אצטדיון בלילה ---------- */
+SC.pen = s => {
+  const {T, G} = s; s.bg('#050a24', '#12275c', '#2f6aa8', '#7fb7d8'); s.light({sun:'#eef4ff', p:[-5, 11, 8], i:2.5, hi:1.25, sky:'#cfe4ff', gr:'#2f6b3f', r:7});
+  const gr = s.add(new T.PlaneGeometry(26, 22), s.M('#fff', {roughness:.95, map:s.tex(512, 512, (g, w, h) => { for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? '#1c7a33' : '#238a3c'; g.fillRect(0, i * h / 10, w, h / 10); } for (let i = 0; i < 5000; i++) { g.fillStyle = Math.random() < .5 ? '#ffffff12' : '#00000014'; g.fillRect(Math.random() * w, Math.random() * h, 1.5, 4); } g.strokeStyle = '#ffffffe0'; g.lineWidth = 4; g.strokeRect(118, 190, 276, 146); g.strokeRect(170, 190, 172, 52); g.fillStyle = '#fff'; g.beginPath(); g.arc(256, 305, 4, 0, 7); g.fill(); }, 'pitch')}), 0, 0, 2.9); gr.rotation.x = -Math.PI / 2;
+  const W2 = 2.7, HG = 2.25, post = s.M('#fff', {roughness:.25}), bar = (l, x, y, z, rz, rx = 0, r = .075) => { const m = s.add(s.cyl(r, r, l, 16), post, x, y, z); m.rotation.set(rx, 0, rz); return m; }; bar(HG, -W2, HG / 2, 0, 0); bar(HG, W2, HG / 2, 0, 0); const top = bar(W2 * 2 + .15, 0, HG, 0, Math.PI / 2);
+  const net = s.tex(64, 64, g => { g.strokeStyle = '#ffffffd8'; g.lineWidth = 5; g.strokeRect(0, 0, 64, 64); }, 'net'); const nt = (a, b, ra, rb2) => { const m = new T.MeshBasicMaterial({map:net.clone(), transparent:true, opacity:.55, side:T.DoubleSide, depthWrite:false}); m.map.wrapS = m.map.wrapT = T.RepeatWrapping; m.map.repeat.set(ra, rb2); m.map.needsUpdate = true; return new T.Mesh(new T.PlaneGeometry(a, b, 24, 12), m); };
+  const bk = nt(W2 * 2, HG, 22, 9); bk.position.set(0, HG / 2, -1.25); s.sc.add(bk); const tp = nt(W2 * 2, 1.25, 22, 5); tp.rotation.x = -Math.PI / 2; tp.position.set(0, HG, -.62); s.sc.add(tp); for (const x of [-W2, W2]) { const m = nt(1.25, HG, 5, 9); m.rotation.y = Math.PI / 2; m.position.set(x, HG / 2, -.62); s.sc.add(m); }
+  const b0 = bk.geometry.attributes.position.array.slice(); let bulge = 0, bx = 0, by = 0; s.tick((d, t) => { if (bulge <= .001 && !bk.dirty) return; bulge *= .93; bk.dirty = bulge > .001; const p = bk.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = b0[i * 3], y = b0[i * 3 + 1], r = Math.hypot(x - bx, y + HG / 2 - by); p.array[i * 3 + 2] = -bulge * Math.exp(-r * r * .9) * (1 + .25 * Math.sin(t * 30 - r * 5)); } p.needsUpdate = true; });
+  // שלטים, יציע, זרקורים
+  ['פינג 🏓', 'השווארמה של אלון', 'מי מהחבר׳ה?', 'שמאלץ אווז', 'דני הובלות'].forEach((x, i) => { const m = s.add(new T.BoxGeometry(3.5, .75, .1), s.M('#fff', {emissive:'#fff', emissiveIntensity:.25, map:s.tex(512, 110, g => { g.fillStyle = ['#ff4f8b','#ffd23f','#3a6bff','#2fd9a0','#ff9a2e'][i]; g.fillRect(0, 0, 512, 110); g.fillStyle = i === 2 ? '#fff' : '#1b1130'; g.font = '900 62px Rubik'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; g.fillText(x, 256, 58); }, 'ad' + i)}), (i - 2) * 3.55, .38, -2.7, s.sc, 2); m.material.emissiveMap = m.material.map; });
+  const cr = s.crowd(4, 11, {z:-3.9, y:1.05, dx:1.08, dy:.78, dz:.75, h:.95});
+  for (const x of [-5.4, 5.4]) { s.add(s.cyl(.09, .13, 8), s.M('#8892b0', {metalness:.7, roughness:.35}), x, 4, -6.5); for (let i = 0; i < 6; i++) s.add(s.sph(.2, 10), s.B('#fffbe6'), x + (i % 3 - 1) * .5, 7.4 + Math.floor(i / 3) * .5, -6.4, s.sc, 0); s.spr(s.tex(64, 64, g => { const d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, '#fffbe0'); d.addColorStop(.3, '#fff6c870'); d.addColorStop(1, '#fff0'); g.fillStyle = d; g.fillRect(0, 0, 64, 64); }, 'glow'), 5, 5, x, 7.6, -6.2, s.sc, {blending:T.AdditiveBlending, opacity:.8}); }
+  // כדור עם פרצוף
+  const BT = {}, ball = s.grp(0, .3, 5.4), bm = s.M('#fff', {roughness:.35}), bs = s.add(s.sph(.3, 32), bm, 0, 0, 0, ball), sh = s.blob(.42, 0, 5.4); const btex = n => { if (BT[n]) return BT[n]; const h = s.headTex(n), draw = g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#23182f'; for (const [x, y] of [[90,120],[90,390],[250,256],[770,256],[930,120],[930,390],[512,20],[512,492],[330,60],[690,60],[330,452],[690,452]]) { g.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; g.lineTo(x + Math.cos(a) * 46, y + Math.sin(a) * 46); } g.fill(); } if (h.im) { g.save(); const k = 300 / h.im.height; g.drawImage(h.im, 512 - h.im.width * k / 2, 256 - 150, h.im.width * k, 300); g.restore(); } }, x = s.tex(1024, 512, draw); h.on.push(() => { if (!s.dead) { draw(x.image.getContext('2d')); x.needsUpdate = true; } }); return BT[n] = x; };
+  bs.rotation.y = -Math.PI / 2; const shoe = s.grp(.5, 0, 7.4); { const l = s.grp(0, 2.3, 0, shoe); s.add(s.cap(.2, 1.4), s.M('#fff'), 0, -.9, 0, l); s.add(s.cap(.2, .5), s.M('#ffd23f'), 0, -1.75, 0, l); const f = s.add(s.rb(.42, .3, .85, .14, .08), s.M('#ff4141', {roughness:.3}), 0, -2.08, -.2, l); shoe.l = l; shoe.f = f; shoe.visible = false; }
+  let kp = null, kn = '', kb = null; const keeper = n => { if (kn === n) return; if (kp) { s.sc.remove(kp); } kn = n; kp = s.man(n, 0, 0, .25, .98, s.sc, {gl:'#ffd23f', hh:1.05}); kp.aL.rotation.z = -1.9; kp.aR.rotation.z = 1.9; kb ||= s.blob(.7, 0, .3); };
+  // מטרות
+  const TG = [], PX = [-1.95, 0, 1.95], PY = [.55, 1.72], tt = s.tex(128, 128, g => { g.lineWidth = 11; for (const [r, c] of [[54,'#fff'],[36,'#ff4141'],[17,'#fff']]) { g.strokeStyle = c; g.beginPath(); g.arc(64, 64, r, 0, 7); g.stroke(); } g.fillStyle = '#ff4141'; g.beginPath(); g.arc(64, 64, 9, 0, 7); g.fill(); }, 'aim');
+  for (let i = 0; i < 6; i++) { const m = s.spr(tt, .78, .78, PX[i % 3], PY[i < 3 ? 0 : 1], .5, s.sc, {depthTest:false}); m.renderOrder = 5; TG.push(m); }
+  const GL2 = PX.map(x => { const m = s.add(new T.PlaneGeometry(1.75, HG - .1), new T.MeshBasicMaterial({color:'#ffd23f', transparent:true, opacity:0, depthWrite:false, toneMapped:false}), x, HG / 2, .45, s.sc, 0); m.renderOrder = 4; return m; });
+  let can = false, kick = false, sel = -1, busy_ = false; s.tick((d, t) => { TG.forEach((m, i) => { const on = kick && (can || sel === i) && !busy_; m.visible = on; m.scale.setScalar((sel === i ? 1.05 : .7) + Math.sin(t * 5 + i) * .05); m.material.opacity = sel >= 0 && sel !== i ? 0 : 1; }); GL2.forEach((m, i) => { const on = !kick && !busy_ && (can || sel === i); m.material.opacity = on ? sel === i ? .5 : .16 + .1 * Math.sin(t * 4 + i * 1.3) : 0; }); if (kp && !busy_) { kp.position.x = Math.sin(t * 1.7) * .32; kp.position.y = Math.abs(Math.sin(t * 3.4)) * .06; kp.hd.material.rotation = Math.sin(t * 3) * .07; kp.aL.rotation.z = -1.9 + Math.sin(t * 6) * .18; kp.aR.rotation.z = 1.9 - Math.sin(t * 6) * .18; } if (kb && kp) kb.position.x = kp.position.x; sh.position.set(ball.position.x, .012, ball.position.z); sh.material.opacity = Math.max(.1, .45 - ball.position.y * .12); });
+  const cam0 = ms => s.view([0, .16, 1], [0, 1.8, 1.4], 6.1, 5.3, ms); cam0(0);
+  const reset = v => { ball.position.set(0, .3, 5.4); bs.rotation.set(0, -Math.PI / 2, 0); bm.map = btex(v.v.ball[v.v.rd.length]); bm.needsUpdate = true; keeper(v.ps[1 - v.v.k]); kp.position.set(0, 0, .25); kp.rotation.set(0, 0, 0); };
+  return {
+    set(v, G){ if (G.run) return; if (!v.over) reset(v); kick = v.v.k === v.me; sel = G.pend !== null ? G.pend : v.v.mine; can = gcan(); },
+    ptr(k, e){ if (k !== 'up' || !can || busy_) return; let b = -1, bd = 1e9; const p = kick ? TG.map(m => m.position) : GL2.map(m => m.position); p.forEach((q, i) => { const [x, y] = s.px([q.x, q.y, q.z]), d = Math.hypot(x - e.clientX, kick ? y - e.clientY : 0); if (d < bd) { bd = d; b = i; } }); if (bd < 110) { snd.play('pop', 4); vib(12); gmMove(b); } },
+    async shot(nx, r, say){
+      const [k, kz, gz, goal, how] = nx.v.rd[r]; busy_ = true; can = false; reset({ps:nx.ps, v:{ball:nx.v.ball.slice(0, r + 1), rd:Array(r), k}}); const col = kz % 3, hi = kz > 2, x = PX[col], y = how === 'o' ? 3.4 : hi ? PY[1] : .5, ez = how === 's' ? .5 : how === 'o' ? -3 : -.95;
+      snd.play('roll', .5); s.view([0, .1, 1], [0, 1.6, 2], 5.5, 4.6, 700); shoe.visible = true; shoe.position.set(.95, 0, 7.6); shoe.l.rotation.x = .9; await s.tw(520, q => { shoe.position.z = 7.6 - q * 1.75; shoe.position.x = .95 - q * .75; }, 'in'); if (s.dead) return;
+      await s.tw(130, q => { shoe.l.rotation.x = .9 - q * 1.35; }, 'in'); snd.play('thud'); snd.play('whoosh'); s.burst([0, .3, 5.4], {n:8, c:['#5fd073', '#2f9e44'], sp:2, up:2.4, sz:.16, g:9}); s.shake(.05);
+      const gx = PX[gz], dv = gz - 1; s.tw(430, q => { kp.position.set(gx * .74 * q, dv ? Math.sin(q * Math.PI * .62) * .72 : Math.sin(q * Math.PI * .6) * .55, .3); kp.rotation.z = -dv * q * 1.28; kp.aL.rotation.z = -1.9 - q * .9; kp.aR.rotation.z = 1.9 + q * .9; }, 'out');
+      const z0 = 5.4; let tr = 0; await s.tw(how === 'o' ? 620 : 430, q => { ball.position.set(x * q * (how === 'o' ? 1.15 : 1), .3 + (y - .3) * q + Math.sin(q * Math.PI) * (hi ? .75 : .35), z0 + (ez - z0) * q); bs.rotation.x -= .32; bs.rotation.z += .1; if (performance.now() - tr > 32) { tr = performance.now(); s.burst(ball.position.toArray(), {n:1, c:['#ffffff'], sp:0, up:0, sz:.5, life:.28, g:0, op:.4}); } if (q > .45) shoe.visible = false; }, 'lin'); if (s.dead) return;
+      const mine = k === nx.me; if (goal) { bulge = 1.1; bx = x; by = y; bk.dirty = true; s.shake(.14); cr.wild = 3; snd.play('crowd', 1.6); if (mine) { snd.play('yay'); s.conf([-1.5, 2.6, 1], 26); s.conf([1.5, 2.6, 1], 26); } say(hi ? 'לחיבורים!!!' : 'גוווול!', mine ? 'good' : 'bad'); vib([30,40,60]); s.tw(900, q => { ball.position.y = y - (y - .3) * EZ.bo(q); }, 'lin'); }
+      else if (how === 's') { snd.play('slam'); s.boom([x, y, .7], .45); s.shake(.12); cr.wild = 2; say('נעצר!', mine ? 'bad' : 'good'); vib(40); if (!mine) setTimeout(() => snd.play('yay'), 200); s.tw(800, q => { ball.position.set(x * (1 - q * .2) + col * 0, Math.max(.3, y + Math.sin(q * Math.PI) * .9 - q * (y - .3)), .7 + q * 3.4); bs.rotation.x += .2; }, 'out'); }
+      else { snd.play('boing'); cr.wild = 1.5; say('ליציע!', mine ? 'bad' : 'good'); vib(40); s.tw(500, q => { ball.position.y = 3.4 + q * 1.2; ball.position.z = -3 - q * 2; }, 'lin'); if (!mine) setTimeout(() => snd.play('yay'), 250); }
+      if (!goal && how === 's') { kp.hd.material.rotation = .2; } await s.wait(1650); if (s.dead) return; say(''); busy_ = false; cam0(600);
+    }
+  };
+};
+
+/* ---------- ארבע בשורה: לוח פלסטיק אמיתי, מטבעות עם פרצוף ---------- */
+SC.four = s => {
+  const {T, G} = s, v0 = G.show; s.bg('#2a0f3c', '#8a2d4e', '#ff9a4e'); s.light({p:[-4, 9, 8], i:2.7, hi:1, sky:'#ffe9d0', gr:'#6b3a2a', r:7}); s.spot('#ffd9a0', 50, [4, 8, 5], [0, 3, 0], .6);
+  const tb = s.add(new T.BoxGeometry(16, .4, 9), s.M('#fff', {roughness:.4, map:s.tex(512, 256, (g, w, h) => { for (let i = 0; i < 6; i++) { g.fillStyle = ['#a8683a','#9c5c30','#b27244'][i % 3]; g.fillRect(0, i * h / 6, w, h / 6); g.fillStyle = '#0003'; g.fillRect(0, i * h / 6, w, 2); } g.strokeStyle = '#5a2f1440'; for (let i = 0; i < 70; i++) { const y = Math.random() * h; g.lineWidth = Math.random() * 2; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 7, w * .6, y - 7, w, y + 3); g.stroke(); } }, 'wood')}), 0, -.2, 0);
+  for (let i = 0; i < 16; i++) { const m = s.spr(s.tex(64, 64, g => { const d = g.createRadialGradient(32, 32, 10, 32, 32, 30); d.addColorStop(0, '#fff'); d.addColorStop(.85, '#fffc'); d.addColorStop(1, '#fff0'); g.fillStyle = d; g.fillRect(0, 0, 64, 64); }, 'bokeh'), s.rnd(.7, 1.9), 1, s.rnd(-8, 8), s.rnd(1, 11), -8, s.sc, {opacity:s.rnd(.08, .25), color:PAL[i % 8]}); m.scale.y = m.scale.x; }
+  const X = c => c - 3, Y = r => 5.55 - r * 1, sh = new T.Shape(), a = 3.72, b0 = .02, b1 = 6.12, rr = .3; sh.moveTo(-a + rr, b0); sh.lineTo(a - rr, b0); sh.quadraticCurveTo(a, b0, a, b0 + rr); sh.lineTo(a, b1 - rr); sh.quadraticCurveTo(a, b1, a - rr, b1); sh.lineTo(-a + rr, b1); sh.quadraticCurveTo(-a, b1, -a, b1 - rr); sh.lineTo(-a, b0 + rr); sh.quadraticCurveTo(-a, b0, -a + rr, b0);
+  for (let c = 0; c < 7; c++) for (let r = 0; r < 6; r++) { const h = new T.Path(); h.absarc(X(c), Y(r), .405, 0, Math.PI * 2, true); sh.holes.push(h); }
+  const bg = new T.ExtrudeGeometry(sh, {depth:.34, bevelEnabled:true, bevelSize:.035, bevelThickness:.05, bevelSegments:2, curveSegments:18}); const bd = s.add(bg, s.M('#1a46e0', {roughness:.22, envMapIntensity:1.1}), 0, 0, -.02);
+  s.add(new T.PlaneGeometry(7.4, 6.05), s.M('#122a80', {roughness:.8}), 0, 3.06, -.34, s.sc, 2); for (const x of [-3.95, 3.95]) { s.add(s.rb(.36, 6.6, .9, .12), s.M('#1a3fc4', {roughness:.25}), x, 3.3, .1); s.add(s.rb(.7, .26, 2.2, .1), s.M('#1a3fc4', {roughness:.25}), x, .13, .1); }
+  const DT = {}, face = p => { if (DT[p]) return DT[p]; const n = v0.ps[p], h = s.headTex(n), c = s.deep(n), draw = g => { const d = g.createRadialGradient(110, 90, 20, 128, 128, 130); d.addColorStop(0, '#fff'); d.addColorStop(.25, c); d.addColorStop(1, '#' + s.shade(c, .6).getHexString()); g.fillStyle = d; g.fillRect(0, 0, 256, 256); g.lineWidth = 7; g.strokeStyle = '#ffffff90'; g.beginPath(); g.arc(128, 128, 106, 0, 7); g.stroke(); g.strokeStyle = '#00000038'; g.beginPath(); g.arc(128, 128, 113, 0, 7); g.stroke(); g.save(); g.beginPath(); g.arc(128, 128, 101, 0, 7); g.clip(); g.translate(0, 8); if (h.im) { const k = 196 / h.im.height; g.drawImage(h.im, 128 - h.im.width * k / 2, 34, h.im.width * k, 196); } else g.drawImage(h.c, 40, 30, 176, 200); g.restore(); }, x = s.tex(256, 256, draw); x.center.set(.5, .5); x.rotation = Math.PI / 2; h.on.push(() => { if (!s.dead) { draw(x.image.getContext('2d')); x.needsUpdate = true; } }); return DT[p] = x; };
+  const dg = s.cyl(.45, .45, .24, 40), disc = p => { const m = s.M(s.deep(v0.ps[p]), {roughness:.28}), f = s.M('#fff', {roughness:.3, map:face(p), emissive:'#fff', emissiveMap:face(p), emissiveIntensity:.22}), d = new T.Mesh(dg, [m, f, m]); d.rotation.x = Math.PI / 2; d.castShadow = true; d.receiveShadow = true; d.p = p; const g = s.grp(); g.add(d); g.d = d; g.f = f; return g; };
+  const cells = {}, hov = [disc(0), disc(1)]; hov.forEach(h => { h.visible = false; h.scale.setScalar(1.05); }); const lit = s.add(new T.PlaneGeometry(.98, 6), new T.MeshBasicMaterial({color:'#fff', transparent:true, opacity:.0, depthWrite:false, toneMapped:false}), 0, 3.06, .42, s.sc, 0), arr = s.label('▼', .6, 0, 6.25, .5, s.sc, {c:'#ffd23f'}); arr.visible = false;
+  let hc = 3, can = false, held = false, cur = -1, win = null, over = false; const drop = (p, c, r, own) => { const i = r * 7 + c; if (cells[i]) return Promise.resolve(); const d = disc(p); cells[i] = d; d.position.set(X(c), own ? hov[p].position.y : 7, 0); const y0 = d.position.y, y1 = Y(r); let n = 0, ly = 9, up = false; return s.tw(260 + 95 * r + 220, k => { d.position.y = y0 + (y1 - y0) * k; const g = d.position.y; if (g > ly + .002 && !up) { up = true; n++; if (n < 3) snd.play('thud'); if (n === 1) { vib(15); s.shake(.035); s.burst([X(c), y1 - .4, .5], {n:5, c:['#fff'], sp:1.2, up:1, sz:.14, life:.4}); } } if (g < ly) up = false; ly = g; }, 'bo').then(() => { if (!n) snd.play('thud'); }); };
+  s.tick((d, t) => { hov.forEach((h, p) => { h.visible = cur === p && !over && !G.run && (p !== G.v.me || can); const x = X(p === G.v.me ? hc : 3 + Math.round(Math.sin(t * .8) * 2.4)); h.position.x += (x - h.position.x) * Math.min(1, d * 13); h.position.y = 6.72 + Math.sin(t * 4) * .06; h.rotation.y = Math.sin(t * 2.2) * .35; }); lit.position.x += (X(hc) - lit.position.x) * Math.min(1, d * 16); lit.material.opacity = can ? held ? .26 : .1 + .05 * Math.sin(t * 5) : 0; if (win) win.forEach((i, k) => { const c = cells[i]; if (c) { c.position.z = .28 + Math.sin(t * 6 + k * .6) * .1; c.scale.setScalar(1.08); c.f.emissiveIntensity = .5 + .35 * Math.sin(t * 6 + k * .6); } }); });
+  s.view([-.05, .09, 1], [0, 3.5, 0], 8.7, 7.9); const row = (b, c) => { for (let r = 5; r >= 0; r--) if (b[r * 7 + c] < 0) return r; return -1; };
+  const col = e => { const p = s.plane(e, [0, 0, 1], -.3); return p ? Math.max(0, Math.min(6, Math.round(p.x + 3))) : hc; };
+  return {
+    set(v, G){ over = v.over; cur = v.act.length ? v.act[0] : -1; can = gcan(); if (!G.run) v.v.b.forEach((p, i) => { if (p >= 0 && !cells[i]) { const d = disc(p); d.position.set(X(i % 7), Y(Math.floor(i / 7)), 0); cells[i] = d; } }); if (can && row(v.v.b, hc) < 0) hc = [3,2,4,1,5,0,6].find(c => row(v.v.b, c) >= 0) ?? hc; },
+    ptr(k, e){ if (!can) return; if (k === 'cancel') { held = false; return; } const c = col(e); if (k === 'down') held = true; if (k === 'move' && !held) return; if (c !== hc) { hc = c; snd.play('tick'); vib(6); } if (k === 'up' && held) { held = false; this.go(hc); } },
+    go(c){ const b = G.show.v.b, r = row(b, c); if (r < 0) { snd.play('nope'); return; } can = false; hc = c; const p = G.v.me; hov[p].position.x = X(c); G.anim = drop(p, c, r, true); gmMove(c); },
+    drop: (p, i) => drop(p, i % 7, Math.floor(i / 7)),
+    async win_(l){ win = l; for (const i in cells) if (!l.includes(Number(i))) { cells[i].d.material.forEach(m => m.color.multiplyScalar(.45)); cells[i].f.emissiveIntensity = .05; } const c = l.reduce((a, i) => [a[0] + X(i % 7) / 4, a[1] + Y(Math.floor(i / 7)) / 4], [0, 0]); snd.play('slam', 3); s.shake(.12); l.forEach(i => s.burst([X(i % 7), Y(Math.floor(i / 7)), .6], {n:9, c:['#ffd23f', '#fff'], sp:2.5, sz:.25, tx:'star'})); await s.view([.12, .06, 1], [c[0] * .6, 1 + c[1] * .65, 0], 6.6, 6.2, 900); await s.wait(800); }
+  };
+};
+
+/* ---------- צוללות: שני ימים, והמצלמה טסה לים שבו קורה משהו ---------- */
+SC.sub = s => {
+  const {T, G} = s, v0 = G.show, N = 6, D2 = -15; s.bg('#0d1c4a', '#3b5fa8', '#ffb27a', '#0b4f78'); s.sc.fog = new T.Fog('#1d5c8c', 24, 48); s.light({p:[-5, 10, 5], i:2.6, sun:'#ffe2bd', sky:'#bfe3ff', gr:'#0a3a5c', hi:1.15, r:6});
+  const wt = s.water(26, 40, -8, 0, {nx:34, ny:52, a:.06}), wave = wt.h;
+  const flr = s.add(new T.PlaneGeometry(40, 60), s.B('#042c4c', {fog:true}), 0, -2.2, -8, s.sc, 0); flr.rotation.x = -Math.PI / 2;
+  const sea = (z, mine) => {
+    const g = s.grp(0, 0, z), ln = new T.LineBasicMaterial({color:mine ? '#d8f6ff' : '#7dffcf', transparent:true, opacity:mine ? .5 : .62, toneMapped:false}), p = []; for (let i = 0; i <= N; i++) { p.push(i - 3, 0, -3, i - 3, 0, 3, -3, 0, i - 3, 3, 0, i - 3); } const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(p, 3)); const l = new T.LineSegments(lg, ln); l.position.y = .16; g.add(l);
+    const fr = s.M(s.deep(v0.ps[mine ? v0.me : 1 - v0.me]), {roughness:.35}); for (const [x, zz, w, d] of [[0, -3.14, 6.55, .28], [0, 3.14, 6.55, .28], [-3.14, 0, .28, 6], [3.14, 0, .28, 6]]) { const m = s.add(new T.CapsuleGeometry(.14, Math.max(w, d) - .28, 5, 12), fr, x, .12, zz, g); m.rotation.set(d > w ? Math.PI / 2 : 0, 0, d > w ? 0 : Math.PI / 2); }
+    if (!mine) { const pl = s.add(new T.PlaneGeometry(6, 6), s.B('#062b2c', {transparent:true, opacity:.6}), 0, .13, 0, g, 0); pl.rotation.x = -Math.PI / 2; const sw = s.add(new T.CircleGeometry(4.24, 48), new T.MeshBasicMaterial({transparent:true, opacity:.5, depthWrite:false, blending:T.AdditiveBlending, toneMapped:false, map:s.tex(256, 256, c => { const q = c.createConicGradient(0, 128, 128); q.addColorStop(0, '#2fffa8'); q.addColorStop(.16, '#0a3a2a'); q.addColorStop(.3, '#000'); q.addColorStop(1, '#000'); c.fillStyle = q; c.fillRect(0, 0, 256, 256); }, 'sweep')}), 0, .15, 0, g, 0); sw.rotation.x = -Math.PI / 2; const cl = [new T.Plane(new T.Vector3(1, 0, 0), 3), new T.Plane(new T.Vector3(-1, 0, 0), 3), new T.Plane(new T.Vector3(0, 0, 1), 3 - z), new T.Plane(new T.Vector3(0, 0, -1), 3 + z)]; sw.material.clippingPlanes = cl; s.tick(d => { sw.rotation.z -= d * 1.5; }); for (const r of [1, 2]) { const o = s.add(new T.RingGeometry(r - .015, r + .015, 48), s.B('#2fffa8', {transparent:true, opacity:.35}), 0, .15, 0, g, 0); o.rotation.x = -Math.PI / 2; } }
+    return g;
+  };
+  const A = sea(0, true), B = sea(D2, false); document.getElementById('gmc'); const cx = i => i % N - 2.5, cz = i => Math.floor(i / N) - 2.5;
+  // צוללת: גוף, פס, חרטום עם שיניים, צריח עם פתח, פריסקופ, אשנבים ומדחף
+  const sub = (n, len, own) => {
+    const g = s.grp(), c = s.deep(n), hull = s.M(c, {roughness:.24, metalness:.25, envMapIntensity:1.2}), dk = s.M(s.shade(c, .42), {roughness:.4, metalness:.3}), br = s.M('#e8b64a', {metalness:.85, roughness:.25}), L = len - .3, r = .33, glw = s.B('#fff2a8'), wht = s.M('#fff', {roughness:.2}), blk = s.M('#1b1130');
+    const h = s.add(new T.CapsuleGeometry(r, L - 2 * r, 10, 26), hull, 0, 0, 0, g); h.rotation.z = Math.PI / 2; const be = s.add(new T.CapsuleGeometry(r * .985, L - 2 * r, 8, 22), dk, 0, -.035, 0, g, 0); be.rotation.z = Math.PI / 2; be.scale.set(1, 1, 1);
+    for (const x of len > 2 ? [-L * .3, L * .3] : [-L * .28]) { const t = s.add(new T.TorusGeometry(r + .004, .028, 8, 28), br, x, 0, 0, g, 0); t.rotation.y = Math.PI / 2; }
+    const tx = len > 2 ? .1 : .12, tw = s.add(s.rb(.62, .36, .36, .14, .05), hull, tx, .43, 0, g); const rim = s.add(new T.TorusGeometry(.17, .04, 8, 20), br, tx, .63, 0, g, 0); rim.rotation.x = Math.PI / 2;
+    const ps = s.grp(tx - .4, .5, -.05, g); s.add(s.cyl(.032, .032, .5, 10), br, 0, .22, 0, ps); const pe = s.add(s.cyl(.045, .045, .2, 10), br, .07, .47, 0, ps); pe.rotation.z = Math.PI / 2; s.add(s.sph(.04, 8), s.B('#9ff3ff'), .17, .47, 0, ps, 0); s.tick((d, t) => { ps.rotation.y = Math.sin(t * .9 + len) * 1.4; });
+    for (const z of [-1, 1]) for (let i = 0; i < (len > 2 ? 4 : 2); i++) { const x = (i - (len > 2 ? 1.5 : .5)) * .46, q = s.add(s.cyl(.092, .092, .05, 18), br, x, .07, z * (r - .015), g, 0); q.rotation.x = Math.PI / 2; const w = s.add(s.cyl(.062, .062, .06, 16), glw, x, .07, z * (r - .005), g, 0); w.rotation.x = Math.PI / 2; }
+    const pr = s.grp(-L / 2 - .07, 0, 0, g); s.add(s.sph(.06, 10), br, 0, 0, 0, pr); for (let i = 0; i < 4; i++) { const b = s.add(new T.BoxGeometry(.03, .27, .11), br, 0, 0, 0, pr); b.geometry.translate(0, .15, 0); b.rotation.x = i * Math.PI / 2; } for (const [y, z] of [[.26, 0], [-.26, 0], [0, .26], [0, -.26]]) { const f = s.add(new T.BoxGeometry(.24, y ? .28 : .035, z ? .28 : .035), dk, -L / 2 + .16, y, z, g); }
+    for (const z of [-1, 1]) { const e = s.add(s.sph(.085, 12), wht, L / 2 - .2, .15, z * .2, g, 0), p = s.add(s.sph(.045, 8), blk, L / 2 - .135, .165, z * .235, g, 0); }
+    const hd = s.head(n, .95, tx, .56, 0, g); hd.center.set(.5, .1); s.tick((d, t) => { pr.rotation.x += d * 7; if (!g.down) { hd.material.rotation = Math.sin(t * 1.8 + len) * .12; } }); g.hd = hd; g.len = len; s.merge(g); s.merge(pr); s.merge(ps); g.mt = [hull, dk]; return g;
+  };
+  const place = (g, l, z) => { const vt = l[1] - l[0] === N, a = l[0], b = l[l.length - 1]; g.position.set((cx(a) + cx(b)) / 2, .1, z + (cz(a) + cz(b)) / 2); g.rotation.y = vt ? Math.PI / 2 : 0; g.base = g.position.clone(); g.ry = g.rotation.y; };
+  const bob = g => s.tick((d, t) => { if (g.down || g.hold) return; const p = g.base; if (!p) return; g.position.y = .12 + wave(p.x, p.z, t) * 1.2 + (g.ex || 0); g.rotation.z = Math.sin(t * 1.4 + p.x) * .045; g.rotation.x = Math.sin(t * 1.1 + p.z) * .04; });
+  // קצף סביב כל צוללת, וגלים קטנים מאחורי המדחף
+  const foam = g => { const m = s.add(new T.PlaneGeometry(g.len + .75, 1.45), new T.MeshBasicMaterial({map:s.tex(256, 128, c => { c.filter = 'blur(5px)'; c.strokeStyle = '#fff'; c.lineWidth = 9; c.beginPath(); c.ellipse(128, 64, 100, 38, 0, 0, 7); c.stroke(); c.filter = 'none'; for (let i = 0; i < 90; i++) { const a = Math.random() * 6.283, k = .9 + Math.random() * .22; c.fillStyle = `rgba(255,255,255,${.3 + Math.random() * .6})`; c.beginPath(); c.arc(128 + Math.cos(a) * 104 * k, 64 + Math.sin(a) * 41 * k, 1 + Math.random() * 3.4, 0, 7); c.fill(); } }, 'foam'), transparent:true, depthWrite:false, toneMapped:false}), 0, 0, 0, s.sc, 0); m.rotation.x = -Math.PI / 2; m.renderOrder = 2; let k = Math.random(); s.tick((d, t) => { m.position.set(g.position.x, .09, g.position.z); m.rotation.z = g.rotation.y; const q = 1 + Math.sin(t * 2.4 + g.len) * .04; m.scale.set(q, q, 1); m.material.opacity = Math.max(0, .75 - Math.abs(g.position.y - .12) * 1.1) * (g.down ? .5 : 1); k += d; if (k > .32 && !g.down && !g.hold && at === 'me') { k = 0; const c = Math.cos(g.rotation.y), z = -Math.sin(g.rotation.y), L = g.len / 2 + .05; s.burst([g.position.x - c * L, .12, g.position.z - z * L], {n:2, c:['#fff', '#d8f6ff'], sp:.35, up:.5, sz:.2, life:.8, g:.8, gr:1, op:.8}); } }); };
+  // לסדר לבד: גוררים צוללת, לחיצה מסובבת. הריבועים מתחת אומרים אם יש מקום
+  const gh = Array.from({length:3}, () => { const m = s.add(new T.PlaneGeometry(.94, .94), s.B('#5cf0b9', {transparent:true, opacity:.6, depthTest:false}), 0, .18, 0, s.sc, 0); m.rotation.x = -Math.PI / 2; m.renderOrder = 3; m.visible = false; return m; });
+  const okL = (l, i, all) => { const a = l.map(c => Math.floor(c / N)), b = l.map(c => c % N); return l.every(c => c >= 0 && c < 36) && (a.every(x => x === a[0]) || b.every(x => x === b[0])) && l.every((c, k) => !k || c - l[k - 1] === (a[0] === a[1] ? 1 : N)) && !all.some((q, j) => j !== i && q.some(c => l.includes(c))); };
+  const mkL = (col, row, vt, n) => { col = Math.max(0, Math.min(vt ? N - 1 : N - n, col)); row = Math.max(0, Math.min(vt ? N - n : N - 1, row)); return Array.from({length:n}, (_, k) => (row + (vt ? k : 0)) * N + col + (vt ? 0 : k)); };
+  let dg = null; const show = (l, ok) => gh.forEach((m, k) => { m.visible = !!l && k < l.length; if (l && k < l.length) { m.position.set(cx(l[k]), .18, cz(l[k])); m.material.color.set(ok ? '#5cf0b9' : '#ff4141'); } });
+  const arrange = (k, e) => {
+    const L = G.ships; if (!L || !mine) return; const pt = () => s.plane(e, [0, 1, 0], -.16);
+    if (k === 'down') { let b = 46; dg = null; L.forEach((l, i) => l.forEach((c, q) => { for (const h of [.2, .75]) { const [x, y] = s.px([cx(c), h, cz(c)]), d = Math.hypot(x - e.clientX, y - e.clientY); if (d < b) { b = d; dg = {i, q}; } } })); if (dg) { dg.p = pt(); dg.x = e.clientX; dg.y = e.clientY; dg.l = L[dg.i]; } return; }
+    if (!dg) return; const l = L[dg.i], g = mine[dg.i], vt = l[1] - l[0] === N, n = l.length;
+    if (k === 'move') { if (!dg.mv && Math.hypot(e.clientX - dg.x, e.clientY - dg.y) < 9) return; const p = pt(); if (!p || !dg.p) return; if (!dg.mv) { dg.mv = true; g.hold = true; snd.play('whoosh'); vib(8); } const x = p.x - dg.p.x, z = p.z - dg.p.z; g.position.set(g.base.x + x, .75, g.base.z + z); const c = mkL(l[0] % N + Math.round(x), Math.floor(l[0] / N) + Math.round(z), vt, n); if (c[0] !== dg.l[0]) { snd.play('tick'); vib(5); } dg.l = c; show(c, okL(c, dg.i, L)); return; }
+    const d = dg; dg = null; show(null); let to = null;
+    if (k === 'cancel') { if (d.mv) key = ''; } else if (d.mv) { if (okL(d.l, d.i, L)) to = d.l; } else { const c = l[d.q], q = Math.floor(n / 2); for (const [a, b] of [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [0, -2], [0, 2], [-2, 0], [2, 0]]) { const m = mkL(c % N - (vt ? q : 0) + a, Math.floor(c / N) - (vt ? 0 : q) + b, !vt, n); if (okL(m, d.i, L)) { to = m; break; } } }
+    if (to) { G.ships = L.map((x, i) => i === d.i ? to : x); snd.play('thud'); vib(14); s.burst([cx(to[0]), .2, cz(to[0])], {n:8, c:['#fff', '#bfeeff'], sp:1, up:2.4, sz:.18, life:.6, g:9}); } else { snd.play('nope'); }
+    g.hold = false; const f = g.position.clone(); key = ''; fleet(G.ships); if (d.mv) { g.position.copy(f); }
+  };
+  let mine = null, key = ''; const fleet = l => { const k = JSON.stringify(l); if (k === key) return; const old = mine; key = k; if (!old) { mine = l.map(x => { const g = sub(v0.ps[v0.me], x.length, true); bob(g); foam(g); return g; }); } mine.forEach((g, i) => { const from = g.base ? g.position.clone() : null, r0 = g.rotation.y; place(g, l[i], 0); g.l = l[i]; if (from) { const to = g.base.clone(), r1 = g.ry; g.hold = true; s.tw(420, q => { g.position.lerpVectors(from, to, q); g.position.y = .15 + Math.sin(q * Math.PI) * 1.1; g.rotation.y = r0 + (r1 - r0) * q; }, 'io').then(() => { g.hold = false; }); } else { g.ex = 3; s.tw(600 + i * 160, q => { g.ex = 3 * (1 - q); }, 'bo'); } }); };
+  const mk = {}, fires = []; const mark = (z, i, hit) => { const k = z + '_' + i; if (mk[k]) return; const x = cx(i), zz = z + cz(i); if (hit) { const f = {x, y:.4, z:zz, t:0}; mk[k] = f; if (z) { const m = s.add(new T.PlaneGeometry(.94, .94), s.B('#ff5a1e', {transparent:true, opacity:.55}), x, .19, zz, s.sc, 0); m.rotation.x = -Math.PI / 2; const h = s.add(s.rb(.6, .28, .5, .12), s.M('#3b3a48', {roughness:.8}), x, .2, zz); h.rotation.set(.2, s.rnd(0, 3), .25); f.m = [m, h]; } fires.push(f); } else { const g = s.grp(x, .2, zz); const r = s.add(new T.TorusGeometry(.2, .075, 10, 24), s.M('#fff', {roughness:.4}), 0, 0, 0, g); r.rotation.x = Math.PI / 2; for (let j = 0; j < 4; j++) { const q = s.add(new T.TorusGeometry(.2, .078, 10, 8, .45), s.M('#ff4141', {roughness:.4}), 0, 0, 0, g, 0); q.rotation.set(Math.PI / 2, 0, j * Math.PI / 2); } s.tick((d, t) => { g.position.y = .15 + wave(x, zz, t); g.rotation.z = Math.sin(t * 2 + x) * .12; }); mk[k] = {g}; } };
+  let fk = 0; s.tick((d, t) => { fk += d; if (fk < .11) return; fk = 0; fires.forEach(f => { if (Math.abs(f.z - s.v.p.z) > 8) return; if (Math.random() < .55) s.burst([f.x, f.y, f.z], {n:1, c:['#ff9a2e', '#ffd23f'], sp:.2, up:1.1, sz:.42, life:.45, g:-1, add:true}); if (Math.random() < .3) s.burst([f.x, f.y + .25, f.z], {n:1, c:['#3a3348', '#6a6378'], sp:.15, up:1, sz:.4, life:1.3, g:-.5, tx:'puff', gr:1.5, op:.75}); }); });
+  const dead = {}; const sinkMine = (l, now) => { const g = mine && mine.find(m => m.l && m.l[0] === l[0]); if (!g || g.down) return; g.down = true; g.mt.forEach(m => m.color.multiplyScalar(.45)); g.hd.material.rotation = .5; const y0 = g.position.y; s.tw(now ? 1 : 1100, q => { g.position.y = y0 - q * .28; g.rotation.x = q * .55; g.rotation.z = q * .2; }, 'out'); };
+  const sinkHis = (l, now, alive) => { const k = l[0]; if (dead[k]) return; dead[k] = 1; l.forEach(i => { const f = mk[D2 + '_' + i]; if (f && f.m) f.m.forEach(m => { m.visible = false; }); }); const g = sub(v0.ps[1 - v0.me], l.length); place(g, l, D2); g.down = true; if (!alive) { g.mt.forEach(m => m.color.multiplyScalar(.5)); g.hd.material.rotation = -.5; } s.tw(now ? 1 : 800, q => { g.position.y = -1.4 + q * (alive ? 1.55 : 1.4); g.rotation.x = alive ? 0 : -q * .5; }, 'back'); };
+  const cur = s.grp(0, .24, D2); { const m = s.B('#ffd23f', {transparent:true, opacity:.95, depthTest:false}); for (let i = 0; i < 4; i++) { const g = s.grp(0, 0, 0, cur); g.rotation.y = i * Math.PI / 2; s.add(new T.BoxGeometry(.34, .05, .08), m, -.3, 0, -.46, g, 0); s.add(new T.BoxGeometry(.08, .05, .34), m, -.46, 0, -.3, g, 0); } } cur.visible = false;
+  let can = false, pk = -1, held = false, at = 'me'; s.tick((d, t) => { cur.visible = pk >= 0; if (pk >= 0) { cur.position.x += (cx(pk) - cur.position.x) * Math.min(1, d * 18); cur.position.z += (D2 + cz(pk) - cur.position.z) * Math.min(1, d * 18); cur.scale.setScalar(1 + Math.sin(t * 8) * .06); } });
+  const look = (w, ms = 900) => { if (at === w && ms) return Promise.resolve(); at = w; return s.view([0, 1.28, 1], [0, 0, (w === 'me' ? 0 : D2) - .1], 7, 6.4, ms); }; look('me', 0);
+  const cell = e => { const p = s.plane(e, [0, 1, 0], -.16); if (!p) return -1; const x = Math.floor(p.x + 3), z = Math.floor(p.z - D2 + 3); return x >= 0 && x < 6 && z >= 0 && z < 6 ? z * 6 + x : -1; };
+  const sync = v => { const w = v.v; w.my.forEach(([i, h]) => mark(D2, i, h)); w.his.forEach(([i, h]) => mark(0, i, h)); w.sunk.forEach(l => sinkHis(l, true)); w.lost.forEach(l => sinkMine(l, true)); };
+  return {
+    set(v, G){ if (G.run) return; const w = v.v; if (!w.mine) fleet(G.pend || (G.ships ||= gship())); else { fleet(w.mine); if (w.ready.every(Boolean)) { sync(v); if (v.over) { if (w.show) { look('him'); w.show.forEach(l => sinkHis(l, false, !w.sunk.some(x => x[0] === l[0]))); } } else look(w.cur === v.me ? 'him' : 'me'); } } can = gcan() && !!w.mine; if (!can && G.pend === null) pk = -1; },
+    ptr(k, e){ if (!G.show.v.mine) { if (gcan()) arrange(k, e); return; } if (!can) return; const i = cell(e), ok = i >= 0 && !G.show.v.my.some(h => h[0] === i); if (k === 'down') held = true; if (k === 'cancel') { held = false; pk = -1; return; } if (!held) return; if (ok && i !== pk) { pk = i; snd.play('tick'); vib(5); } if (!ok) pk = -1; if (k === 'up') { held = false; if (ok) this.go(i); } },
+    go(i){ can = false; pk = i; snd.play('pop', 4); gmMove(i); },
+    async fire(p, i, hit, sank, nx, say){
+      const me_ = p === nx.me, z = me_ ? D2 : 0; await look(me_ ? 'him' : 'me', 850); if (s.dead) return; pk = me_ ? i : -1; const x = cx(i), zz = z + cz(i);
+      const m = s.grp(); { const b = s.add(s.cyl(.13, .13, .62), s.M('#eef1f8', {metalness:.4, roughness:.25}), 0, 0, 0, m); const n = s.add(new T.ConeGeometry(.13, .28, 20), s.M('#ff4141', {roughness:.3}), 0, -.45, 0, m); n.rotation.x = Math.PI; for (let j = 0; j < 4; j++) { const f = s.add(new T.BoxGeometry(.04, .26, .22), s.M('#ff4141'), 0, 0, 0, m); f.geometry.translate(0, .26, .17); f.rotation.y = j * Math.PI / 2; } }
+      snd.play('slide', 0); let tr = 0; const sx = x + (me_ ? -1.6 : 1.6), a = new T.Vector3(sx, 7.5, zz + 1.5), b = new T.Vector3(x, .15, zz), dr = b.clone().sub(a).normalize(); m.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), dr); await s.tw(620, q => { m.position.lerpVectors(a, b, q); if (performance.now() - tr > 26) { tr = performance.now(); s.burst(m.position.clone().addScaledVector(dr, -.5).toArray(), {n:1, c:['#fff', '#ddd'], sp:.1, up:.1, sz:.34, life:.7, g:0, tx:'puff', gr:1.2, op:.8}); s.burst(m.position.clone().addScaledVector(dr, -.4).toArray(), {n:1, c:['#ffb03a'], sp:.1, up:0, sz:.42, life:.18, g:0, add:true}); } }, 'in'); s.sc.remove(m); if (s.dead) return; pk = -1;
+      if (hit) { s.boom([x, .4, zz], 1.05); s.shake(.22); snd.play('boom'); s.ring([x, .25, zz], '#ffd23f', 2.1); mark(z, i, 1); vib(me_ ? 40 : [60,40,120]); if (!me_) { setTimeout(() => snd.play('fart'), 260); mine?.forEach(g => { if (g.l.includes(i)) { g.hold = true; const y = g.position.y; s.tw(500, q => { g.position.y = y + Math.sin(q * Math.PI) * .5; g.rotation.x = Math.sin(q * 9) * .3 * (1 - q); }).then(() => { g.hold = false; }); } }); } else if (sank) setTimeout(() => snd.play('yay'), 260); say(sank ? me_ ? 'הטבעת צוללת!' : 'הטביעו לך צוללת' : me_ ? 'פגיעה! עוד תור' : 'נפגעת', me_ ? 'good' : 'bad'); if (sank) { await s.wait(350); (me_ ? nx.v.sunk : nx.v.lost).forEach(l => me_ ? sinkHis(l) : sinkMine(l)); if (me_) s.conf([x, 1.5, zz], 24); await s.wait(900); } }
+      else { s.burst([x, .2, zz], {n:26, c:['#fff', '#bfeeff', '#7fd4f2'], sp:1.3, up:6, sz:.24, life:.9, g:11, fl:.05}); s.burst([x, .3, zz], {n:6, c:['#e8faff'], sp:.6, up:2, sz:.8, life:.6, g:3, tx:'puff', gr:.8, op:.8}); s.ring([x, .22, zz], '#fff', 1.4); s.ring([x, .22, zz], '#bfeeff', .9, 1000); snd.play('pop', 0); say('מים', 'mid'); mark(z, i, 0); s.shake(.04); }
+      await s.wait(hit ? 850 : 750); say('');
+    }
+  };
+};
+
+/* ---------- איש תלוי: שניכם באוויר, על בלונים, מעל כרישים ---------- */
+SC.hang = s => {
+  const {T, G} = s, v0 = G.show; s.bg('#2b6fd6', '#6fb8ff', '#d9f0ff', '#9adcf0'); s.light({p:[4, 9, 7], i:2.6, sky:'#e6f4ff', gr:'#3a7f9c', hi:1.3, r:6});
+  const cl = s.tex(256, 128, g => { for (const [x, y, r] of [[70,78,40],[120,60,52],[175,74,42],[128,88,46]]) { const d = g.createRadialGradient(x, y - r * .3, r * .2, x, y, r); d.addColorStop(0, '#fff'); d.addColorStop(.75, '#f4faff'); d.addColorStop(1, '#dcecff00'); g.fillStyle = d; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }, 'cloud'); for (let i = 0; i < 9; i++) { const m = s.spr(cl, 1, 1, s.rnd(-7, 7), s.rnd(1.6, 8), s.rnd(-7, -3), s.sc, {opacity:.92}), z = s.rnd(1.6, 3.4), sp = s.rnd(.08, .25); m.scale.set(z * 2, z, 1); s.tick(d => { m.position.x += d * sp; if (m.position.x > 8) m.position.x = -8; }); }
+  s.spr(s.tex(128, 128, g => { const d = g.createRadialGradient(64, 64, 8, 64, 64, 64); d.addColorStop(0, '#fffef0'); d.addColorStop(.3, '#ffe88a'); d.addColorStop(.45, '#ffe88a60'); d.addColorStop(1, '#ffe88a00'); g.fillStyle = d; g.fillRect(0, 0, 128, 128); }, 'sun'), 4.5, 4.5, -3.1, 6.6, -7.5);
+  s.water(16, 9, .5, -.9, {nx:30, ny:16, a:.075, c:'#0a7cb8', op:.9});
+  // כריש: גוף, סנפיר, זנב, פה פתוח עם שיניים
+  const shark = () => { const g = s.grp(), sk = s.M('#5f7f98', {roughness:.35}), wh = s.M('#f2f6fa', {roughness:.5}), b = s.add(s.sph(.55, 24), sk, 0, 0, 0, g); b.scale.set(.8, 1.75, .8); const be = s.add(s.sph(.5, 20), wh, 0, .04, .16, g); be.scale.set(.72, 1.6, .7); const f = s.add(new T.ConeGeometry(.3, .7, 4), sk, 0, -.1, -.55, g); f.rotation.x = -1.9; f.scale.x = .3; for (const x of [-1, 1]) { const q = s.add(new T.ConeGeometry(.2, .75, 4), sk, x * .55, -.2, .05, g); q.rotation.z = x * -2; q.scale.z = .3; s.add(s.sph(.075, 10), s.M('#fff'), x * .3, .55, .3, g, 0); s.add(s.sph(.045, 8), s.M('#111'), x * .31, .57, .36, g, 0); } const m = s.add(s.sph(.3, 18), s.M('#7a1230', {roughness:.6}), 0, .72, .2, g, 0); m.scale.set(1, .75, .8); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, t = s.add(new T.ConeGeometry(.055, .15, 4), s.M('#fff'), Math.cos(a) * .26, .9, .2 + Math.sin(a) * .2, g, 0); t.rotation.x = Math.sin(a) * -.3; } return g; };
+  const fs_ = new T.Shape(); fs_.moveTo(-.42, 0); fs_.quadraticCurveTo(-.2, .5, .34, .74); fs_.quadraticCurveTo(.12, .4, .3, 0); const finG = new T.ExtrudeGeometry(fs_, {depth:.05, bevelEnabled:true, bevelSize:.03, bevelThickness:.035, bevelSegments:2}); const fin = i => { const g = s.grp(), f = s.add(finG, s.M('#46637a', {roughness:.35, side:T.DoubleSide}), 0, -.28, -.05, g); const o = i * 3.14; s.tick((d, t) => { const a = t * .7 + o, X = (i ? 1 : -1) * 1.28; g.position.set(X + Math.cos(a) * .85, -.66 + Math.sin(t * 3 + i) * .04, .5 + Math.sin(a) * .75); g.rotation.y = -a - Math.PI / 2; }); return g; }; const fins = [fin(0), fin(1)], SH = [shark(), shark()]; SH.forEach((g, i) => { g.position.set(i ? 1.28 : -1.28, -3, .4); g.visible = false; });
+  // האיש והבלונים שלו. צד ימין שלי
+  const guy = i => { const n = v0.ps[i], x = i === v0.me ? 1.28 : -1.28, g = s.grp(x, 1.1, 0), m = s.man(n, 0, -1.55, 0, .92, g, {hh:1.15}); m.aL.rotation.z = -2.72; m.aR.rotation.z = 2.72; const kn = [new T.Vector3(-.63, .2, .05), new T.Vector3(.63, .2, .05)], bl = []; [[0,.98,0],[-.42,.78,.1],[.42,.78,.1],[-.24,.62,-.35],[.26,.64,-.35],[-.62,.38,-.1],[.62,.38,-.1]].forEach((p, k) => { const b = s.grp(p[0] * 1.02, 1.62 + p[1], p[2], g), c = PAL[(k + i * 3) % 8], o = s.add(s.sph(.31, 24), s.M(c, {roughness:.12, envMapIntensity:1.4}), 0, 0, 0, b, 1); o.scale.y = 1.17; const t = s.add(new T.ConeGeometry(.07, .1, 10), s.M(c), 0, -.39, 0, b, 0); const lg = new T.BufferGeometry().setFromPoints([new T.Vector3(p[0] * 1.02, 1.62 + p[1] - .4, p[2]), new T.Vector3(p[0] * .75, 1.2, p[2] * .4), kn[k % 2]]), l = new T.Line(lg, new T.LineBasicMaterial({color:'#fff', transparent:true, opacity:.85})); g.add(l); bl.push({b, l, c, p, on:true}); });
+    const rt = s.add(new T.CircleGeometry(1.15, 40), new T.MeshBasicMaterial({color:'#ffd23f', transparent:true, opacity:0, depthWrite:false, toneMapped:false}), 0, .55, -1.2, g, 0); const o = {g, m, bl, x, n:HMAX, y:1.1, act:false, i, rt, fell:false}; s.tick((d, t) => { if (o.fell) return; o.yy = (o.yy ?? o.y) + (o.y - (o.yy ?? o.y)) * Math.min(1, d * 4); g.position.y = o.yy + Math.sin(t * 1.5 + i * 2) * .07; g.rotation.z = Math.sin(t * 1.2 + i) * .06; m.lL.rotation.x = Math.sin(t * (o.n < 3 ? 14 : 4) + i) * .45; m.lR.rotation.x = -m.lL.rotation.x; m.hd.material.rotation = Math.sin(t * (o.n < 3 ? 9 : 2) + i) * .08; const k = o.act ? 1.1 : .86; o.k = (o.k ?? k) + (k - (o.k ?? k)) * Math.min(1, d * 6); g.scale.setScalar(o.k); m.hd.material.color.setScalar(o.act || o.all ? 1 : .72); bl.forEach((q, j) => { q.b.rotation.z = Math.sin(t * 2 + j) * .06; }); }); return o; };
+  const P = [guy(0), guy(1)]; const low = n => -.15 + n / HMAX * 1.25; let ph = false; s.view([0, .04, 1], [0, 1.7, 0], 5.2, 5.7);
+  const pop = (o, n, quiet) => { while (o.n > n) { const q = o.bl[--o.n]; q.b.visible = q.l.visible = false; if (!quiet) { const p = new T.Vector3(); q.b.getWorldPosition(p); const a = p.toArray(); s.burst(a, {n:3, c:['#fff', '#fff6c8'], sp:.1, up:.1, sz:2.1, life:.16, g:0, add:true}); s.burst(a, {n:26, c:[q.c, q.c, '#fff'], sp:6.5, up:3, sz:.24, life:.8, g:9, tx:'star'}); s.burst(a, {n:5, c:['#fff'], sp:1.4, up:1, sz:.7, life:.5, g:0, tx:'puff', gr:1.2, op:.8}); s.ring(a, '#fff', 1.5, 420, false); snd.play('bang'); vib([70, 30, 40]); s.shake(.2); } } o.y = low(o.n); };
+  return {
+    P, set(v, G){ if (G.run) return; const w = v.v; if (w.me) { [[v.me, w.me], [1 - v.me, w.his]].forEach(([i, S]) => { pop(P[i], HMAX - S.miss, true); }); } P.forEach(o => { o.act = !!w.me && !v.over && v.act.includes(o.i); o.all = !w.me || v.over; }); const b = $('.gh2'); s.pad = b ? b.offsetHeight + 8 : 0; if (!!w.me !== ph) { ph = !!w.me; s.view([0, .04, 1], [0, ph ? 1.62 : 1.7, 0], 5.2, 5.7, 500); } },
+    async hit(i, ok, S, say){ const o = P[i]; P.forEach(q => { q.act = q === o; q.all = false; }); if (ok) { snd.play('ding'); s.burst([o.x, o.g.position.y + 1, .6], {n:10, c:['#ffd23f', '#fff'], sp:2, up:3, sz:.24, tx:'star'}); const y = o.y; o.y += .25; await s.wait(480); o.y = y; } else { const b = o.bl[HMAX - S.miss]; if (b && b.b.visible) { snd.play('stretch'); const bp = b.b.position.clone(); await s.tw(motion ? 420 : 120, k => { b.b.scale.setScalar(1 + k * .75); b.b.position.set(bp.x + Math.sin(k * 60) * .035 * k, bp.y + Math.cos(k * 47) * .03 * k, bp.z + k * .35); }, 'in'); } if (s.dead) return; pop(o, HMAX - S.miss); say('בום!', 'cnt'); const y = o.y; o.y -= .5; o.m.hd.material.color.setRGB(1, .75, .7); await s.wait(170); o.y = y; await s.wait(780); } },
+    async fall(i, mine){ const o = P[i], k = SH[i === v0.me ? 1 : 0]; o.fell = true; snd.play('slide', 0); fins.forEach(f => { f.visible = false; }); const y = o.g.position.y; await s.tw(720, q => { o.g.position.y = y + .35 * Math.sin(q * 3.1) - q * q * 1.5; o.g.rotation.z = q * .5; }, 'in'); if (s.dead) return; k.visible = true; k.position.x = o.x; s.tw(420, q => { k.position.y = -3 + q * 2.55; }, 'out'); s.burst([o.x, -.8, .6], {n:30, c:['#fff', '#bfeeff', '#7fd4f2'], sp:2, up:7, sz:.3, life:1.1, g:11}); s.shake(.25); snd.play('chomp'); vib([80,40,120]); await s.tw(420, q => { o.g.position.y = y - 1.5 - q * 1.6; o.g.scale.setScalar(1 - q * .5); }, 'in'); o.g.visible = false; snd.play('burp'); s.tw(900, q => { k.position.y = -.45 - q * 2.8; }, 'in'); await s.wait(800); },
+    async win(i){ const o = P[i]; o.act = true; o.all = true; s.conf([o.x, 2.4, .6], 40); snd.play('yay'); const y = o.y; o.y = y + .9; await s.wait(1100); }
+  };
+};
+
+/* ---------- רולטת פלוץ: שולחן, שש כריות, וענן ירוק ---------- */
+SC.fart = s => {
+  const {T, G} = s, v0 = G.show, ord = gOrder(v0), L = ord.length; s.bg('#0c2a18', '#1f6b35', '#7fc93c'); s.light({p:[3, 9, 6], i:2.1, sky:'#e8ffd0', gr:'#24502a', hi:1.05, r:6});
+  const sp = s.spot('#fff6c8', 130, [0, 7.5, 3.5], [0, 1, -2], .24); s.beam('#eaffb0', [-3.6, 7.5, -3], [-1.6, 0, -2], 1.5, .13); s.beam('#eaffb0', [3.6, 7.5, -3], [1.6, 0, -2], 1.5, .13);
+  const cu = s.add(new T.PlaneGeometry(18, 9, 60, 1), s.M('#7a123f', {roughness:.85}), 0, 3.5, -5, s.sc, 2); { const p = cu.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.array[i * 3 + 2] = Math.sin(p.array[i * 3] * 4.2) * .22; cu.geometry.computeVertexNormals(); }
+  const top = s.add(s.cyl(2.75, 2.75, .22, 56), s.M('#0f5a28', {roughness:.95}), 0, 0, .25); s.add(new T.TorusGeometry(2.75, .16, 14, 60), s.M('#5a2a10', {roughness:.3}), 0, .02, .25).rotation.x = Math.PI / 2; s.add(s.cyl(.5, .9, 2.2), s.M('#5e3218'), 0, -1.2, .25);
+  for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283, b = s.add(s.sph(.07, 8), s.B(i % 2 ? '#ffd23f' : '#ff4f8b'), Math.cos(a) * 2.77, .15, .25 + Math.sin(a) * 2.77, s.sc, 0); s.tick((d, t) => { b.material.color.set((Math.floor(t * 4) + i) % 2 ? '#fff3a8' : '#a02a50'); }); }
+  const men = {}, R0 = 3.05, sz = L < 5 ? .98 : L < 7 ? .84 : .72; ord.forEach((i, k) => { const a = (k - (L - 1) / 2) * (L > 1 ? Math.min(.62, 2.05 / (L - 1)) : 0), m = s.man(v0.ps[i], Math.sin(-a) * -R0 * -1, -.95, .25 - Math.cos(a) * R0 * .86 - .1, sz, s.sc, {legs:false}); m.a = a; m.x0 = m.position.x; m.y0 = m.position.y; men[i] = m; m.aL.rotation.x = m.aR.rotation.x = -.9; });
+  const pil = [], pinkT = k => s.txt(String(k + 1), .5, {c:'#fff'}); for (let i = 0; i < 6; i++) { const g = s.grp((i % 3 - 1) * 1.36, .12, .25 + (i < 3 ? -.72 : .72)), mt = s.M('#ff3f88', {roughness:.3}); const pts = [[0,0],[.42,.02],[.56,.13],[.585,.2],[.55,.28],[.36,.4],[0,.46]].map(p => new T.Vector2(...p)), c = new T.SplineCurve(pts), b = s.add(new T.LatheGeometry(c.getPoints(26), 40), mt, 0, 0, 0, g); const se = s.add(new T.TorusGeometry(.585, .028, 8, 40), s.M('#c92a68', {roughness:.4}), 0, .2, 0, g, 0); se.rotation.x = Math.PI / 2; const nz = s.add(s.cyl(.1, .17, .32, 18), mt, 0, .17, .66, g); nz.rotation.x = Math.PI / 2; const nr = s.add(new T.TorusGeometry(.1, .035, 8, 18), s.M('#c92a68'), 0, .17, .83, g, 0); const t = pinkT(i), l = s.spr(t.map, t.w, t.h, 0, .62, .12, g, {depthTest:false}); g.mt = mt; g.lb = l; g.i = i; g.b = b; g.sq = 1; pil.push(g); }
+  let can = false, pr = [], cur = -1, sus = -1; s.tick((d, t) => { pil.forEach((g, i) => { const p = pr.includes(i), k = sus === i ? .55 + Math.sin(t * 60) * .05 : p ? .3 : 1 + (can ? Math.sin(t * 5 + i) * .06 : 0); g.sq += (k - g.sq) * Math.min(1, d * 16); g.scale.set(1 + (1 - g.sq) * .28, g.sq, 1 + (1 - g.sq) * .28); g.lb.visible = !p && sus !== i; if (sus === i) { g.position.x = (i % 3 - 1) * 1.36 + Math.sin(t * 70) * .03; } }); ord.forEach((i, k) => { const m = men[i]; if (m.out) return; const on = cur === i; m.lift = (m.lift || 0) + ((on ? 1 : 0) - (m.lift || 0)) * Math.min(1, d * 7); m.position.y = m.y0 + m.lift * .22 + Math.sin(t * (on ? 6 : 1.6) + k) * (on ? .05 : .025); m.position.z = .25 - Math.cos(m.a) * R0 * .86 - .1 + m.lift * .25; m.scale.setScalar(sz * (1 + m.lift * .14)); m.hd.material.rotation = Math.sin(t * (on ? 5 : 1.5) + k) * .07; m.hd.material.color.setRGB(...(m.sick ? [.55, 1, .4] : [1, 1, 1]).map(x => x * (on || m.sick || cur < 0 ? 1 : .78))); }); if (cur >= 0 && men[cur]) { const m = men[cur]; sp.target.position.lerp(new T.Vector3(m.position.x, .8, m.position.z), Math.min(1, d * 6)); } });
+  s.view([0, .62, 1], [0, .9, -.35], 5.9, 5.3);
+  return {
+    set(v, G){ if (G.run) return; pr = v.v.pr.slice(); cur = v.over ? -1 : v.v.cur; can = gcan(); sus = G.pend ?? -1; ord.forEach(i => { const m = men[i]; if ((v.v.life[i] <= 0 || v.lf[i]) && !m.out) { m.out = true; m.visible = false; } }); pil.forEach((g, i) => { g.mt.color.set(pr.includes(i) ? '#7a6cab' : '#ff3f88'); }); },
+    ptr(k, e){ if (k !== 'up' || !can) return; let b = -1, bd = 70; pil.forEach((g, i) => { if (pr.includes(i)) return; const [x, y] = s.px([g.position.x, .3, g.position.z]), d = Math.hypot(x - e.clientX, y - e.clientY); if (d < bd) { bd = d; b = i; } }); if (b >= 0) { can = false; sus = b; snd.play('pop', 4); vib(12); gmMove(b); } },
+    async press(p, b, boom, life, nx, say){
+      cur = p; const m = men[p], g = pil[b], nm = p === nx.me ? 'אתה' : gname(nx.ps[p]); say(p === nx.me ? 'רגע האמת…' : `${nm} לוחץ…`, 'mid'); s.view([0, .55, 1], [g.position.x * .35, .85, -.2], 5.3, 4.7, 700); await s.wait(260); sus = b; snd.play('roll', .9); vib(20); m.aL.rotation.x = m.aR.rotation.x = -1.5; await s.wait(950); if (s.dead) return; const at = [g.position.x, .3, g.position.z];
+      if (boom) { sus = -1; pr = pr.concat(b); g.mt.color.set('#6fa82e'); snd.play('fart'); s.shake(.28); vib([80,40,80,40,200]); s.burst(at, {n:26, c:['#b7e34a', '#8fc92f', '#6fa82e', '#d9f58a'], sp:3.4, up:2.6, sz:1.1, life:1.9, g:-.4, tx:'puff', gr:1.7, op:.92}); s.burst(at, {n:14, c:['#eaffb0'], sp:6, up:3, sz:.3, life:.7, g:3}); say(p === nx.me ? 'הפלצת!' : `${nm} הפליץ!`, p === nx.me ? 'bad' : 'good'); m.sick = true; ord.forEach(i => { if (i !== p && !men[i].out) men[i].aL.rotation.x = men[i].aR.rotation.x = -2.5; });
+        for (let i = 0; i < 5; i++) { await s.wait(170); s.burst([m.position.x, 1 + i * .1, m.position.z + .6], {n:3, c:['#a6d83a', '#cdf07a'], sp:1, up:1.4, sz:.8, life:1.2, g:-.5, tx:'puff', gr:1.2, op:.8}); } if (s.dead) return;
+        if (life <= 0) { m.out = true; const y = m.position.y; snd.play('slide', 0); await s.tw(700, q => { m.position.y = y + Math.sin(q * 2.6) * 1.2 - q * q * 4; m.rotation.z = q * 5; m.hd.material.rotation = q * 5; }, 'in'); m.visible = false; } else await s.wait(500); m.sick = false; pr = []; pil.forEach(q => q.mt.color.set('#ff3f88')); }
+      else { sus = -1; pr = pr.concat(b); g.mt.color.set('#7a6cab'); snd.play('pop', 6); s.burst(at, {n:7, c:['#fff', '#e6ddff'], sp:1.4, up:1.6, sz:.3, life:.6, g:0, tx:'puff'}); say(p === nx.me ? 'ניצלת' : `${nm} ניצל`, p === nx.me ? 'good' : 'mid'); await s.wait(620); }
+      ord.forEach(i => { men[i].aL.rotation.x = men[i].aR.rotation.x = -.9; }); say(''); s.view([0, .62, 1], [0, .9, -.35], 5.9, 5.3, 500);
+    }
+  };
+};
+
+/* ---------- זריקה בהחלקה: הכיוון קובע ימינה ושמאלה, המהירות קובעת כמה חזק ----------
+   v = מהירות האצבע ברגע השחרור (מנורמל לגובה המסך), a = כמה היא סוטה הצידה. SW0 = החלקה ״בדיוק באמצע״ */
+const SW0 = 1.55, swp = v => Math.log(Math.max(.05, v) / SW0), swBar = q => { GM.pw = Math.max(.02, Math.min(.98, .5 + q * .42)); const el = $('.gpw i'); if (el) { el.style.bottom = GM.pw * 100 + '%'; el.classList.add('on'); } };
+const swiper = (s, fire) => { const o = {on:false, x:0, y:0, l:[]}; const vel = () => { const l = o.l, b = l[l.length - 1]; let a = l[0]; for (const p of l) if (b.t - p.t <= 95) { a = p; break; } if (a === b) a = l[Math.max(0, l.length - 2)]; const dt = Math.max(8, b.t - a.t), k = 800 / innerHeight; return {v:(a.y - b.y) / dt * k, dx:b.x - a.x, dy:a.y - b.y}; };
+  o.ptr = (k, e, can) => { if (!can) { o.on = false; return; } const p = {x:e.clientX, y:e.clientY, t:e.timeStamp || performance.now()}; if (k === 'down') { o.on = true; o.l = [p]; o.x = o.y = 0; return; } if (!o.on) return; if (k === 'cancel') { o.on = false; o.x = o.y = 0; return; }
+    if (k === 'move') for (const c of e.getCoalescedEvents?.() || []) if (c.timeStamp > o.l[o.l.length - 1].t) o.l.push({x:c.clientX, y:c.clientY, t:c.timeStamp}); if (p.t > o.l[o.l.length - 1].t || k === 'up') o.l.push(p); const f = o.l[0]; o.x = p.x - f.x; o.y = f.y - p.y;
+    if (k === 'up') { o.on = false; const {v, dx, dy} = vel(), up = o.y; const X = o.x; o.x = o.y = 0; if (up < 34 || v < .16 || dy <= 0) { if (Math.hypot(X, up) > 12) { snd.play('nope'); gmSay('מחליקים קדימה, למעלה', 'mid'); setTimeout(() => { if (GM === s.G && !s.G.run) gmSay(''); }, 1100); } return; } const a = (dx / Math.max(12, dy)) * .55 + (X / Math.max(30, up)) * .45; ls.set('mmh-sw', 1); fire(v, Math.max(-1.2, Math.min(1.2, a))); } };
+  return o; };
+
+/* ---------- דארטס: פאב, לוח אמיתי, שלושה חצים בתור ---------- */
+const DN = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+SC.darts = s => {
+  const {T, G} = s, v0 = G.show; s.bg('#1a0d0a', '#3a1c12', '#1a0d0a'); s.light({p:[-2.5, 6, 7], i:1.7, sun:'#ffe0b0', sky:'#ffe8c8', gr:'#3a1a10', hi:.75, r:4}); s.spot('#fff0cc', 70, [0, 4.6, 4.2], [0, 0, 0], .52);
+  const wall = s.add(new T.PlaneGeometry(13, 13), s.M('#fff', {roughness:.75, map:s.tex(512, 512, (g, w, h) => { for (let i = 0; i < 9; i++) { g.fillStyle = ['#6e3f26','#5d3520','#7a482c','#64391f'][i * 7 % 4]; g.fillRect(i * w / 9, 0, w / 9, h); g.fillStyle = '#0006'; g.fillRect(i * w / 9, 0, 3, h); } g.strokeStyle = '#2a120830'; for (let i = 0; i < 160; i++) { const x = Math.random() * w; g.lineWidth = Math.random() * 2; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 5, h * .3, x - 5, h * .6, x + 2, h); g.stroke(); } }, 'planks')}), 0, 0, -.32, s.sc, 2);
+  const neon = (t, c, x, y, z) => { const a = s.txt(t, z, {c:'#fff', st:c, bw:7}), m = s.add(new T.PlaneGeometry(a.w, a.h), new T.MeshBasicMaterial({map:a.map, transparent:true, toneMapped:false}), x, y, -.2, s.sc, 0); s.spr(s.tex(64, 64, g => { const d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, '#fff'); d.addColorStop(1, '#fff0'); g.fillStyle = d; g.fillRect(0, 0, 64, 64); }, 'gl2'), a.w * 1.5, z * 2.6, x, y, -.18, s.sc, {color:c, opacity:.35, blending:T.AdditiveBlending}); s.tick((d, t) => { m.material.opacity = Math.sin(t * 31) * Math.sin(t * 7.3) > .93 ? .45 : 1; }); }; neon('הבר של החבר׳ה', '#ff2f92', 0, 2.55, .62);
+  const RR = 1.5, cw = 1024, bn = NAMES.filter(n => !v0.ps.includes(n)), bf = (bn.length ? bn : NAMES)[v0.v.seed % (bn.length || 8)], bh = s.headTex(bf);
+  const face = g => { const c = cw / 2, R = c * .8, ring = (a, b, f) => { for (let i = 0; i < 20; i++) { const m = (i - 5) * Math.PI / 10; g.beginPath(); g.arc(c, c, R * b, m - Math.PI / 20, m + Math.PI / 20); g.arc(c, c, R * a, m + Math.PI / 20, m - Math.PI / 20, true); g.closePath(); g.fillStyle = f(i); g.fill(); } }; g.fillStyle = '#141014'; g.beginPath(); g.arc(c, c, c, 0, 7); g.fill(); const A = i => i % 2 ? '#f2e2bd' : '#1d181c', B2 = i => i % 2 ? '#0d6b36' : '#b8101c'; ring(.13, .55, A); ring(.55, .635, B2); ring(.635, .915, A); ring(.915, 1, B2);
+    g.strokeStyle = '#d9d9e0'; g.lineWidth = 2.5; for (const r of [.13, .55, .635, .915, 1]) { g.beginPath(); g.arc(c, c, R * r, 0, 7); g.stroke(); } for (let i = 0; i < 20; i++) { const m = (i - 4.5) * Math.PI / 10; g.beginPath(); g.moveTo(c + Math.cos(m) * R * .13, c + Math.sin(m) * R * .13); g.lineTo(c + Math.cos(m) * R, c + Math.sin(m) * R); g.stroke(); }
+    g.fillStyle = '#fff'; g.font = '900 68px Rubik'; g.textAlign = 'center'; g.textBaseline = 'middle'; DN.forEach((n, i) => { const m = (i - 5) * Math.PI / 10; g.fillText(n, c + Math.cos(m) * R * 1.12, c + Math.sin(m) * R * 1.12 + 4); });
+    g.fillStyle = '#0d6b36'; g.beginPath(); g.arc(c, c, R * .13, 0, 7); g.fill(); g.fillStyle = '#b8101c'; g.beginPath(); g.arc(c, c, R * .065, 0, 7); g.fill(); const k = R * .25 / 340; g.drawImage(bh.c, c - 150 * k, c - 176 * k, 300 * k, 340 * k); };
+  const ft = s.tex(cw, cw, face); ft.anisotropy = 8; bh.on.push(() => { if (!s.dead) { face(ft.image.getContext('2d')); ft.needsUpdate = true; } });
+  const b = s.grp(); const OR = RR / .8; const bd = s.add(s.cyl(OR, OR, .26, 72), [s.M('#17120f', {roughness:.9}), s.M('#fff', {roughness:.85, map:ft}), s.M('#17120f')], 0, 0, -.13, b); bd.rotation.set(Math.PI / 2, Math.PI / 2, 0, 'XYZ'); ft.center.set(.5, .5); ft.rotation = Math.PI / 2; bd.rotation.set(Math.PI / 2, 0, 0); s.add(new T.TorusGeometry(OR, .055, 12, 80), s.M('#b8bcc8', {metalness:.9, roughness:.25}), 0, 0, -.02, b); s.add(new T.TorusGeometry(OR + .2, .16, 14, 70), s.M('#101014', {roughness:.85}), 0, 0, -.16, b);
+  const dart = p => { const g = s.grp(), c = s.deep(v0.ps[p]), me_ = s.M('#d9dde8', {metalness:.95, roughness:.22}), cc = s.M(COL[v0.ps[p]], {roughness:.4, side:T.DoubleSide, emissive:c, emissiveIntensity:.55}); const n = s.add(new T.ConeGeometry(.012, .2, 10), me_, 0, 0, .1, g); n.rotation.x = -Math.PI / 2; const br = s.add(s.cyl(.036, .028, .36, 14), s.M('#c9a24a', {metalness:.9, roughness:.3}), 0, 0, .37, g); br.rotation.x = Math.PI / 2; for (let i = 0; i < 4; i++) { const r = s.add(new T.TorusGeometry(.036, .006, 6, 16), s.M('#3a2c12', {metalness:.6}), 0, 0, .27 + i * .065, g, 0); } const st = s.add(s.cyl(.015, .015, .26, 8), s.M('#15121c'), 0, 0, .66, g); st.rotation.x = Math.PI / 2; const sh = new T.Shape(); sh.moveTo(0, 0); sh.lineTo(.17, .09); sh.lineTo(.17, .28); sh.lineTo(0, .32); const fg = new T.ShapeGeometry(sh); for (let i = 0; i < 4; i++) { const f = new T.Mesh(fg, cc); f.castShadow = true; f.rotation.set(Math.PI / 2, i * Math.PI / 2, 0, 'ZXY'); const w = s.grp(0, 0, .72, g); w.rotation.z = i * Math.PI / 2; f.rotation.set(Math.PI / 2, 0, 0); w.add(f); } return g; };
+  let stuck = [], shown = 0, can = false, cur = -1; const A = swiper(s, (v, a) => { const q = swp(v); swBar(q); api.go(a * 3.1 + s.rnd(-.035, .035), Math.max(-1.7, Math.min(1.7, q * 1.75)) + s.rnd(-.035, .035)); }); const clear = async quick => { const l = stuck; stuck = []; if (!l.length) return; if (!quick) { snd.play('tick'); await s.tw(380, k => l.forEach((d, i) => { d.position.z = d.z0 + k * 2.2; d.position.y = d.y0 - k * k * (2 + i * .3); d.rotation.x = d.r0 - k; }), 'in'); } l.forEach(d => s.sc.remove(d)); };
+  const stick = (p, x, y) => { const d = dart(p); d.position.set(x * RR, y * RR, -.05); d.rotation.set(-.1 + y * .1, x * .12, 0); d.z0 = d.position.z; d.y0 = d.position.y; d.r0 = d.rotation.x; stuck.push(d); return d; };
+  const fly = async (p, x, y) => { const d = stick(p, x, y), a = new T.Vector3(p === G.v.me ? .25 : -1.2, -2.3, 5.2), e = d.position.clone(); snd.play('whoosh'); await s.tw(300, k => { d.position.lerpVectors(a, e, k); d.position.y += Math.sin(k * Math.PI) * .5; d.rotation.x = d.r0 + (.35 - k * .35); d.rotation.z = k * 9; }, 'lin'); const on = Math.hypot(x, y) < 1.25; snd.play('thud'); vib(20); s.shake(.03); s.burst([e.x, e.y, .05], {n:5, c:['#fff', '#ffd98a'], sp:1, up:.8, sz:.12, life:.35}); if (!on) { snd.play('boing'); s.tw(600, k => { d.position.z = e.z + k * .8; d.position.y = e.y - k * k * 4; d.rotation.x = d.r0 + k * 3; }, 'lin'); } else { const r = d.r0; s.tw(420, k => { d.rotation.x = r + Math.sin(k * 26) * .09 * (1 - k); }); } };
+  // החץ שביד: הולך אחרי האצבע
+  const hand = dart(v0.me); hand.scale.setScalar(1.3); let hk = 0;
+  s.tick((d, t) => { hand.visible = can; if (!can) { hk = 0; return; } hk = Math.min(1, hk + d * 4); const e = 1 - (1 - hk) ** 3; hand.position.set(.05 + A.x * .006, -2.6 + e * .95 + Math.sin(t * 2.2) * .02 + Math.max(-30, Math.min(90, A.y)) * .005, 2.4 + (A.on ? .15 : 0)); hand.rotation.set(.32 + Math.min(.4, Math.max(0, A.y) * .002), -A.x * .002 + Math.sin(t * 1.7) * .02, 0); });
+  s.view([0, -.02, 1], [0, .1, 0], 4.15, 5.2);
+  const api = {
+    set(v, G){ if (G.run) return; const l = v.v.log; if (shown < l.length) { shown = l.length; } can = gcan(); cur = v.v.cur; },
+    ptr(k, e){ A.ptr(k, e, can); },
+    go(x, y){ if (!can) return; can = false; const m = [x, y].map(q => Math.round(Math.max(-1.9, Math.min(1.9, q)) * 1000)); if (G.show.v.left === 3) clear(true); shown++; G.anim = fly(G.v.me, m[0] / 1000, m[1] / 1000); gmMove(m); },
+    async one(i, nx, say){ const [p, x, y, pts, mul, num, rd] = nx.v.log[i], pv = nx.v.log[i - 1], fresh = !pv || pv[0] !== p || pv[6] !== rd; if (i >= shown) { if (fresh) await clear(); shown = i + 1; await fly(p, x / 1000, y / 1000); } else if (G.anim) { await G.anim; G.anim = null; }
+      if (s.dead) return; const mine = p === nx.me, t = pts === 50 ? `בול! ${bf} בפנים` : pts === 25 ? 'כמעט בול! 25' : !pts ? 'לקיר…' : mul === 3 ? `טריפל ${num}! ${pts}` : mul === 2 ? `דאבל ${num}! ${pts}` : String(pts); say(t, pts >= 40 ? 'good' : pts ? 'mid' : 'bad'); if (pts >= 40) { snd.play(pts === 50 ? 'tada' : 'yay'); s.conf([x / 1000 * RR, y / 1000 * RR, .4], pts === 50 ? 44 : 20); s.shake(.1); s.ring([x / 1000 * RR, y / 1000 * RR, .15], '#ffd23f', 1.4, 700, false); } else snd.play(pts ? 'ding' : 'sad'); await s.wait(mine ? 620 : 900); const last = nx.v.log.slice(0, i + 1).filter(q => q[0] === p && q[6] === rd); if (last.length === 3) { const sum = last.reduce((a, q) => a + q[3], 0); say(`${mine ? 'סיימת עם' : gname(nx.ps[p]) + ' עשה'} ${sum}`, 'mid'); if (sum >= 100) snd.play('crowd', 1.2); await s.wait(1050); } say(''); }
+  }; return api;
+};
+
+/* ---------- ביר פונג: שולחן, כוסות, וכל כוס מגבירה את הרעידה ---------- */
+const CUPS = [[0, 0], [-.36, .62], [.36, .62], [-.72, 1.24], [0, 1.24], [.72, 1.24]];   // מהשפיץ (לכיוון אמצע השולחן) אחורה
+SC.pong = s => {
+  const {T, G} = s, v0 = G.show; s.bg('#0f0524', '#3d1160', '#c22f7a'); s.light({p:[-3, 9, 5], i:2.2, sky:'#ffd9f4', gr:'#2a0f4a', hi:.95, r:6.5}); s.spot('#7fd8ff', 90, [5, 7, 0], [0, 0, -1], .55); s.spot('#ff7ac8', 90, [-5, 7, -2], [0, 0, -1], .55);
+  const fl = s.add(new T.PlaneGeometry(26, 26), s.M('#251040', {roughness:.35, metalness:.2}), 0, -2.4, -2, s.sc, 2); fl.rotation.x = -Math.PI / 2;
+  const TZ = 4.1, tb = s.add(s.rb(3.4, TZ * 2, .16, .12, .03), s.M('#fff', {roughness:.3, map:null, color:'#0a5a3a'}), 0, -.1, 0); tb.rotation.x = -Math.PI / 2; const tt = s.add(new T.PlaneGeometry(3.3, TZ * 2 - .1), s.M('#fff', {roughness:.28, map:s.tex(256, 640, (g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, '#0c7a4c'); d.addColorStop(1, '#075c39'); g.fillStyle = d; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineWidth = 7; g.strokeRect(8, 8, w - 16, h - 16); g.beginPath(); g.moveTo(8, h / 2); g.lineTo(w - 8, h / 2); g.stroke(); g.save(); g.translate(w / 2, h / 2); g.fillStyle = '#ffffff30'; g.beginPath(); g.arc(0, 0, 62, 0, 7); g.fill(); g.restore(); }, 'ptab')}), 0, .002, 0, s.sc, 2); tt.rotation.x = -Math.PI / 2; for (const x of [-1.4, 1.4]) for (const z of [-3.5, 3.5]) s.add(s.cyl(.07, .05, 2.3), s.M('#c8ccd8', {metalness:.8, roughness:.3}), x, -1.3, z);
+  const db = s.grp(0, 5.4, -5), dm = s.add(new T.SphereGeometry(.75, 18, 12), new T.MeshStandardMaterial({color:'#fff', metalness:1, roughness:.08, flatShading:true, envMapIntensity:2.2}), 0, 0, 0, db, 0); const dots = Array.from({length:22}, (_, i) => s.spr(s.tex(64, 64, g => { const d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, '#fff'); d.addColorStop(1, '#fff0'); g.fillStyle = d; g.fillRect(0, 0, 64, 64); }, 'gl2'), .5, .5, 0, 0, -9, s.sc, {color:PAL[i % 8], opacity:.5, blending:T.AdditiveBlending})); s.tick((d, t) => { dm.rotation.y = t * .5; dots.forEach((m, i) => { const a = t * .25 + i * 1.9; m.position.set(Math.cos(a) * 7, 2 + Math.sin(a * 1.7 + i) * 3.6, -9); }); });
+  const cg = new T.LatheGeometry([[0,.0],[.215,.0],[.225,.02],[.31,.66],[.325,.68],[.31,.7],[.292,.67],[.21,.04]].map(p => new T.Vector2(...p)), 34), rd = s.M('#e02a35', {roughness:.28, side:T.DoubleSide}), wh = s.M('#fff', {roughness:.4, side:T.DoubleSide}), bm = s.M('#f0a81e', {roughness:.12, envMapIntensity:1.3}), fm = s.M('#fffbe8', {roughness:.8});
+  const cup = (x, z) => { const g = s.grp(x, 0, z); const o = s.add(cg, rd, 0, 0, 0, g); const i = s.add(s.cyl(.288, .22, .6, 30), wh, 0, .36, 0, g, 0); i.material = wh; i.geometry = new T.CylinderGeometry(.29, .22, .62, 30, 1, true); i.position.y = .37; for (const y of [.2, .44]) { const r = s.add(new T.TorusGeometry(.232 + y * .125, .011, 6, 32), rd, 0, y, 0, g, 0); r.rotation.x = Math.PI / 2; } const b = s.add(new T.CircleGeometry(.272, 28), fm, 0, .5, 0, g, 2); b.rotation.x = -Math.PI / 2; const b2 = s.add(new T.CircleGeometry(.2, 24), bm, 0, .503, 0, g, 0); b2.rotation.x = -Math.PI / 2; return s.merge(g); };
+  const pos = (own, i) => own ? [CUPS[i][0], 2.1 + CUPS[i][1]] : [-CUPS[i][0], -2.1 - CUPS[i][1]], C = [0, 1].map(o => CUPS.map((q, i) => cup(...pos(o === 0, i))));   // C[0] שלי, C[1] שלו
+  const him = s.man(gopp(v0), 0, -1.35, -4.75, 1.35, s.sc, {hh:1.35}), mg = s.sph(.115, 20), BT = s.M('#fff', {roughness:.3}), mkb = () => s.add(mg, BT, 0, 0, 0, s.sc, 1), ball = mkb(), bsd = s.blob(.17, 0, 0); ball.visible = false; let drink = 0; s.tick((d, t) => { him.position.y = -1.35 + Math.sin(t * 2.2) * .04; if (!drink) { him.hd.material.rotation = Math.sin(t * (1.4 + him.dr * .2)) * (.05 + him.dr * .035); him.aR.rotation.z = .35 + Math.sin(t * 2) * .05; } him.position.x = Math.sin(t * 1.1) * .05 * him.dr; bsd.visible = ball.visible && Math.abs(ball.position.x) < 1.7; bsd.position.set(ball.position.x, .015, ball.position.z); }); him.dr = 0;
+  let shown = 0, can = false, my = 0, pose = ''; const A = swiper(s, (v, a) => { const q = swp(v), w = my * .03 + .035; swBar(q); api.go(ball.position.x * 1.7 + a * 5.6 + s.rnd(-w, w), Math.max(-6.4, Math.min(1.2, -2.72 - q * 3.05)) + s.rnd(-w, w)); }), H0 = [0, 1.2, 3.8], AP = 1.75; const arc = (a, b, k, h = AP) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + 4 * h * k * (1 - k), a[2] + (b[2] - a[2]) * k];
+  // שיכור: הכדור נסחף והמצלמה מתנדנדת, יותר עם כל כוס ששתית
+  s.tick((d, t) => { s.roll = Math.sin(t * 1.15) * .0075 * my; if (can) { ball.visible = true; ball.position.set(H0[0] + Math.sin(t * 1.5) * .085 * my + A.x * .004, H0[1] + Math.sin(t * 3) * .04 + Math.max(-30, Math.min(80, A.y)) * .003, H0[2] - Math.max(0, Math.min(90, A.y)) * .003); } });
+  const cam = (w, ms = 800) => { if (pose === w) return; pose = w; w === 'me' ? s.view([0, .6, 1], [0, .75, -.75], 4.1, 6.2, ms) : s.view([0, .56, 1], [0, .55, .2], 4.5, 6.4, ms); }; cam('me', 0);
+  const sync = v => { v.v.cups.forEach((m, p) => { const o = p === v.me ? 0 : 1; CUPS.forEach((q, i) => { C[o][i].visible = !!(m >> i & 1); }); }); him.dr = 6 - [...Array(6).keys()].filter(i => v.v.cups[1 - v.me] >> i & 1).length; my = 6 - [...Array(6).keys()].filter(i => v.v.cups[v.me] >> i & 1).length; };
+  // זריקה: p זורק, c כוס או -1, x,z איפה נחת בעיניים של הזורק
+  const fly = async (own, c, x, z) => { const a = own ? H0 : [0, 1.35, -4.2], e = own ? [x, .7, z] : [-x, .7, -z], cg_ = c >= 0 ? C[own ? 1 : 0][c] : null; if (cg_) { e[0] = cg_.position.x; e[2] = cg_.position.z; } ball.visible = true; if (!own) { him.aR.rotation.x = -2.4; await s.wait(260); him.aR.rotation.x = -1; } snd.play('whoosh'); await s.tw(640, k => ball.position.set(...arc(a, e, k)), 'lin'); him.aR.rotation.x = 0; if (s.dead) return;
+    if (cg_) { snd.play('pop', 2); snd.play('pop', 8); s.burst([e[0], .72, e[2]], {n:20, c:['#ffd98a', '#f0a81e', '#fff'], sp:1.1, up:4.4, sz:.17, life:.7, g:11}); s.shake(.06); ball.visible = false; }
+    else { const rim = CUPS.some((q, i) => { const w = C[own ? 1 : 0][i]; return w.visible && Math.hypot(w.position.x - e[0], w.position.z - e[2]) < .5; }), d = [s.rnd(-1.6, 1.6), own ? -1.8 : 1.8]; if (rim) { snd.play('tick'); snd.play('tick'); } let y0 = rim ? .7 : .12; if (!rim) { await s.tw(90, k => { ball.position.y = .7 - k * .58; }, 'lin'); } snd.play('boing'); s.tw(900, k => { ball.position.set(e[0] + d[0] * k, y0 + Math.abs(Math.sin(k * 7)) * .9 * (1 - k) - (k > .7 ? (k - .7) * 9 : 0), e[2] + d[1] * k); }, 'lin').then(() => { if (!can) ball.visible = false; }); } };
+  const gulp = async (own, c, nx) => { const g = C[own ? 1 : 0][c], p0 = g.position.clone(); drink = 1; if (own) { him.aR.rotation.x = -1.5; await s.tw(560, k => { g.position.lerpVectors(p0, new T.Vector3(.5, 1.05, -4.1), k); g.position.y += Math.sin(k * 3.14) * .5; }); snd.play('chomp'); await s.tw(520, k => { g.rotation.z = -k * .2; g.rotation.x = -k * 1.5; him.hd.material.rotation = -.25 * Math.sin(k * 3.1); him.aR.rotation.x = -2.2; }); snd.play('burp'); await s.tw(300, k => { g.scale.setScalar(1 - k); }, 'in'); him.aR.rotation.x = 0; }
+    else { await s.tw(560, k => { g.position.lerpVectors(p0, new T.Vector3(0, 2.2, 3.4), k); }); snd.play('chomp'); await s.tw(520, k => { g.rotation.x = k * 1.7; g.position.z = 3.4 + k * .8; }); snd.play('burp'); await s.tw(260, k => { g.scale.setScalar(1 - k); }, 'in'); s.shake(.1); } g.visible = false; g.position.copy(p0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); drink = 0; };
+  const api = {
+    set(v, G){ if (G.run) return; if (G.pend !== null) return; sync(v); shown = v.v.log.length; can = gcan(); if (!can && G.pend === null) ball.visible = false; cam(v.over || v.v.cur === v.me ? 'me' : 'him'); },
+    ptr(k, e){ A.ptr(k, e, can); },
+    go(x, z){ if (!can) return; can = false; let c = -1, b = 9; CUPS.forEach((q, i) => { const p = pos(false, i), d = Math.hypot(p[0] - x, p[1] - z); if (G.show.v.cups[1 - G.show.me] >> i & 1 && d < b) { b = d; c = i; } }); if (b > .25 && !(b < .36 && Math.random() < .28)) c = -1; shown++; G.anim = fly(true, c, x, z); gmMove({c, x:Math.round(x * 1000), z:Math.round(z * 1000)}); },
+    async one(i, nx, say){ const [p, c, x, z, back] = nx.v.log[i], own = p === nx.me; if (i >= shown) { cam(own ? 'me' : 'him'); await s.wait(own ? 100 : 650); shown = i + 1; await fly(own, c, x / 1000, z / 1000); } else if (G.anim) { await G.anim; G.anim = null; } if (s.dead) return;
+      const o = gname(gopp(nx)); if (c >= 0) { snd.play(own ? 'yay' : 'nope'); vib(own ? 30 : [50,40,90]); say(own ? `בפנים! ${o} שותה` : 'בפנים. אתה שותה', own ? 'good' : 'bad'); if (own) s.conf([0, 2, -2.6], 18); await gulp(own, c, nx); if (own) him.dr++; else { my++; } if (back) { say('שתיים משתיים! הכדורים חוזרים', own ? 'good' : 'bad'); await s.wait(1000); } } else { say(own ? z / 1000 < -3.75 ? 'חזק מדי' : z / 1000 > -1.75 ? 'חלש מדי' : 'פספסת' : `${o} פספס`, own ? 'bad' : 'good'); await s.wait(750); } say(''); }
+  }; return api;
+};
 /* ===== תיבת ההערות: צ׳ט בכל שאלה ===== */
 function cmtBtn(qid){
   const n = cmtsOf(qid).length;
@@ -3113,6 +3915,18 @@ const NEWS = [
 ];
 // סרטון ההשקה של גרסה 8 קופץ שוב לכולם, פעם אחת, מ-7:00 בבוקר ב-26.12 (שעון ישראל), גם למי שכבר ראה. בלי רשימת החדשות.
 // נספר כתוספת אחת. אם יתווסף plus לגרסה 8, האינדקס שלו מתחיל אחרי הסרטון (had - 1)
+// המשחקים נפתחים לכולם בבת אחת, בחצות של 1.1.2027, יחד עם הסרטון. ההכרזה נכנסת כתוספת לגרסה 8
+const G27 = Date.parse('2027-01-01T00:00:00+02:00'), gamesOn = () => Date.now() >= G27, N27 = [
+  ['🎮','שנה חדשה. יאללה קרב.','תשעה משחקים בתלת־ממד, אתה נגד החבר׳ה, בזמן אמת. לכל משחק זירה, מוזיקה ופרצופים משלו.','תשעה משחקים, אחד נגד השני',1],
+  ['👉','איך מתחילים?','לוחצים על ״מחוברים עכשיו״, בוחרים חבר, ואז ״לשחק נגדו״. הוא מקבל הזמנה, ויאללה.'],
+  ['⚽','פנדלים ואבן נייר ומספריים','בועטים בראש של חבר, ורבים בזירת אגרוף מול קהל שהוא אתם.'],
+  ['🎯','דארטס וביר פונג','מחליקים קדימה עם האצבע כדי לזרוק. בדארטס עד שמונה ביחד, ובביר פונג כל כוס ששתית מסובבת לך את הראש.'],
+  ['🚢','צוללות וארבע בשורה','מסדרים צי, יורים טילים. או מפילים פרצופים ללוח.'],
+  ['🕵️','נחש מי ואיש תלוי','מי מהחבר׳ה הוא בחר? ומי נופל ראשון לכריש?'],
+  ['💨','רולטת פלוץ','שש כריות, אחת מפליצה. עד שמונה סביב השולחן.'],
+  ['❌','מישהו עזב באמצע?','תקבל על זה הודעה. כנראה הוא שם עליך זין.']];
+const open27 = () => { if (!NEWS[0].plus.includes(N27)) NEWS[0].plus.push(N27); };
+if (gamesOn()) open27(); else setTimeout(() => { open27(); const go = () => { if ((ls.get('mmh-rev') || 0) >= REVN()) return; if (!inGame() || GM || $('#layer').innerHTML || $('#show') || busy || trRunning()) return void setTimeout(go, 3000); softRender(); hello(); }; go(); }, G27 - Date.now() + 1500);
 const AGAIN = {v:8, at:Date.parse('2026-12-26T07:00:00+02:00')};
 const PINV = 8;   // ״התחילה גרסה X!״ בראש החדשות, עד שאסף אומר אחרת או עד הגרסה הבאה
 const VER = NEWS[0].v, REVN = () => (NEWS[0].plus || []).length + (VER === AGAIN.v && Date.now() >= AGAIN.at ? 1 : 0), plusOf = (n, from = 0) => (n.plus || []).slice(from).reverse().flat(), allNew = n => plusOf(n).concat(n.new);
@@ -3136,7 +3950,7 @@ function showNews(force){
   const item = ([e, t, x, u]) => `<li style="--d:${350 + i++ * 90}ms"><span class="e" aria-hidden="true">${e}</span><div><b>${esc(big && u || t)}</b><p>${esc(x)}</p></div></li>`;
   $('#layer').innerHTML = `<div class="veil nveil" data-act="close"><div class="card sheet news ${top.gala || top.fest ? 'gala' : ''}" role="dialog" aria-modal="true" aria-label="עדכון חדש, גרסה ${top.v}">
     <div class="nhero"><i class="nrays" aria-hidden="true"></i><button class="x" data-act="close" aria-label="סגירה">×</button>${top.gala || top.fest ? `<div class="flags" aria-hidden="true">${PAL.concat(PAL).slice(0,11).map((c,i) => `<i style="--c:${c};--i:${i}"></i>`).join('')}</div>` : ''}<div class="nchest" aria-hidden="true">${CHEST}</div>${top.gala ? `<span class="nver">התחילה</span><div class="trlogo">${letters(`גרסה ${top.v}!`)}</div>` : big ? `<span class="nver up">עדכון חדש!</span>${big[1].split('. ').map((t, i) => `<div class="trlogo two">${letters(t.replace(/\.$/, '') + '.')}</div>`).join('')}` : `<div class="trlogo">${letters('עדכון חדש!')}</div><span class="nver">גרסה ${top.v}</span>`}</div>
-    <div class="nbody">${force === true && top.gala && motion ? '<button class="more nmore rly" data-act="relaunch">▶ לראות שוב את ההשקה</button>' : ''}${pushCTA()}<p class="nlbl">${rev && big ? 'מה השתפר' : 'מה נוסף'}</p><ul class="nlist">${allNew(top).concat(force === true && top.small || []).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
+    <div class="nbody">${force === true && top.gala && motion ? '<button class="more nmore rly" data-act="relaunch">▶ לראות שוב את ההשקה</button>' : ''}${pushCTA()}<p class="nlbl">${rev && big && !big[4] ? 'מה השתפר' : 'מה נוסף'}</p>${big && big[4] ? `<div class="ngm" aria-hidden="true">${Object.values(GL).map((x, i) => `<i style="--c:${x.c};--d:${i * 70}ms">${x.e}</i>`).join('')}</div>` : ''}<ul class="nlist">${allNew(top).concat(force === true && top.small || []).map(item).join('')}</ul>${top.fix ? `<p class="nlbl" style="margin-top:20px">באגים שתוקנו</p><ul class="nlist">${top.fix.map(item).join('')}</ul>` : ''}
       ${old.map(o => top.gala && o.v === top.v - 1 ? feast(o, item, seen < o.v && !force, force === true) : `<p class="nlbl sm">${o.v === top.v - 1 ? 'ובעדכון הקודם' : `ובגרסה ${o.v}`}</p><ul class="nlist sm">${allNew(o).concat(o.fix || []).map(item).join('')}</ul>`).join('')}</div>
     <div class="nfoot"><button class="btn" data-act="close"><span>יאללה, סבבה</span></button></div></div></div>`;
   snd.play(top.gala || top.fest ? 'tada' : 'fanfare'); confetti(); setTimeout(confetti, 700); if (top.gala || top.fest) [1500, 2600].forEach(t => setTimeout(confetti, t)); vib([40,60,40]);
@@ -3212,7 +4026,7 @@ let loaded = false, ready = null;
 function applyPhotos(){ D.players.forEach(p => { if (!p.photo && PH[p.id] && PH[p.id].pv === p.pv) p.photo = PH[p.id].photo; }); }
 /* ===== כתיבה בטוחה: אם הבקשה נפלה בדרך, מנסים שוב לבד. לכל דבר יש מזהה, אז ניסיון חוזר לא יוצר כפילות.
    הצבעות, שאלות, הודעות ואיחולים נשמרים גם בטלפון עד שהשרת מאשר, גם אם סוגרים את הדף ===== */
-const LOGIC = ['already','נגמר היום','קודם עונים','קודם כותבים','אין שאלה כזאת','אין הודעה כזאת','אין איחול כזה','שחקן לא מוכר','תשובה לא חוקית','כבר איחלת','כבר דילגת','אין יותר אנונימי','זאת לא שאלה','אין בקשה כזאת','נעול','שאלה קצרה','מי זה?','מה זה?','ריק','stale','לא בכובע'];
+const LOGIC = ['already','נגמר היום','קודם עונים','קודם כותבים','אין שאלה כזאת','אין הודעה כזאת','אין איחול כזה','שחקן לא מוכר','תשובה לא חוקית','כבר איחלת','כבר דילגת','אין יותר אנונימי','זאת לא שאלה','אין בקשה כזאת','נעול','שאלה קצרה','מי זה?','מה זה?','ריק','stale','לא בכובע','המשחק נגמר','עוד לא תורך'];
 const msgOf = e => String((e && e.message) || e);
 const GAPS = [800, 1500, 3000, 6000, 12000, 25000];
 let OUT = (ls.get('mmh-out') || []).filter(o => Date.now() - o.ts < 864e5), shaky = 0;
@@ -3329,7 +4143,7 @@ function merge(d){
   D.questions.filter(q => q._tmp).forEach(q => { if (!d.questions.some(x => x.id === q.id)) d.questions.push(q); });
   D.votes.filter(v => v._tmp).forEach(v => { if (!d.votes.some(x => x.q === v.q && x.p === v.p)) d.votes.push(v); });
   D.players.forEach(p => { const n = d.players.find(x => x.id === p.id); if (n && p._mine) Object.assign(n, {name: p.name, photo: p.photo, _mine: true}); });
-  ['comments','reactions','trivia','daily','dvotes','mrx','wishes','claims','skips','stars','helps','ideas','mini','mv'].forEach(k => d[k] ||= []);
+  ['comments','reactions','trivia','daily','dvotes','mrx','wishes','claims','skips','stars','helps','ideas','games','mini','mv'].forEach(k => d[k] ||= []);
   D.mini.filter(x => x._tmp).forEach(x => { if (!d.mini.some(y => y.id === x.id)) d.mini.push(x); });
   D.mv.filter(v => v._tmp).forEach(v => { if (!d.mv.some(y => y.i === v.i && y.p === v.p)) d.mv.push(v); });
   D.helps.filter(h => h._tmp).forEach(h => { if (!d.helps.some(x => x.id === h.id)) d.helps.push(h); });
@@ -3382,12 +4196,13 @@ async function hello(){
   if (ok && showNews()) afterClose = mailPop; else mailPop();   // אין תשובה מהשרת: לא מקפיצים, ננסה בכניסה הבאה
 }
 const acts = {
+  ...GACTS,
   async enter(b){
     fest.close(); if (!b.isConnected) b = $('.title [data-act=enter]') || b;
     snd.unlock(); snd.play('yay');
     if (loaded && !FRESH && me && player(me)) { b.innerHTML = '<span>טוען…</span>'; await Promise.race([ready, wait(Math.max(0, 1500 - performance.now() + T0))]); if (S.view !== 'title') return; }   // עוד רגע לעדכון, ואז נכנסים עם מה שיש
     else if (!FRESH) { b.innerHTML = '<span>טוען…</span>'; const ok = await ready; if (!ok) { b.innerHTML = '<span>יאללה נכנסים</span>'; snd.play('nope'); toast('לא הצלחתי להתחבר. נסו לרענן'); ready = firstLoad(); return; } }
-    if (me && player(me)) { next(); scrollTo({top:0}); push.sync(); if (GOTO) { const g = GOTO, id = me; Promise.all([pullState(id), ready]).then(() => { if (me === id) mergeState(); }).catch(() => {}).then(() => pushGo(...g)); return; } setTimeout(hello, 450); return; }
+    if (me && player(me)) { next(); scrollTo({top:0}); push.sync(); if (GOTO) { const g = GOTO, id = me; Promise.all([pullState(id), ready]).then(() => { if (me === id) mergeState(); }).catch(() => {}).then(() => pushGo(...g)); return; } setTimeout(hello, 450); gmResume(); return; }
     S.view = 'onboard'; render(); scrollTo({top:0});
   },
   pick(b){
@@ -3748,6 +4563,7 @@ const VW = ['play','mini','daily','help','stats','archive'];
 let SW = null, SWT = 0;
 const swSet = (x, ms) => { const a = $('#app'); a.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.7,.3,1)` : 'none'; a.style.transform = x ? `translateX(${x}px)` : ''; };
 addEventListener('touchstart', e => {
+  if (GM) return;
   SW = null; if ($('#show')) return;
   const v = VW.indexOf(S.view === 'empty' ? 'play' : ['trivia','mg'].includes(S.view) ? 'mini' : S.view), t = e.touches[0];
   if (v < 0 || e.touches.length > 1 || !me || busy || hold || trRunning() || $('#layer').innerHTML || document.body.classList.contains('typing')) return;
@@ -3849,7 +4665,7 @@ async function tick(){
     if (o.on) {
       const a = [...ONL].sort().join(); ONL = new Set(o.on);
       if ([...ONL].sort().join() !== a) { paintOnline(); if ($('#olist')) paintOList(); else if (S.chat) paintChat(); }
-      (o.pings || []).forEach(gotPing); (o.got || []).forEach(x => { const s = PST[x.p]; if (s && s.k === 'sent' && s.ts === x.ts) setPst(x.p, 'got'); });
+      (o.pings || []).forEach(gotPing); (o.inv || []).forEach(gotInv); (o.got || []).forEach(x => { const s = PST[x.p]; if (s && s.k === 'sent' && s.ts === x.ts) setPst(x.p, 'got'); });
       if (o.pq) later();
     }
     if (r.d && !r.d.same && b === BASE && w0 === WR && !busy && !hold) { LATE ||= seenNow(); const q = S.chat, n = q ? theirs(q) : 0; merge(whole(r.d, b)); if (q && theirs(q) > n) snd.play('tap'); if (q) paintChat(); }
@@ -3898,7 +4714,7 @@ function gotPing(x){
 }
 function showPing(){
   if (!PQ.length || !inGame()) return;
-  if (trRunning() || busy || hold) { setTimeout(showPing, 1500); return; }     // לא באמצע שאלת טריוויה או נעילה
+  if (trRunning() || busy || hold || GM && !GM.done) { setTimeout(showPing, 1500); return; }     // לא באמצע שאלת טריוויה או נעילה
   if (pingShown) return;
   const x = PQ.shift(), p = player(x.p), el = document.createElement('div'); pingShown = el;
   if (x.k === 'b') return showPin(x, p, el);
@@ -4063,6 +4879,7 @@ const inTab = v => () => acts.tab({dataset:{v}});
 function upStep(){
   const lay = $('#layer').innerHTML, v = S.view;
   if ($('#appw')) return null;
+  if (GM) return () => { const o = $('#gmov .gov.ask'); o ? GACTS.gmstay() : GM.done ? gmClose() : GACTS.gmx(); };
   if ($('#show')) return () => ($('#show [data-s=go]') || $('#show .skps'))?.click();
   if (pingShown) return () => hidePing();
   if (lay) return () => { snd.play('tap'); SHB ? SHB() : closeLayer(); };
@@ -4089,7 +4906,7 @@ function depth(){
   else if (v === 'trivia') d = trRunning() || S.gt === 'stat' ? 3 : 2;
   else if (v === 'daily' && S.day) d = 2;
   else if (!['title','empty','play'].includes(v)) d = 1;
-  return d + (lay ? SHB ? 2 : 1 : 0) + (pingShown ? 1 : 0) + ($('#show') ? 1 : 0);
+  return d + (lay ? SHB ? 2 : 1 : 0) + (pingShown ? 1 : 0) + ($('#show') ? 1 : 0) + (GM ? $('#gmov .gov.ask') ? 2 : 1 : 0);
 }
 function syncBack(){
   if (HW && Date.now() - HW < 800) return; HW = 0;
