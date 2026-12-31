@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "5871d59fa2", "hv": "6cf463a1e5"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "dc629fe032", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -187,11 +187,13 @@ main{max-width:620px;margin:0 auto;padding:12px 16px 170px}
 .title h1{margin:0;font:400 clamp(54px,17vw,96px)/1 "Rubik Bubbles",Fredoka,sans-serif;color:#fff;-webkit-text-stroke:9px var(--line);paint-order:stroke fill;text-shadow:0 8px 0 var(--line);transform:rotate(-4deg);animation:drop .7s cubic-bezier(.3,1.6,.5,1) both}
 .title .sub{margin-top:4px;padding:3px 14px;border-radius:999px;background:var(--pink);color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;border:3px solid var(--line);font:900 18px/1.2 var(--hd);letter-spacing:1px;transform:rotate(-4deg);box-shadow:0 3px 0 var(--line);animation:pop .5s cubic-bezier(.3,1.7,.5,1) .5s both}
 .title p{margin:6px 0 10px;font:800 19px/1.3 var(--hd)}
-.title.ptr{gap:16px;padding:6px 0;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
-.title.ptr h1{font-size:40px;-webkit-text-stroke-width:7px;text-shadow:0 5px 0 var(--line);transform:rotate(-2deg)}
-.pst{padding:0;border:4px solid var(--line);border-radius:24px;overflow:hidden;background:#b04cff;box-shadow:0 8px 0 var(--line);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
-.pst canvas{display:block;height:auto;aspect-ratio:4/5;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;width:min(calc(100vw - 48px),520px,calc((100vh - 262px)*.8));width:min(calc(100vw - 48px),520px,calc((100dvh - 262px)*.8))}
-.fh{font-size:14px;font-weight:700;opacity:.8;margin-top:-4px}
+#festw{position:fixed;inset:0;z-index:150;overflow-y:auto;display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:rgb(20 8 50/.72);animation:viewin .3s ease both}
+#festw .in{position:relative;display:grid;justify-items:center;gap:14px;padding:14px 14px 12px;border:3px solid var(--line);border-radius:28px;background:var(--card);box-shadow:0 8px 0 var(--line);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+#festw .btn{width:100%;font-size:23px;min-height:64px}
+.fx{position:absolute;top:-6px;inset-inline-start:-6px;z-index:2;width:46px;height:46px;padding:0;border:3px solid var(--line);border-radius:50%;background:#fff;color:#1b1130;font:900 18px/1 var(--hd);box-shadow:0 3px 0 var(--line)}
+.pst{border:3px solid var(--line);border-radius:18px;overflow:hidden;background:#b04cff}
+.pst canvas{display:block;height:auto;aspect-ratio:4/5;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;width:min(calc(100vw - 64px),480px,calc((100vh - 200px)*.8));width:min(calc(100vw - 64px),480px,calc((100dvh - 200px)*.8))}
+.fh{font-size:14px;font-weight:700;color:var(--mute);margin-top:-2px}
 .title .btn{min-width:240px;font-size:24px;min-height:68px;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .mascot{position:relative;display:grid;justify-items:center;margin:26px 0 8px}
@@ -1212,7 +1214,7 @@ const APP = window.MMH_APP || null;   // האפליקציה שעל הטלפון:
 const GAS = APP || (typeof google !== 'undefined' && google.script && google.script.run);
 /* באייפון בקשה שיוצאת ברגע שחוזרים לדף נתקעת לחצי דקה. לכן אחרי חזרה מחכים רגע, ומה שהיה באוויר כשיצאנו מתבטל ונשלח מחדש */
 const EXEC = 'https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec';
-const NET = {at:0, live:new Set(), deliver:0, kick:0, via:0, up:0};
+const NET = {at:0, live:new Set(), extra:0, deliver:0, kick:0, via:0, up:0};
 const awake = async () => { for (let d; (d = NET.at - Date.now()) > 0;) await wait(d); };
 /* הדרכים לשרת. באייפון, באפליקציה, כל בקשה של הדף עוברת דרך ה־service worker, ואם הוא נתקע ברקע הכול נתקע איתו עד שסוגרים את האפליקציה.
    לכן הבקשות יוצאות מ־iframe ריק שיושב מחוץ לתחום שלו (mi/net.html). ואם גם זה תקוע, תגית script, שהולכת בחיבור נפרד לגמרי.
@@ -1238,8 +1240,10 @@ function call(fn, ...a){
   return new Promise((res, rej) => {
     const stops = [], ts = []; let on = 0, k = 0, over = false;
     const end = (f, x) => { if (over) return; over = true; ts.forEach(clearTimeout); f(x); stops.forEach(s => s('lost')); };
-    const go = () => { if (over) return; on++; callN(n, fn, a, stops, (base + k++) % ROAD.length).then(r => end(res, r), e => { on--; if (LOGIC.some(x => msgOf(e).includes(x)) || !on) end(rej, e); }); };
-    go(); if (!ONCE.includes(fn)) (AGAINS[fn] || [3500, 7500, 12500, 18500]).forEach(t => ts.push(setTimeout(go, t)));
+    // לכל היותר כמה עותקים באוויר בכל הטלפון. כשהשרת עמוס, עוד עותקים רק מאריכים את התור
+    const more = () => { if (over || NET.extra >= (AGAINS[fn] ? 1 : 3)) return; NET.extra++; go().finally(() => NET.extra--); };
+    const go = () => { on++; return callN(n, fn, a, stops, (base + k++) % ROAD.length).then(r => end(res, r), e => { on--; if (LOGIC.some(x => msgOf(e).includes(x)) || !on) end(rej, e); }); };
+    go(); if (!ONCE.includes(fn)) (AGAINS[fn] || [3500, 7500, 12500, 18500]).forEach(t => ts.push(setTimeout(more, t)));
   });
 }
 async function callN(n, fn, a, stops, v){
@@ -1266,6 +1270,15 @@ function note(fn, v, t0, why){ LG.push([t0, Date.now() - t0, fn, ROAD[v][0], Str
 function sendLog(){
   if (!LG.length || !me || Date.now() - NET.up < 60000) return; NET.up = Date.now(); const l = LG.slice();
   api.diag(me, l, [APP ? 'app ' + APP.v : 'site', FR ? 'frame' : '', navigator.serviceWorker?.controller ? 'sw' : '', (navigator.userAgent.match(/OS \d+_\d+|Android \d+|Mac OS X/) || [''])[0]].join(' ')).then(() => { LG = LG.filter(x => !l.includes(x)); ls.set('mmh-log', LG); }, () => {});
+}
+// תשובות מהירות במיני גיימז: אחת באוויר, וכל מה שנענה בינתיים יוצא יחד בבקשה הבאה
+let MQ = [], MQB = false;
+async function miniGo(){
+  if (MQB || !MQ.length) return; MQB = true;
+  const p = MQ[0].pid, l = MQ.filter(x => x.pid === p).slice(0, 25); MQ = MQ.filter(x => !l.includes(x));
+  try { const r = await call('minivotes', p, [...new Map(l.map(x => [x.id, x.c]))]); l.forEach(x => r.bad.includes(x.id) ? x.rej(new Error('אין שאלה כזאת')) : x.res(r)); }
+  catch(e) { l.forEach(x => x.rej(e)); }
+  MQB = false; miniGo();
 }
 // ההתראות לחברים יוצאות בבקשה נפרדת, שאף אחד לא מחכה לה
 function later(){ clearTimeout(NET.deliver); NET.deliver = setTimeout(() => call('deliver').catch(() => {}), 400); }
@@ -1295,7 +1308,7 @@ const api = GAS ? {
   dvote: (pid,day,c) => call('dailyvote', pid, day, c),
   wish: (pid,t) => call('wish', pid, t),
   mini: (pid,g,a,b,cid,l) => call('mini', pid, g, a, b, cid, l || ''),
-  minivote: (pid,id,c) => call('minivote', pid, id, c),
+  minivote: (pid,id,c) => new Promise((res, rej) => { MQ.push({pid, id, c, res, rej}); miniGo(); }),
   help: (pid,t,cid) => call('help', pid, t, cid),
   helpset: (pid,id,w) => call('helpset', pid, id, w),
   star: (pid,q,on) => call('star', pid, q, on),
@@ -1510,11 +1523,11 @@ const fest = (() => {
     for (let i = 0; i < n; i++) { const th = i / n * TAU + (i % 2) * .05, r = R * e * (i % 2 ? .66 : 1), r0 = Math.max(0, r - R * .3 * (1 - a)), dy = 90 * a * a, px = x + Math.cos(th) * r, py = y + Math.sin(th) * r + dy; g.strokeStyle = i % 2 ? '#fff' : c; g.lineWidth = i % 2 ? 3.5 : 6; g.beginPath(); g.moveTo(x + Math.cos(th) * r0, y + Math.sin(th) * r0 + dy * .7); g.lineTo(px, py); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 5 * f + 1, 0, TAU); g.fill(); }
     g.restore(); }
   // הסצנה כולה היא פונקציה של הזמן: t בשניות, b בפעימות של המוזיקה
-  function draw(g, D, t, b, still){
+  function draw(g, D, t, b, still, soft){
     const {s, E} = D, t1 = t - s.t0, put = (im, x, y, w, h, r = 0, sx = 1, sy = 1) => { if (!im) return; g.save(); g.translate(x, y); if (r) g.rotate(r); if (sx !== 1 || sy !== 1) g.scale(sx, sy); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); }, em = (k, x, y, z, r = 0, sx = 1, sy = 1) => put(E[k], x, y, z * 1.25, z * 1.25, r, sx, sy);
     const beat = Math.abs(Math.sin(b * Math.PI)), sw = Math.sin(b * Math.PI / 2), u = t1 - IN, ph = u < 0 ? -1 : u % CYC, fin = ph >= DANCE + ONE * 8, hot = t1 > 2.6;
     const qk = t1 > 3 && t1 < 3.9 ? (3.9 - t1) * 16 : t1 > 0 && t1 < .5 && s.t0 ? (.5 - t1) * 50 : 0;
-    g.save(); if (qk && !still) g.translate(Math.sin(t * 91) * qk, Math.cos(t * 77) * qk);
+    g.save(); if (qk && !still && !soft) g.translate(Math.sin(t * 91) * qk, Math.cos(t * 77) * qk);
     g.drawImage(D.bg, -30, -30, W + 60, H + 60); put(D.ray, 540, 640, 1900, 1900, t * .16); g.globalAlpha = .7; put(D.ray, 540, 640, 1900, 1900, -t * .1); g.globalAlpha = 1;
     if (t1 < 0) { // ספירה לאחור לפני 2027
       const i = Math.floor(t), k = t - i, z = 1.5 - .5 * back(k * 2.6); g.fillStyle = `rgba(5,5,40,.55)`; g.fillRect(-40, -40, W + 80, H + 80); g.globalAlpha = k > .8 ? (1 - k) * 5 : 1; const im = D.cnt[i]; if (im) put(im, 540, 700, im.width * z, im.height * z, (i - 1) * .08); g.globalAlpha = 1;
@@ -1553,28 +1566,41 @@ const fest = (() => {
     // נצנצים ומסגרת זהב
     for (let i = 0; i < 22; i++) { const k = (t * .7 + rnd1(i)) % 1, c = Math.floor(t * .7 + rnd1(i)), z = Math.sin(k * Math.PI) * (12 + rnd1(i + c) * 26), x = rnd1(i * 5 + c) * W, y = rnd1(i * 9 + c * 3) * H; g.fillStyle = '#fff'; g.beginPath(); for (let j = 0; j < 8; j++) { const a = j * TAU / 8, d = j % 2 ? z * .13 : z; g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } g.fill(); }
     g.lineWidth = 4; g.strokeStyle = '#ffd84a'; for (const o of [12, 22]) { g.strokeRect(o, o, W - o * 2, H - o * 2); } for (let i = 0; i < 44; i++) { const q = i / 44 * (W + H) * 2, x = q < W ? q : q < W + H ? W : q < W * 2 + H ? W * 2 + H - q : 0, y = q < W ? 0 : q < W + H ? q - W : q < W * 2 + H ? H : (W + H) * 2 - q; g.fillStyle = (i + Math.floor(b * 2)) % 2 ? '#fff6b0' : '#ff9d00'; g.beginPath(); g.arc(17 + x * (W - 34) / W, 17 + y * (H - 34) / H, 9, 0, TAU); g.fill(); }
-    if (s.t0 && t1 < .45) { g.fillStyle = `rgba(255,255,255,${1 - t1 / .45})`; g.fillRect(-60, -60, W + 120, H + 120); }
+    if (s.t0 && t1 < .45 && !soft) { g.fillStyle = `rgba(255,255,255,${1 - t1 / .45})`; g.fillRect(-60, -60, W + 120, H + 120); }
     g.restore();
   }
   let c0 = null, t0 = 0, cur = 0, D = null, raf = 0, res = 2.6, last = 0, slow = 0;
   const now = () => performance.now() / 1000, calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* החלון נפתח לבד כשנכנסים, ורץ ברצף עד שנכנסים למשחק או סוגרים. גם בטלפון עם ״הפחתת תנועה״ (שם רק בלי רעידות והבזקים) */
+  let seen = false, tm = 0;
+  function open(){
+    const m = mode(); if (seen || !m) return;
+    prep(m).then(() => {
+      if (seen || S.view !== 'title' || $('#festw') || $('#appw')) return; seen = true;
+      const s = SHOW[m], el = document.createElement('div'); el.id = 'festw'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `${s.top} ${s.yr}, ${s.bot}`);
+      el.innerHTML = `<div class="in"><button class="fx" type="button" aria-label="לסגור את הסרטון">✕</button><div class="pst"><canvas id="fest" width="1080" height="1350"></canvas></div>
+        <button class="btn" data-act="enter"><span>יאללה נכנסים</span></button><small class="fh">${snd.pref.music ? 'נגיעה בסרטון מפעילה מוזיקה וזיקוקים' : 'נגיעה בסרטון = זיקוקים'}</small></div>`;
+      el.querySelector('.fx').onclick = () => { snd.play('tap'); close(); }; document.body.append(el); go();
+    }).catch(() => {});
+  }
+  function close(){ seen = true; $('#festw')?.remove(); go(); }
   function frame(){
-    raf = 0; const c = document.getElementById('fest'); if (!c) { snd.fest(0); D = null; cur = 0; return; }
-    const m = mode(); if (!m) { snd.fest(0); render(); return; }
+    cancelAnimationFrame(raf); raf = 0; clearTimeout(tm); const c = document.getElementById('fest'); if (!c) { snd.fest(0); D = null; cur = 0; return; }
+    const m = mode(); if (!m) { close(); return; }
     if (c !== c0) { c0 = c; const w = Math.min(W, Math.round(c.clientWidth * Math.min(res, devicePixelRatio || 1))) || W; c.width = w; c.height = Math.round(w * H / W); if (!c.fst) { c.fst = 1; c.addEventListener('pointerdown', tap); } }
-    if (m !== cur) { cur = m; D = null; snd.fest(m); prep(m).then(d => { D = d; t0 = now(); go(); }).catch(() => {}); return; }
+    if (m !== cur) { cur = m; D = null; snd.fest(m); prep(m).then(d => { D = d; t0 = now(); go(); }).catch(() => close()); return; }
     if (!D) return;
     // טלפון שלא עומד בקצב מקבל תמונה קצת פחות חדה, ותנועה חלקה
     const n = now(), d = n - last; last = n; if (d < .2) { slow = slow * .95 + (d > .03 ? .05 : 0); if (slow > .6 && res > 1.2) { res *= .75; slow = 0; c0 = null; } }
-    const g = c.getContext('2d'), t = n - t0, still = calm() && !taps.length; g.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); draw(g, D, still ? 9 : t, snd.beat() ?? t * 128 / 60, still); if (!still) go(); else setTimeout(go, 1000);
+    go(); const g = c.getContext('2d'), t = n - t0; g.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); draw(g, D, t, snd.beat() ?? t * 128 / 60, false, calm());
   }
-  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  function tap(e){ if (!D) return; const r = c0.getBoundingClientRect(); taps.push({t:now() - t0, x:(e.clientX - r.left) / r.width * W, y:(e.clientY - r.top) / r.height * H, c:COL[taps.length % 6]}); snd.play('pop', taps.length % 6); go(); }
-  return {mode, go, prep, draw, SHOW};
+  // אם הטלפון לא נותן פריימים (חיסכון בסוללה, חלון בתוך חלון), טיימר ממשיך במקומו
+  const go = () => { if (raf) return; raf = requestAnimationFrame(frame); clearTimeout(tm); tm = setTimeout(() => { if (raf && !document.hidden) frame(); }, 90); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && document.getElementById('fest')) { cancelAnimationFrame(raf); raf = 0; go(); } });
+  function tap(e){ if (!D) return; const r = e.currentTarget.getBoundingClientRect(); taps.push({t:now() - t0, x:(e.clientX - r.left) / r.width * W, y:(e.clientY - r.top) / r.height * H, c:COL[taps.length % 6]}); snd.play('pop', taps.length % 6); go(); }
+  return {mode, open, close, prep, draw, SHOW};
 })();
 function vTitle(){
-  const fm = fest.mode(); if (fm) return `<section class="title ptr"><h1>${letters('מי מהחבר׳ה?')}</h1><div class="pst" role="img" aria-label="${esc(fest.SHOW[fm].top + ' ' + fest.SHOW[fm].yr + ', ' + fest.SHOW[fm].bot)}"><canvas id="fest" width="1080" height="1350"></canvas></div>
-    <button class="btn" data-act="enter"><span>יאללה נכנסים</span></button><small class="fh">${snd.pref.music ? 'נגיעה בסרטון מפעילה מוזיקה וזיקוקים' : 'נגיעה בסרטון = זיקוקים'}</small></section>`;
   return `<section class="title">${shuffle(NAMES).map((n,i) => { const s = headOf(n); const [x,y,r] = SLOTS[i]; return s ? `<img class="floathead" data-act="bonk" src="${s}" alt="" draggable="false" style="--x:${x}%;--y:${y}%;--r:${r}deg;--t:${3 + (i % 4) * .7}s;--dl:${-i * .6}s;--dx:${i % 2 ? -14 : 14}px;--i:${i}">` : ''; }).join('')}<h1>${letters('מי')}<br>${letters('מהחבר׳ה?')}</h1><span class="sub">המשחק</span>
     <div class="mascot feedme"><span class="say" data-idle="" hidden></span><button class="chestb" data-act="box" aria-label="לפתוח את תיבת השאלות">${CHEST}</button></div>
     <p>${esc(rnd(TAGLINES))}</p>
@@ -2747,7 +2773,7 @@ function render(soft){
   document.body.classList.remove('typing');
   if (logged) markSeen(); paintMail();
   if (S.view !== lastView) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); if (S.view === 'stats') countUp(app); lastView = S.view; }
-  if (S.view === 'title') fest.go();
+  if (S.view === 'title') fest.open();
   if (S.view === 'play') setMain('lock', busy ? 'נועל…' : S.sel ? `להחזיק כדי לנעול על ${S.sel}` : 'תבחר מישהו', {dis: !S.sel || busy});
   else if (S.view === 'reveal') S.from === 'archive' ? setMain('tab', 'חזרה להיסטוריה', {v:'archive', ghost:true}) : S.from === 'stats' ? setMain('tab', 'חזרה לסטטיסטיקות', {v:'stats', ghost:true}) : S.from === 'news' ? setMain('tab', 'חזרה לחדשות', {v:'news', ghost:true}) : setMain('next', n ? `לשאלה הבאה (${n})` : 'סיימת הכל');
   else if (['archive','stats','news','help','mini'].includes(S.view)) setMain('tab', n ? `לשחק (${n} מחכות)` : 'לשחק', {v:'play'});
@@ -3308,6 +3334,7 @@ async function hello(){
 }
 const acts = {
   async enter(b){
+    fest.close(); if (!b.isConnected) b = $('.title [data-act=enter]') || b;
     snd.unlock(); snd.play('yay');
     if (loaded && !FRESH && me && player(me)) { b.innerHTML = '<span>טוען…</span>'; await Promise.race([ready, wait(Math.max(0, 1500 - performance.now() + T0))]); if (S.view !== 'title') return; }   // עוד רגע לעדכון, ואז נכנסים עם מה שיש
     else if (!FRESH) { b.innerHTML = '<span>טוען…</span>'; const ok = await ready; if (!ok) { b.innerHTML = '<span>יאללה נכנסים</span>'; snd.play('nope'); toast('לא הצלחתי להתחבר. נסו לרענן'); ready = firstLoad(); return; } }
@@ -4047,7 +4074,7 @@ function appWin(){
   const el = document.createElement('div'); el.id = 'appw'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'יש אפליקציה');
   el.innerHTML = `<div class="in"><div class="bx" aria-hidden="true">${CHEST}</div><h2>מי מהחבר׳ה, עכשיו כאפליקציה</h2><p>אותו משחק, על מסך הבית. לאייפון ולאנדרואיד.</p><a class="btn" href="${APPURL}" target="_top"><span>להתקנה ולהסבר</span></a>
     <div class="stay"><button type="button">אני רוצה להמשיך באתר</button><label><input type="checkbox">אל תראה חלון זה שוב</label></div></div>`;
-  el.querySelector('button').onclick = () => { if (el.querySelector('input').checked) ls.set('mmh-site', 1); el.remove(); };
+  el.querySelector('button').onclick = () => { if (el.querySelector('input').checked) ls.set('mmh-site', 1); el.remove(); fest.open(); };
   document.body.append(el);
 }
 async function start(saved){
