@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "244155c561", "hv": "6cf463a1e5"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "71fc6164c8", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -933,6 +933,12 @@ img[data-w]{opacity:0;transition:opacity .25s;-webkit-touch-callout:default}img[
 #cwo .clw .btn:last-child:nth-child(odd){grid-column:1/-1;min-height:44px}
 #cw.wall .clh h2{font-size:clamp(19px,6vw,24px)}
 .wpp b{max-width:100%;overflow:hidden;text-overflow:ellipsis}#cwo .clh h2{white-space:normal;font-size:20px;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.wpo header b{overflow-wrap:anywhere}
+.whd{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(4px,2vw,14px);margin:26px 0 14px;padding:22px 8px 20px;border:4px solid #1b1130;border-radius:28px;background:#fffdf5 repeating-linear-gradient(#0000 0 25px,#3fd6ff55 25px 27px);color:#1b1130;box-shadow:0 7px 0 #1b1130;overflow:hidden}
+.wsp svg{position:absolute;height:auto;opacity:.5}.wht{position:relative;text-align:center;min-width:0}.whd h2{margin:0;font:400 clamp(39px,12.6vw,66px)/1.05 "Rubik Bubbles",Fredoka,sans-serif;white-space:nowrap}.whd h2 i{display:inline-block;font-style:normal;color:var(--c);-webkit-text-stroke:8px #1b1130;paint-order:stroke fill;text-shadow:0 5px 0 #1b1130;animation:lbob 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.18s)}
+.whd p{display:inline-block;margin:10px 0 0;padding:5px 14px;border:3px solid #1b1130;border-radius:99px;background:#ffc93c;font:800 16px/1.2 var(--hd)}
+.wcr{position:relative;flex:none;width:clamp(23px,7vw,38px);height:auto;transform:rotate(13deg)}.wcr.f{transform:rotate(-13deg)}
+.clcard .note{margin:0 0 13px}
+@media (max-width:360px){.djump[data-act=wjump]{gap:8px;padding:9px 10px}.djump[data-act=wjump] .tx b{font-size:15px}.djump[data-act=wjump] .jn{padding:3px 7px;font-size:12.5px}}
 .olist li{flex-wrap:wrap}.pgrp{order:3;flex:1 0 100%;padding-bottom:4px}.pgrp .pingb{flex:1 1 auto;justify-content:center}
 @media (max-width:420px){.pgrp{gap:6px}.pgrp .pingb{padding-inline:7px;font-size:13.5px}.pgrp .goz svg{width:27px}}@media (max-width:460px){.pgrp{flex-wrap:wrap}.pgrp .pingb{flex:1 1 40%}}
 .pingpop{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));left:50%;width:min(400px,calc(100vw - 24px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 16px;border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 7px 0 var(--line),0 18px 40px rgb(0 0 0/.35);animation:pingin .5s cubic-bezier(.25,1.7,.5,1) both}
@@ -2676,19 +2682,22 @@ const grpOf = (p, g) => { const l = (D.games || []).filter(x => x.ps.length > 2 
 const one1Of = (p, g) => { const l = (D.games || []).filter(x => x.ps.length === 2 && x.ps.includes(p) && (!g || x.g === g)); return {n:l.length, w:l.filter(x => x.w[0] === p).length, l:l.filter(x => x.w.length && x.w[0] !== p).length}; };
 const gWL = (a, b) => `<span class="gwl" aria-label="${a} ניצחונות, ${b} הפסדים"><i>${a}</i><i>${b}</i></span>`;
 const gBar = (a, b) => `<span class="gmb2" aria-hidden="true"><i style="flex:${a || (b ? 0 : 1)}"></i><i style="flex:${b || (a ? 0 : 1)}"></i></span>`;
+const gRows = () => `<section class="card dcard gtr gru"><button data-act="grules"><i class="gri" aria-hidden="true">📜</i><span class="tx"><b>חוקים</b><span>איך משחקים בכל אחד מהמשחקים</span></span><em>לקרוא</em></button></section>
+  <section class="card dcard gtr"><button data-act="gtrain" aria-label="מגרש האימונים, בקרוב"><span class="glk" aria-hidden="true"><svg viewBox="0 0 64 72" stroke="#1b1130" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 32V21a14 14 0 0 1 28 0v11" fill="none"/><rect x="8" y="31" width="48" height="36" rx="10" fill="#ffd23f"/><path d="M32 45v9" fill="none"/></svg></span><span class="tx"><b>מגרש האימונים</b><span>לשחק מול בוט של אחד החבר׳ה, או של כמה מהם. לא נספר במאזן.</span></span><em>בקרוב</em></button></section>`;
 function vGames(){
   const t = one1Of(me), r = grpOf(me), vs = D.players.filter(p => p.id !== me).map(p => ({p, r:recOf(me, p.id)})).filter(x => x.r.n).sort((a, b) => b.r.n - a.r.n || b.r.a - a.r.a), d = vs.filter(x => x.r.n > 2);
   const worst = d.filter(x => x.r.b > x.r.a).sort((a, b) => (b.r.b - b.r.a) - (a.r.b - a.r.a))[0], best = d.filter(x => x.r.a > x.r.b).sort((a, b) => (b.r.a - b.r.b) - (a.r.a - a.r.b))[0];
   const gl = Object.entries(GL).map(([k, x]) => ({k, x, r:one1Of(me, k), g:grpOf(me, k)}));
   return `<div class="mgh"><button class="mgb" data-act="tab" data-v="mini" aria-label="חזרה למיני גיימז"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><h2 class="gst">משחקים</h2></div>
+  ${colJump()}
   <section class="card dcard gs1"><div class="gsh"><h3>המספרים שלי</h3><span>🔒 רק אתה רואה</span></div>
     <p class="lbl">אחד על אחד</p>${t.n ? `<div class="gsn"><div style="--c:#2fd9a0"><b>${t.w}</b><span>ניצחונות</span></div><div style="--c:#ff6a5a"><b>${t.l}</b><span>הפסדים</span></div></div>${gBar(t.w, t.l)}
     <ul class="gvl">${vs.map(({p, r}) => `<li>${av(p, 38)}<div><b>${nameOf(p)}</b>${worst?.p === p ? '<small>החיה השחורה שלך</small>' : best?.p === p ? '<small>הלקוח הקבוע שלך</small>' : ''}${r.n > r.a + r.b ? `<small>${r.n - r.a - r.b === 1 ? 'תיקו אחד' : r.n - r.a - r.b + ' פעמים תיקו'}</small>` : ''}</div>${gWL(r.a, r.b)}</li>`).join('')}</ul>` : '<p class="note">עוד לא שיחקת אחד על אחד.</p>'}
     <p class="lbl">קבוצתי</p>${r.n ? `<div class="gsn"><div style="--c:#ffd23f"><b>${r.w}</b><span>👑 ניצחונות</span></div><div style="--c:#b77bff"><b>${r.d}</b><span>🤡 יצאת דוראק</span></div></div><p class="note">מתוך ${r.n === 1 ? 'משחק קבוצתי אחד' : r.n + ' משחקים קבוצתיים'}. דוראק זה מי שהגיע אחרון.</p>` : '<p class="note">עוד לא שיחקת עם שלושה ומעלה. שישה משחקים הולכים עד שמונה, וקוביות הכי שווה.</p>'}
     <p class="lbl">לפי משחק</p><ul class="ggl">${gl.map(({k, x, r, g}) => `<li class="${r.n || g.n ? '' : 'nil'}" style="--c:${x.c}"><i aria-hidden="true">${x.e}</i><b>${x.t}</b><span>${r.n ? gWL(r.w, r.l) : ''}${g.n ? `<em>👑 ${g.w} · 🤡 ${g.d}</em>` : ''}${r.n || g.n ? '' : 'עוד לא'}</span></li>`).join('')}</ul></section>
-  <section class="card dcard gtr gru"><button data-act="grules"><i class="gri" aria-hidden="true">📜</i><span class="tx"><b>חוקים</b><span>איך משחקים בכל אחד מהמשחקים</span></span><em>לקרוא</em></button></section>
+  ${gRows()}
+  ${colHead()}
   ${colCard()}
-  <section class="card dcard gtr"><button data-act="gtrain" aria-label="מגרש האימונים, בקרוב"><span class="glk" aria-hidden="true"><svg viewBox="0 0 64 72" stroke="#1b1130" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 32V21a14 14 0 0 1 28 0v11" fill="none"/><rect x="8" y="31" width="48" height="36" rx="10" fill="#ffd23f"/><path d="M32 45v9" fill="none"/></svg></span><span class="tx"><b>מגרש האימונים</b><span>לשחק מול בוט של אחד החבר׳ה, או של כמה מהם. לא נספר במאזן.</span></span><em>בקרוב</em></button></section>
   ${colFeed()}`;
 }
 
@@ -3923,8 +3932,12 @@ function wSwipe(g){ let s = null; g.addEventListener('touchstart', e => { s = e.
 // משהו השתנה: תגובה, הודעה או ציור חדש
 function wFresh(key){ if (key && !String(key).startsWith('wall:')) return; document.querySelectorAll('[data-wl]').forEach(e => { if (key && key !== wKey(e.dataset.wl)) return; const x = (D.wall || []).find(y => y.id === e.dataset.wl), h = x ? wLastHTML(x) : ''; if (e.innerHTML !== h) e.innerHTML = h; }); if ($('#cwo')) wPaintShow(); if ($('#cw.wall')) wPaintWall(); }
 const wClose = () => { $('#cwo')?.remove(); WO = null; if (!CL && !$('#cw')) document.body.classList.remove('incl'); };
-const colCard = () => { const d = cdraft(), n = (D.wall || []).length; return `<section class="card dcard clcard"><div class="gsh"><h3>דפי צביעה</h3><span>${n ? n === 1 ? 'ציור אחד תלוי' : n + ' ציורים תלויים' : 'חדש'}</span></div><p class="note">${d?.d ? `${d.n} עוד מחכה שתסיים אותו.` : 'מקבלים סטיקר אחד בהגרלה, בלי צבעים. אתה משלים.'}</p><button class="btn" data-act="clpick" style="width:100%"><span>${d?.d ? 'להמשיך לצבוע' : 'לצבוע'}</span></button><p class="lbl">הקירות</p>${wPeople()}</section>`; };
-
+const colCard = () => { const d = cdraft(); return `<section class="card dcard clcard"><p class="note">${d?.d ? `${d.n} עוד מחכה שתסיים אותו.` : 'מקבלים סטיקר אחד בהגרלה, בלי צבעים. אתה משלים.'}</p><button class="btn" data-act="clpick" style="width:100%"><span>${d?.d ? 'להמשיך לצבוע' : 'לצבוע'}</span></button><p class="lbl">הקירות</p>${wPeople()}</section>`; };
+/* הכותרת החגיגית של דפי הצביעה, והקפיצה אליה מראש העמוד */
+const CRY = (c, f) => `<svg class="wcr ${f ? 'f' : ''}" viewBox="0 0 40 112" aria-hidden="true"><path d="M20 3l9 22H11Z" fill="${c}" stroke="#1b1130" stroke-width="4" stroke-linejoin="round"/><path d="M5 25h30v80a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z" fill="${c}" stroke="#1b1130" stroke-width="4"/><path d="M5 39h30M5 94h30" stroke="#1b1130" stroke-width="4"/><path d="M13 50q7-7 14 0t0 15-14 0" fill="none" stroke="#fffdf5" stroke-width="4" stroke-linecap="round"/></svg>`;
+const WPAL = ['#ff4f8b','#ff9b2f','#ffd92e','#7be04b','#3fd6ff','#b98bff'];
+const colHead = () => { const n = (D.wall || []).length; return `<section class="whd" id="colz"><div class="wsp" aria-hidden="true">${[[8,62,'#3fd6ff',74],[24,14,'#ffd92e',54],[46,70,'#ff4f8b',88],[70,10,'#7be04b',66],[90,58,'#ff9b2f',78],[60,38,'#b98bff',60]].map(([x, y, c, s], i) => `<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;width:${s}px;color:${c};transform:translate(-50%,-50%) rotate(${i * 53}deg)"><path d="M50 12c9-2 10 12 19 11s14-9 20-2-6 14-3 22 13 9 9 18-15 2-20 9-1 18-10 20-10-11-19-12-16 11-24 5 2-16-3-23-15-6-14-15 13-7 17-14-5-17 3-22 12 6 25 3Z" fill="currentColor" stroke="#1b1130" stroke-width="4" stroke-linejoin="round"/><circle cx="91" cy="86" r="6" fill="currentColor" stroke="#1b1130" stroke-width="3.500"/></svg>`).join('')}</div>${CRY('#ff4f8b')}<div class="wht"><h2 aria-label="דפי צביעה">${['דפי', 'צביעה'].map((w, k) => `<span aria-hidden="true">${[...w].map((c, i) => `<i style="--c:${WPAL[(i + k * 3) % 6]};--i:${i + k * 3}">${c}</i>`).join('')}</span>`).join(' ')}</h2><p>${n ? n === 1 ? 'ציור אחד כבר תלוי' : `${n} ציורים כבר תלויים` : 'מי תולה ראשון?'}</p></div>${CRY('#3fd6ff', 1)}</section>`; };
+const colJump = () => { const x = wAll()[0], u = mailItems().filter(e => e.un && e.go === 'wall' && e.id[0] === 'w').length; return `<button class="djump" data-act="wjump"><span class="ic" aria-hidden="true">🎨</span><span class="tx"><b>קפיצה לדפי צביעה</b><small>${x ? wWho(x) : 'לצבוע את החבר׳ה ולתלות על הקיר'}</small></span>${u ? `<b class="jn">${u}<i>${u === 1 ? 'חדש' : 'חדשים'}</i></b>` : ''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12.500l7 7 7-7"/></svg></button>`; };
 /* ---------- מחכים שהמשחק ייגמר ---------- */
 const colBtn = (v, G) => gOut(v, v.me) && !G.done && !v.over ? '<button class="btn clgo" data-act="clgame"><span>🎨 לדף צביעה עד שייגמר</span></button>' : '';
 function colGo(){ const G = GM; if (!G || !gOut(G.show, G.v.me)) return; G.col = true; G.sc?.end(); G.sc = null; G.scp = null; snd.game(null); colOpen(G); }
@@ -3952,6 +3965,7 @@ Object.assign(GACTS, {
   async clsave(b){ b.disabled = true; const r = await colSave(CL.fr, CL.n); b.disabled = false; if (r) snd.play('ding'); if (r === 2) toast('לחיצה ארוכה על התמונה, ואז ״שמירה״'); else if (r === 3) toast('נשמר. אם לא, לחיצה ארוכה על התמונה'); }, clup(b){ colUp(b); }, clwall(){ colWall(me); },
   cwp(b){ snd.play('pop', 4); colWall(b.dataset.p); }, cwo(b){ colShow(b.dataset.id, b.dataset.l); }, cwgo(b){ snd.play('whoosh'); colShow(b.dataset.id); }, cwback(){ snd.play('tap'); wClose(); if (!CL && !$('#cw')) colHome(); }, wmore(){ snd.play('tap'); WLIM += 6; colHome(); },
   cwnew(){ snd.play('pop', 4); const G = CL?.G; if (CL && !CL.sent) { $('#cw').remove(); CL.el.querySelector('.clo')?.remove(); return; } if (CL) { CL.dirty = false; colDeal(); } colOpen(G); },
+  wjump(){ snd.play('whoosh'); toDaily('#colz'); },
   async cwsave(b){ const x = D.wall.find(y => y.id === $('#cwo')?.dataset.id), u = x && CWI.get(x.id); if (!u) { toast('רגע, עוד נטען'); return; } b.disabled = true; const im = new Image(); im.src = u; await im.decode(); const c = await colFrame(im, x.f, x.s, x.p), i = $('#cwo img'); i.src = c.toDataURL('image/jpeg', .9); const r = await colSave(c, x.f); b.disabled = false; if (r === 2) toast('לחיצה ארוכה על התמונה, ואז ״שמירה״'); else if (r) snd.play('ding'); },
   cwdel(b){ const id = $('#cwo').dataset.id, k = wKey(id); if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.querySelector('span').textContent = 'בטוח? זה נמחק לתמיד'; snd.play('buzz'); return; } D.wall = D.wall.filter(y => y.id !== id); D.comments = D.comments.filter(c => c.q !== k); D.reactions = D.reactions.filter(x => x.q !== k); WDL.add(id); WDB.del('t' + id); WDB.del('f' + id); wClose(); snd.play('whoosh'); if ($('#cw.wall')) wPaintWall(); else colHome(); sure('wdel', [me, id]).catch(() => {}); },
   clmore(){ colKill(); const G = GM; if (G) { G.col = false; gmMore(); } }, cljoin(){ const G = GM; if (!G) return; if (G.rq) return gJoin(G.rq.id); G.cj = true; snd.play('ding'); colBan('<b>כשמישהו יפתח עוד אחד, תיכנס ישר</b><div><button class="btn ghost" data-act="cljno"><span>לא, עזוב</span></button></div>'); }, cljno(){ if (GM) GM.cj = false; snd.play('tap'); colBan(''); },
@@ -5443,9 +5457,11 @@ const push = {
   save(){ ls.set('mmh-push', push.st); },
   async sub(make){ const reg = await navigator.serviceWorker.ready; let s = await reg.pushManager.getSubscription(); if (!s && make) { const k = (await api.pushkey()).k.replace(/-/g,'+').replace(/_/g,'/'), b = atob(k + '='.repeat((4 - k.length % 4) % 4)); s = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:Uint8Array.from(b, c => c.charCodeAt(0))}); } return s; },
   pack: s => { const j = s.toJSON(); return {e:j.endpoint, k:j.keys.p256dh, a:j.keys.auth}; },
-  send: async s => { await api.pushset(me, push.pack(s), push.st.off.join(' ')); push.st.as = me + '|' + s.endpoint + '|' + push.st.off.join(' '); push.save(); },
+  tag: s => 'v2|' + me + '|' + s.endpoint + '|' + push.st.off.join(' '),
+  send: async s => { const t = push.tag(s); await api.pushset(me, push.pack(s), push.st.off.join(' ')); push.st.as = t; push.save(); },
   // בכל כניסה: הטלפון החליף כתובת, או שהתחלף השחקן? מעדכנים את השרת בשקט
-  async sync(){ if (!push.st.on || !push.can() || !me) return; try { if (Notification.permission !== 'granted') { push.st.on = false; push.save(); return; } const s = await push.sub(true); if (push.st.as !== me + '|' + s.endpoint + '|' + push.st.off.join(' ')) await push.send(s); } catch(e){} }
+  sync(){ return push.run ||= push.sync1().finally(() => { push.run = null; }); },
+  async sync1(){ if (!push.st.on || !push.can() || !me) return; try { if (Notification.permission !== 'granted') { push.st.on = false; push.save(); return; } const s = await push.sub(true); for (let i = 0, bad = 0; i < 12 && bad < 3 && push.st.on && push.st.as !== push.tag(s); i++) try { await push.send(s); } catch(e) { bad++; await wait(1500); } } catch(e){} }
 };
 function openPush(){
   const ok = push.can(), den = ok && Notification.permission === 'denied', on = ok && push.st.on && !den, ios = /iPhone|iPad/.test(navigator.userAgent);
@@ -6403,7 +6419,7 @@ if (DROID) {
   });
   document.addEventListener('click', () => setTimeout(syncBack, 0)); setInterval(syncBack, 300);
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) { pushState(true); if (me) { const t = ntag(); let ok = false; try { ok = !!APP && navigator.sendBeacon(APP.api, JSON.stringify({f:'bye', a:[me, t], n:0, d:1})); } catch(e){} if (!ok) api.bye(me, t).catch(() => {}); } ONF = false; ONM = {}; ONL = new Set(); } else { paintOnline(); if ($('#olist')) paintOList(); if (inGame()) ping(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { push.sync(); pushState(true); if (me) { const t = ntag(); let ok = false; try { ok = !!APP && navigator.sendBeacon(APP.api, JSON.stringify({f:'bye', a:[me, t], n:0, d:1})); } catch(e){} if (!ok) api.bye(me, t).catch(() => {}); } ONF = false; ONM = {}; ONL = new Set(); } else { paintOnline(); if ($('#olist')) paintOList(); if (inGame()) ping(); } });
 
 /* שמירת מצב בין גרסאות של הדף */
 window.claude?.hot?.snapshot?.(() => ({S:{...S, _seq:null, fresh:false}}));
