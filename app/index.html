@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "f1b217bd72", "hv": "6cf463a1e5"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "244155c561", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -932,6 +932,7 @@ img[data-w]{opacity:0;transition:opacity .25s;-webkit-touch-callout:default}img[
 @media (max-height:640px){#cwo{gap:7px}.wft{gap:7px}.wcd{padding:7px 9px}#cwo .clw .btn{min-height:44px;font-size:16px}}
 #cwo .clw .btn:last-child:nth-child(odd){grid-column:1/-1;min-height:44px}
 #cw.wall .clh h2{font-size:clamp(19px,6vw,24px)}
+.wpp b{max-width:100%;overflow:hidden;text-overflow:ellipsis}#cwo .clh h2{white-space:normal;font-size:20px;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.wpo header b{overflow-wrap:anywhere}
 .olist li{flex-wrap:wrap}.pgrp{order:3;flex:1 0 100%;padding-bottom:4px}.pgrp .pingb{flex:1 1 auto;justify-content:center}
 @media (max-width:420px){.pgrp{gap:6px}.pgrp .pingb{padding-inline:7px;font-size:13.5px}.pgrp .goz svg{width:27px}}@media (max-width:460px){.pgrp{flex-wrap:wrap}.pgrp .pingb{flex:1 1 40%}}
 .pingpop{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));left:50%;width:min(400px,calc(100vw - 24px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 16px;border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 7px 0 var(--line),0 18px 40px rgb(0 0 0/.35);animation:pingin .5s cubic-bezier(.25,1.7,.5,1) both}
@@ -2100,7 +2101,7 @@ function mailItems(){
   // תגובות ולייקים להודעות שלי
   // פרסומים: ציור חדש של חבר, תגובות לציור שלי, והצ׳ט של ציור ששלי, שלי בתמונה או שכבר כתבתי בו
   (D.wall || []).forEach(x => { if (x._tmp || !player(x.p)) return; const key = wKey(x.id);
-    if (x.p !== me && x.ts > m.start) out.push({id:'w' + x.id, ic:'🎨', ts:x.ts, key:'w:' + x.id, go:'wall', q:x.id, who:x.p, t: x.f === me ? `${player(x.p).name} צבע אותך` : `${player(x.p).name} פרסם ציור`, b: x.f === me ? 'בוא תראה מה יצא' : x.f === x.p ? 'דיוקן עצמי' : `של ${wPn(x.f)}`});
+    if (x.p !== me && x.ts > m.start) out.push({id:'w' + x.id, ic:'🎨', ts:x.ts, key:'w:' + x.id, go:'wall', q:x.id, who:x.p, t: x.f === me ? `${player(x.p).name} צבע אותך` : `${player(x.p).name} פרסם ציור`, b: x.f === me ? 'בוא תראה מה יצא' : x.f === x.p ? 'דיוקן עצמי' : `של ${x.f}`});
     if (x.p === me) { const rs = rxOf(key).filter(r => r.p !== me && r.ts > m.start).sort((a,b) => b.ts - a.ts); if (rs.length) out.push({id:'l' + x.id, ic:RXE[rs[0].k], ts:rs[0].ts, key:'x:' + key, go:'wall', q:x.id, t:'תגובות לציור שלך', b:wTitle(x), x:likes(rs)}); }
     if (x.p === me || x.f === me || (byC[key] || []).some(c => c.p === me)) chat(key, m.start, wTitle(x), 'wallc', x.id); });
   const place = key => key.startsWith('wall:') ? {go:'wallc', q:key.slice(5)} : key.startsWith('mini:') ? {go:'minic', q:key.slice(5)} : key.startsWith('help:') ? {go:'help', q:key.slice(5)} : key.startsWith('idea:') ? {go:'idea', q:key.slice(5)} : key.startsWith('daily:') ? {go:'day', q:key.slice(6)} : {go:'chat', q:key};
@@ -3764,7 +3765,7 @@ function colShell(id, html){ const el = document.createElement('div'); el.id = i
 async function colOpen(G){
   colKill(); const d = cdraft() || colDeal(); if (!d) { toast('הסטיקרים עוד נטענים, רגע'); return; }
   const c = CL = {n:d.n, i:d.i, k:d.k, sk:CSC[d.s] ? d.s : '', tool:'pen', color:CPAL[0], size:1, hist:[], redo:[], sv:{}, z:{k:1, x:0, y:0}, dirty:false, any:!!d.d, G:G || null, ready:false}, col = CPAL.map((x, i) => `<button data-act="clc" data-c="${x}" style="--c:${x}" aria-pressed="${!i}" aria-label="צבע ${i + 1}"></button>`).join('');
-  c.el = colShell('cl', `<header class="clh"><button class="x" data-act="clx" aria-label="לסגור">×</button><div><h2>${gname(c.n)}</h2></div><button class="btn ghost" data-act="clsit"><span>בחר סיטואציה</span></button><button class="btn" data-act="clfin"><span>סיימתי</span></button></header><div id="clbn" aria-live="polite"></div><div class="clst"><div class="clpg"><canvas width="${CW}" height="${CH}" aria-label="הדף"></canvas><canvas width="${CW}" height="${CH}" aria-hidden="true"></canvas><p class="clld">מחדד עפרונות…</p></div><button class="clz" data-act="clz" hidden>להקטין חזרה</button></div>
+  c.el = colShell('cl', `<header class="clh"><button class="x" data-act="clx" aria-label="לסגור">×</button><div><h2>${c.n}</h2></div><button class="btn ghost" data-act="clsit"><span>בחר סיטואציה</span></button><button class="btn" data-act="clfin"><span>סיימתי</span></button></header><div id="clbn" aria-live="polite"></div><div class="clst"><div class="clpg"><canvas width="${CW}" height="${CH}" aria-label="הדף"></canvas><canvas width="${CW}" height="${CH}" aria-hidden="true"></canvas><p class="clld">מחדד עפרונות…</p></div><button class="clz" data-act="clz" hidden>להקטין חזרה</button></div>
     <footer class="clf"><div class="clay" role="group" aria-label="על מה לצייר">${[['all','הכול'],['st','רק הסטיקר'],['bg','רק הרקע']].map(([k, t], i) => `<button data-act="cla" data-l="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div><div class="clt"><div class="clg" role="group" aria-label="כלי">${[['pen','מכחול'],['fill','לשפוך צבע'],['rub','מחק']].map(([k, t], i) => `<button data-act="clt" data-t="${k}" aria-pressed="${!i}" aria-label="${t}">${cic(k)}</button>`).join('')}</div><div class="clg cls" role="group" aria-label="עובי">${CSZ.map((z, i) => `<button data-act="cls" data-z="${i}" aria-pressed="${i === 1}" aria-label="עובי ${i + 1}"><i style="width:${[6, 12, 22][i]}px;height:${[6, 12, 22][i]}px"></i></button>`).join('')}</div><div class="clg"><button data-act="clu" aria-label="אחורה" disabled>${cic('undo')}</button><button data-act="clr" aria-label="קדימה" disabled>${cic('redo')}</button></div></div><div class="clp"><label class="clq" aria-label="צבע משלך"><input type="color" value="#ff4f8b"></label>${col}</div></footer>`);
   [c.p, c.l] = c.el.querySelectorAll('canvas'); c.pg = c.el.querySelector('.clpg'); c.st = c.el.querySelector('.clst'); c.g = c.p.getContext('2d'); c.b = document.createElement('canvas'); c.b.width = CW; c.b.height = CH; c.h = c.b.getContext('2d', {willReadFrequently:true}); c.q = []; for (const g of [c.g, c.h]) { g.fillStyle = '#fff'; g.fillRect(0, 0, CW, CH); } colPtr(c); colFit();
   c.el.querySelector('input').addEventListener('input', e => { e.target.parentNode.style.setProperty('--c', e.target.value); colSet(e.target.value, e.target.parentNode); });
@@ -3854,7 +3855,7 @@ async function colFrame(src, n, sk, by){
   g.save(); g.beginPath(); g.roundRect(x, y, CW, CH, 22); g.clip(); g.fillStyle = '#fff'; g.fillRect(x, y, CW, CH); g.imageSmoothingQuality = 'high'; g.drawImage(src, x, y, CW, CH); g.restore(); g.lineWidth = 7; g.beginPath(); g.roundRect(x, y, CW, CH, 22); g.stroke();
   // הלוגו, אות אחר אות כמו במשחק
   const t = [...'מי מהחבר׳ה?'], z = 146, C = ['#ff4f8b','#fff','#3fd6ff','#fff','#7dff9a','#fff','#b77bff','#fff','#ff7a3c','#fff','#ff4f8b']; g.font = `900 ${z}px Rubik, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'center'; g.lineJoin = 'round'; const w = t.map(q => q === ' ' ? 44 : g.measureText(q).width + 7), all = w.reduce((a, b) => a + b, 0), k = Math.min(1, 900 / all); let px = W / 2 + all * k / 2; for (const f of [1, 0]) { px = W / 2 + all * k / 2; t.forEach((q, i) => { px -= w[i] * k / 2; g.save(); g.translate(px, 120 + (i % 2 ? 5 : -5) + (f ? 9 : 0)); g.rotate((i % 2 ? 1 : -1) * .045); g.scale(k, k); g.lineWidth = 30; g.strokeStyle = CINK; g.strokeText(q, 0, 0); if (!f) { g.fillStyle = C[i % C.length]; g.fillText(q, 0, 0); } g.restore(); px -= w[i] * k / 2; }); }
-  PT.text(g, `${player(n)?.name || n}${CFN(sk) ? ' · ' + CFN(sk) : ''}`, W / 2, 1494, 52, '#fff', CINK, 16); PT.text(g, `צבע: ${player(by)?.name || by}`, W / 2, 1550, 34, CINK, null); return c;
+  PT.text(g, `${n}${CFN(sk) ? ' · ' + CFN(sk) : ''}`, W / 2, 1494, 52, '#fff', CINK, 16); PT.text(g, `צבע: ${player(by)?.name || by}`, W / 2, 1550, 34, CINK, null); return c;
 }
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 // בתוך הטלפון: באייפון דרך חלון השיתוף (״שמירת תמונה״), בשאר הורדה רגילה. ותמיד אפשר ללחוץ לחיצה ארוכה על התמונה
@@ -3876,9 +3877,9 @@ async function colUp(b){
    כל ציור שפורסם הוא פוסט: wall:<id> הוא המפתח של התגובות והצ׳ט שלו. התמונות נשמרות גם בטלפון, כדי שקיר ייפתח מיד בפעם הבאה */
 let CWP = '', WLIM = 4, WO = null;
 const wKey = id => 'wall:' + id, wallOf = key => String(key).startsWith('wall:') ? (D.wall || []).find(x => x.id === key.slice(5)) : null, wAll = () => (D.wall || []).filter(x => player(x.p)).sort((a, b) => b.ts - a.ts);
-const wWho = x => `${x.p === me ? 'צבעת' : gname(x.p) + ' צבע'} את ${x.f === x.p ? x.p === me ? 'עצמך' : 'עצמו' : x.f === me ? 'אותך' : gname(x.f)}`.replace('את אותך', 'אותך'), wPn = n => player(n)?.name || n, wTitle = x => `${x.p === me ? 'הציור שלך' : 'הציור של ' + wPn(x.p)}: ${x.f === x.p ? 'דיוקן עצמי' : x.f === me ? 'אתה' : wPn(x.f)}`;
+const wWho = x => `${x.p === me ? 'צבעת' : gname(x.p) + ' צבע'} את ${x.f === x.p ? x.p === me ? 'עצמך' : 'עצמו' : x.f === me ? 'אותך' : x.f}`.replace('את אותך', 'אותך'), wPn = n => player(n)?.name || n, wTitle = x => `${x.p === me ? 'הציור שלך' : 'הציור של ' + wPn(x.p)}: ${x.f === x.p ? 'דיוקן עצמי' : x.f === me ? 'אתה' : x.f}`;
 const WDB = (() => { let p = null; const open = () => p ||= new Promise((ok, no) => { const r = indexedDB.open('mmh-wall', 1); r.onupgradeneeded = () => r.result.createObjectStore('i'); r.onsuccess = () => ok(r.result); r.onerror = no; }); const tx = async (m, f) => { try { const d = await open(); return await new Promise((ok, no) => { const q = f(d.transaction('i', m).objectStore('i')); q.onsuccess = () => ok(q.result); q.onerror = no; }); } catch(e) { return null; } }; return {get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k))}; })();
-const wImg = (x, full) => { const s = full && CWI.get(x.id) || CWT.get(x.id) || ''; return `<img data-w="${esc(x.id)}" ${full ? 'data-f="1"' : ''} ${s ? `src="${s}"` : ''} alt="${gname(x.f)}" draggable="false">`; };
+const wImg = (x, full) => { const s = full && CWI.get(x.id) || CWT.get(x.id) || ''; return `<img data-w="${esc(x.id)}" ${full ? 'data-f="1"' : ''} ${s ? `src="${s}"` : ''} alt="${x.f}" draggable="false">`; };
 const wPut = (id, src, full) => document.querySelectorAll('img[data-w]').forEach(i => { if (i.dataset.w === id && (full ? i.dataset.f : !i.dataset.f || !CWI.has(id)) && i.getAttribute('src') !== src) i.src = src; });
 // מביאים רק מה שעל המסך או קרוב אליו: קודם תמונה קטנה, ובפוסט גם את הגדולה
 const WQ = {t:new Set(), f:new Set(), busy:{}, bad:{}}, wBad = k => (WQ.bad[k] || 0) > 2;
@@ -3893,7 +3894,7 @@ async function wPump(k){
 }
 addEventListener('scroll', () => wSee(), {capture:true, passive:true}); setInterval(() => { if (!document.hidden) wSee(); }, 700);
 
-const wPeople = sel => `<div class="wpp">${[me, ...NAMES.filter(n => n !== me)].map(n => { const k = cwall(n).length; return `<button data-act="cwp" data-p="${n}" ${sel === undefined ? '' : `aria-pressed="${n === sel}"`}>${av(player(n) || {id:n, name:n}, 46)}<b>${n === me ? 'שלי' : gname(n)}</b>${k ? `<u>${k}</u>` : ''}</button>`; }).join('')}</div>`;
+const wPeople = sel => `<div class="wpp">${[me, ...NAMES.filter(n => n !== me)].map(n => { const k = cwall(n).length; return `<button data-act="cwp" data-p="${n}" ${sel === undefined ? '' : `aria-pressed="${n === sel}"`}>${av(player(n) || {id:n, name:n}, 46)}<b>${n === me ? 'שלי' : n}</b>${k ? `<u>${k}</u>` : ''}</button>`; }).join('')}</div>`;
 // השורה מתחת לציור: אימוג׳ים, צ׳ט, וההודעה האחרונה
 const wLastHTML = x => { const c = cmtsOf(wKey(x.id)).slice(-1)[0]; return c ? `<button class="wpl" data-act="chat" data-q="${esc(wKey(x.id))}"><b>${c.p === me ? 'אתה' : gname(c.p)}</b><span>${esc(c.t)}</span></button>` : ''; };
 const wFoot = x => `${rxHTML(wKey(x.id))}<div data-wl="${esc(x.id)}">${wLastHTML(x)}</div>`;
@@ -3905,8 +3906,8 @@ function colWall(p){
   CWP = p; let el = $('#cw'); if (!el || !el.classList.contains('wall')) { el?.remove(); el = colShell('cw', `<header class="clh"><button class="x" data-act="cwx" aria-label="לסגור">×</button><div><h2></h2><small></small></div><button class="btn" data-act="cwnew"><span>לצבוע</span></button></header><div class="wpw"></div><div class="wgr"></div>`); el.classList.add('wall'); } el.scrollTop = 0; wPaintWall();
 }
 function wPaintWall(){
-  const el = $('#cw.wall'), p = CWP; if (!el) return; const l = cwall(p); el.querySelector('h2').textContent = p === me ? 'הקיר שלי' : `הקיר של ${player(p)?.name || p}`; el.querySelector('small').textContent = l.length ? l.length === 1 ? 'ציור אחד' : l.length + ' ציורים' : 'עוד ריק';
-  morph(el.querySelector('.wpw'), wPeople(p)); morph(el.querySelector('.wgr'), l.map(x => { const k = wKey(x.id), m = miniCounts(k); return `<button data-act="cwo" data-id="${esc(x.id)}" data-l="wall"><i>${wImg(x)}</i><b>${gname(x.f)}</b><small>${hhmm(x.ts)}</small>${m ? `<em>${m}</em>` : ''}</button>`; }).join('') || `<p class="wnil">${p === me ? 'הקיר שלך ריק. תצבע מישהו ותתלה אותו כאן.' : 'הוא עוד לא תלה כלום.'}</p>`); wSee();
+  const el = $('#cw.wall'), p = CWP; if (!el) return; const l = cwall(p); el.querySelector('h2').textContent = p === me ? 'הקיר שלי' : `הקיר של ${p}`; el.querySelector('small').textContent = l.length ? l.length === 1 ? 'ציור אחד' : l.length + ' ציורים' : 'עוד ריק';
+  morph(el.querySelector('.wpw'), wPeople(p)); morph(el.querySelector('.wgr'), l.map(x => { const k = wKey(x.id), m = miniCounts(k); return `<button data-act="cwo" data-id="${esc(x.id)}" data-l="wall"><i>${wImg(x)}</i><b>${x.f}</b><small>${hhmm(x.ts)}</small>${m ? `<em>${m}</em>` : ''}</button>`; }).join('') || `<p class="wnil">${p === me ? 'הקיר שלך ריק. תצבע מישהו ותתלה אותו כאן.' : 'הוא עוד לא תלה כלום.'}</p>`); wSee();
 }
 /* ציור אחד בגדול. חצים או החלקה לצדדים עוברים לציור הבא באותה רשימה */
 function colShow(id, list){
@@ -3922,7 +3923,7 @@ function wSwipe(g){ let s = null; g.addEventListener('touchstart', e => { s = e.
 // משהו השתנה: תגובה, הודעה או ציור חדש
 function wFresh(key){ if (key && !String(key).startsWith('wall:')) return; document.querySelectorAll('[data-wl]').forEach(e => { if (key && key !== wKey(e.dataset.wl)) return; const x = (D.wall || []).find(y => y.id === e.dataset.wl), h = x ? wLastHTML(x) : ''; if (e.innerHTML !== h) e.innerHTML = h; }); if ($('#cwo')) wPaintShow(); if ($('#cw.wall')) wPaintWall(); }
 const wClose = () => { $('#cwo')?.remove(); WO = null; if (!CL && !$('#cw')) document.body.classList.remove('incl'); };
-const colCard = () => { const d = cdraft(), n = (D.wall || []).length; return `<section class="card dcard clcard"><div class="gsh"><h3>דפי צביעה</h3><span>${n ? n === 1 ? 'ציור אחד תלוי' : n + ' ציורים תלויים' : 'חדש'}</span></div><p class="note">${d?.d ? `${gname(d.n)} עוד מחכה שתסיים אותו.` : 'מקבלים סטיקר אחד בהגרלה, בלי צבעים. אתה משלים.'}</p><button class="btn" data-act="clpick" style="width:100%"><span>${d?.d ? 'להמשיך לצבוע' : 'לצבוע'}</span></button><p class="lbl">הקירות</p>${wPeople()}</section>`; };
+const colCard = () => { const d = cdraft(), n = (D.wall || []).length; return `<section class="card dcard clcard"><div class="gsh"><h3>דפי צביעה</h3><span>${n ? n === 1 ? 'ציור אחד תלוי' : n + ' ציורים תלויים' : 'חדש'}</span></div><p class="note">${d?.d ? `${d.n} עוד מחכה שתסיים אותו.` : 'מקבלים סטיקר אחד בהגרלה, בלי צבעים. אתה משלים.'}</p><button class="btn" data-act="clpick" style="width:100%"><span>${d?.d ? 'להמשיך לצבוע' : 'לצבוע'}</span></button><p class="lbl">הקירות</p>${wPeople()}</section>`; };
 
 /* ---------- מחכים שהמשחק ייגמר ---------- */
 const colBtn = (v, G) => gOut(v, v.me) && !G.done && !v.over ? '<button class="btn clgo" data-act="clgame"><span>🎨 לדף צביעה עד שייגמר</span></button>' : '';
