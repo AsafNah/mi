@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "1de7f37b3f", "hv": "6cf463a1e5"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "5a34c03c3e", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -737,7 +737,7 @@ body.ingm{overflow:hidden}
 /* ===== הזירה בתלת־ממד ומה שמעליה ===== */
 #gm #gmc{position:absolute!important;z-index:0!important;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;animation:viewin .5s ease both}
 #gm.d3{background:#140a2a}#gm.d3>.gmr{display:none}#gm.d3{touch-action:none}#gm.d3 #gmst{pointer-events:none;overflow:hidden;padding:0}#gm.d3::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#0d0524b8,#0d052400 150px,#0d052400 calc(100% - 190px),#0d0524a8)}
-.gmh{grid-row:1}#gmvs{grid-row:2}#gmtn{grid-row:3}#gmst{grid-row:4}#gmft{grid-row:5}#gmtn:empty{display:none}.gld{position:absolute!important;left:0;right:0;top:46%;z-index:2;margin:0;text-align:center;font:900 22px/1.2 var(--hd);color:#fff;-webkit-text-stroke:5px #1b1130;paint-order:stroke fill;animation:pulse 1.2s ease-in-out infinite}
+.gmh{grid-row:1}#gmvs{grid-row:2}#gmtn{grid-row:3}#gmst{grid-row:4}#gmft{grid-row:5}#gm{grid-template-columns:minmax(0,1fr)}#gmtn:empty{display:none}.gld{position:absolute!important;left:0;right:0;top:46%;z-index:2;margin:0;text-align:center;font:900 22px/1.2 var(--hd);color:#fff;-webkit-text-stroke:5px #1b1130;paint-order:stroke fill;animation:pulse 1.2s ease-in-out infinite}
 .gvs,.gfp{background:linear-gradient(#fff,#efe9ff)}.gp.on{background:linear-gradient(color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 0 0 2.5px #1b1130}
 /* תור מי */
 .gtn{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 14px 5px 16px;border:3px solid #1b1130;border-radius:18px;background:linear-gradient(#3a2b66,#271b4a);color:#fff;box-shadow:0 4px 0 #1b1130;transition:background .25s}.gtn .gh,.gtn .av{flex:none;width:38px;height:42px}.gtn div{flex:1;min-width:0}.gtn b{display:block;font:900 19px/1.1 var(--hd)}.gtn small{display:block;font:600 14px/1.25 Fredoka,Rubik,sans-serif;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -766,6 +766,14 @@ body.ingm{overflow:hidden}
 .gxo{font-size:15px}.gfs{display:inline-flex;gap:3px;margin-top:3px}.gfs svg{width:23px;height:14px;fill:#3a6bff;stroke:#1b1130;stroke-width:2.4;stroke-linejoin:round}.gfs .x{fill:#d8d2e6;opacity:.45}
 .gtb{list-style:none;width:100%;margin:0;padding:0;display:grid;gap:4px}.gtb li{display:flex;justify-content:space-between;padding:6px 12px;border-radius:10px;background:#1b11300f;font:700 15px/1.2 var(--hd)}.gtb .me{background:#5cf0b980}.gtb b{font-weight:900}
 .ngm{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:2px 0 14px}.ngm i{display:grid;place-items:center;aspect-ratio:1;border:2.5px solid var(--line);border-radius:11px;background:var(--c);font-size:clamp(14px,4.6vw,20px);font-style:normal;box-shadow:0 3px 0 var(--line);animation:pop .4s var(--d) both}
+#gcm{grid-row:3;display:none;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;position:relative}#gm.on #gcm{display:grid}#gmtn{grid-row:4}#gmst{grid-row:5}#gmft{grid-row:6}#gm{grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+#gmq{display:block;width:100%;height:36px;min-height:0;margin:0;padding:5px 14px;border:2.5px solid #1b1130;border-radius:99px;background:rgb(255 255 255/.82);color:#1b1130;font:700 16px/21px Fredoka,Rubik,sans-serif;resize:none;overflow:hidden;white-space:nowrap;outline:0;user-select:text;-webkit-user-select:text;box-shadow:none}#gmq::placeholder{color:#1b1130;opacity:.62}.ty #gcm{z-index:10!important}.ty #gmq{background:#fff;box-shadow:0 0 0 4px #ffd23f;height:44px;padding-block:9px}.gcx{display:none}.ty .gcx{display:block;position:absolute!important;inset:0;z-index:9!important}
+.gcbtn,.gcgo{position:relative;width:44px;height:36px;padding:0;border:2.5px solid #1b1130;border-radius:99px;background:#fff;color:#1b1130;font-size:21px;line-height:1;display:grid;place-items:center}.gcgo{display:none;height:44px;background:#ffd23f}.gcgo svg{width:23px;height:23px}.has.ty .gcgo{display:grid}.has.ty .gcbtn{display:none}.gcbtn::after{content:"";position:absolute;inset:-6px -4px}.gcbtn u,.gce u{display:none}.gcbtn.new u{position:absolute;top:-7px;inset-inline-start:-6px;display:grid;place-items:center;min-width:21px;height:21px;border:2px solid #1b1130;border-radius:99px;background:#ff3b3b;color:#fff;font:900 12px/1 var(--hd);text-decoration:none}.gcbtn.new{animation:gnod .7s ease-in-out 3}
+.gcb{position:absolute!important;z-index:9!important;pointer-events:none;display:flex}.gcb p{position:relative;max-width:100%;margin:0;padding:9px 14px;border:3px solid #1b1130;border-radius:17px;background:linear-gradient(#fff,color-mix(in srgb,var(--c) 45%,#fff));color:#1b1130;font:800 17px/1.25 var(--hd);overflow-wrap:anywhere;box-shadow:0 4px 0 #1b1130;animation:gcbp .35s cubic-bezier(.3,1.7,.5,1) both}@keyframes gcbp{from{transform:scale(.3) translateY(-20px);opacity:0}}.gcb.big{width:0;justify-content:center}.gcb.big i{position:absolute;font-size:66px;line-height:1;font-style:normal;filter:drop-shadow(0 4px 0 #1b113080);animation:gcbf 1.9s var(--d) cubic-bezier(.2,.8,.4,1) both}@keyframes gcbf{0%{transform:scale(.2);opacity:0}16%{transform:scale(calc(var(--s) * 1.25));opacity:1}60%{opacity:1}100%{transform:translate(var(--x),190px) scale(var(--s)) rotate(14deg);opacity:0}}
+#gcp{position:absolute!important;inset:0;z-index:10!important;display:grid;align-items:end}.gcv{position:absolute;inset:0;background:#0d052470;animation:viewin .2s ease both}#gcp section{position:relative;width:min(100%,520px);margin:0 auto;display:grid;gap:9px;padding:11px 13px calc(13px + env(safe-area-inset-bottom));border:3px solid #1b1130;border-bottom:0;border-radius:24px 24px 0 0;background:#f4efff;color:#1b1130;animation:gcup .26s cubic-bezier(.2,.9,.3,1) both}@keyframes gcup{from{transform:translateY(100%)}}.bye section{animation:gcdn .2s ease both!important}.bye .gcv{opacity:0;transition:opacity .2s}@keyframes gcdn{to{transform:translateY(100%)}}[role=dialog].bye{position:absolute!important;inset:0;z-index:10!important;display:grid;align-items:end;pointer-events:none}.bye section{position:relative;width:min(100%,520px);margin:0 auto;padding:11px 13px;border-radius:24px 24px 0 0;background:#f4efff}
+#gcp header{display:flex;align-items:center;justify-content:space-between}#gcp header b{font:900 18px/1 var(--hd)}#gcp .x{width:40px;height:40px;background:#fff;color:#1b1130;border-color:#1b1130;box-shadow:0 3px 0 #1b1130}#gcl{list-style:none;margin:0;padding:2px;display:flex;flex-direction:column;gap:6px;height:clamp(76px,22vh,210px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}#gcl li{display:flex;align-items:flex-end;gap:6px;max-width:86%;align-self:flex-end}#gcl li:first-child{margin-top:auto}#gcl .me{align-self:flex-start}#gcl .gh,#gcl .av{flex:none;width:28px;height:32px}#gcl span{padding:7px 12px;border:2px solid #1b1130;border-radius:15px;background:color-mix(in srgb,var(--c) 40%,#fff);font:700 16px/1.3 Fredoka,Rubik,sans-serif;overflow-wrap:anywhere}#gcl span b{display:block;font:800 12px/1.2 var(--hd);opacity:.7}#gcl .big span{padding:0 6px;border:0;background:none;font-size:36px;line-height:1.15}#gcl .tmp{opacity:.6}#gcl .bad span{border-color:#d62a35}#gcl small{display:block;color:#b3121d;font-size:12px}#gcl .nil{align-self:center;max-width:none;margin:auto;font:600 15px/1.4 Fredoka,Rubik,sans-serif;opacity:.7}
+.gcq,.gcw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;margin-inline:-13px;padding-inline:13px}.gcq::-webkit-scrollbar,.gcw::-webkit-scrollbar{display:none}.gcq button{flex:none;width:48px;height:48px;padding:0;border:2.5px solid #1b1130;border-radius:15px;background:#fff;font-size:27px;line-height:1}.gcw{flex-wrap:wrap}.gcw button{flex:none;min-height:42px;padding:0 13px;border:2.5px solid #1b1130;border-radius:99px;background:#ffd23f;color:#1b1130;font:800 15px/1 var(--hd)}.gcq button:active,.gcw button:active{transform:scale(.92)}
+.gce{position:relative;min-height:44px;padding:0 16px;border:0;background:none;color:#5c4d86;font:800 15.5px/1 var(--hd);text-decoration:underline;text-underline-offset:4px}.gce.new{color:#d6246b}.gce.new::after{content:"";position:absolute;top:8px;inset-inline-start:4px;width:10px;height:10px;border-radius:50%;background:#ff3b3b}
 .gmu{background:#fff!important}.gmu svg{width:25px;height:25px}.gmu .no{display:none}.gmu[aria-pressed=false]{opacity:.75}.gmu[aria-pressed=false] .no{display:inline;stroke:#ff3b3b}
 .gpw{position:absolute;left:4px;top:50%;width:34px;height:min(230px,48%);transform:translateY(-50%);display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:4px;transition:opacity .25s}.gpw.hid{opacity:0}.gpw b{font:800 11.5px/1 var(--hd);color:#fff;text-shadow:0 1px 3px #000}.gpw div{position:relative;width:15px;border:2.5px solid #1b1130;border-radius:99px;background:linear-gradient(#ff5a3c,#ffb02e 24%,#fff 50%,#9fd2ff 76%,#4f8dff);box-shadow:0 2px 6px #0007}.gpw s{position:absolute;left:-5px;right:-5px;border:2.5px solid #5cf0b9;border-radius:7px;box-shadow:0 0 0 1.5px #1b1130}.gpw u{position:absolute;left:-7px;right:-7px;top:calc(50% - 1px);height:2.5px;background:#1b1130}.gpw i{position:absolute;left:-9px;width:28px;height:9px;margin-bottom:-5px;border:2.5px solid #1b1130;border-radius:99px;background:#ffd23f;opacity:0;transition:bottom .18s cubic-bezier(.3,1.5,.5,1)}.gpw i.on{opacity:1}
 .ghd{position:absolute;left:50%;bottom:4%;font-size:54px;line-height:1;margin-left:-27px;filter:drop-shadow(0 4px 4px #0009);animation:ghd 1.5s cubic-bezier(.5,0,.3,1) infinite}@keyframes ghd{0%{transform:none;opacity:0}15%{opacity:1}60%{transform:translateY(-190px);opacity:1}80%,100%{transform:translateY(-210px);opacity:0}}
@@ -1389,7 +1397,7 @@ const api = GAS ? {
   wreact: (pid,w,k) => call('wishreact', pid, w, k),
   sync: (pid,have) => call('sync', pid, have),
   diag: (pid,l,info) => call('diag', pid, l, info),
-  gnew: (pid,g,to,id) => call('gnew', pid, g, to, id), gjoin: (pid,id,y) => call('gjoin', pid, id, y), gstart: (pid,id) => call('gstart', pid, id), gmove: (pid,id,n,m) => call('gmove', pid, id, n, m), gstate: (pid,id,s) => call('gstate', pid, id, s), gleave: (pid,id) => call('gleave', pid, id), gsave: (pid,id) => call('gsave', pid, id),
+  gnew: (pid,g,to,id) => call('gnew', pid, g, to, id), gjoin: (pid,id,y) => call('gjoin', pid, id, y), gstart: (pid,id) => call('gstart', pid, id), gmove: (pid,id,n,m) => call('gmove', pid, id, n, m), gstate: (pid,id,s) => call('gstate', pid, id, s), gleave: (pid,id) => call('gleave', pid, id), gsave: (pid,id) => call('gsave', pid, id), gsay: (pid,id,c,t) => call('gsay', pid, id, c, t),
   mystate: (pid,news,mail) => news == null ? call('mystate', pid) : call('mystate', pid, news, mail),
   nudge: (pid,to,k,t) => call('nudge', pid, to, k || '', t || ''),
   nudged: (pid,from,ts) => call('nudged', pid, from, ts),
@@ -2106,12 +2114,13 @@ function gmOpen(v){
   load3().catch(() => {}); setTimeout(() => { if (GM && GM.id === v.id) snd.prep(v.g); }, 350);
   gmClose(); hidePing(); const x = GL[v.g]; GM = {id:v.id, g:v.g, v, show:null, q:[], run:false, pend:null, live:false, done:false, t0:Date.now(), flip:new Set(), lq:[]};
   const el = document.createElement('div'); el.id = 'gm'; el.className = 'g-' + v.g; el.style.setProperty('--g', x.c); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', x.t);
-  el.innerHTML = `<div class="gmr" aria-hidden="true"></div><header class="gmh"><button class="x" data-act="gmx" aria-label="לצאת מהמשחק">×</button><h2>${x.t}</h2><button class="x gmu" data-act="gmus" aria-pressed="${snd.pref.music}" aria-label="מוזיקה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v12"/><circle cx="6.500" cy="18" r="2.700" fill="currentColor"/><circle cx="17.500" cy="15.500" r="2.700" fill="currentColor"/><path class="no" d="M3 3l18 18"/></svg></button></header><div id="gmvs"></div><div id="gmtn" aria-live="polite"></div><div id="gmst"></div><div id="gmsay" aria-live="polite"></div><div id="gmft"></div><div id="gmov" aria-live="polite"></div>`;
+  el.innerHTML = `<div class="gmr" aria-hidden="true"></div><header class="gmh"><button class="x" data-act="gmx" aria-label="לצאת מהמשחק">×</button><h2>${x.t}</h2><button class="x gmu" data-act="gmus" aria-pressed="${snd.pref.music}" aria-label="מוזיקה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v12"/><circle cx="6.500" cy="18" r="2.700" fill="currentColor"/><circle cx="17.500" cy="15.500" r="2.700" fill="currentColor"/><path class="no" d="M3 3l18 18"/></svg></button></header><div id="gmvs"></div><div id="gcm"><textarea id="gmq" rows="1" maxlength="120" placeholder="צ׳ט מהיר…" enterkeyhint="send" aria-label="הודעה מהירה"></textarea><button class="gcbtn" data-act="gchat" aria-label="אימוג׳ים, משפטים והצ׳ט המלא"><span aria-hidden="true">😂</span><u></u></button><button class="gcgo" data-act="gcq" aria-label="לשלוח">${SENDI}</button></div><div class="gcx" data-act="gcx"></div><div id="gmtn" aria-live="polite"></div><div id="gmst"></div><div id="gmsay" aria-live="polite"></div><div id="gmft"></div><div id="gmov" aria-live="polite"></div>`;
   document.body.append(el); document.body.classList.add('ingm'); GM.show = v; gmPaint(); if (v.on && !v.over) gmStart(GM);
 }
 // מי שהצטרף למשחק שכבר התחיל (או חזר אליו): בונים את הזירה, פתיחה, ורק אז מתחילים לנגן מהלכים
 async function gmStart(G){ G.run = true; await gmScene(G); if (GM !== G) return; gmPaint(); if (!gsum(G.v)) await gmIntro(G, G.show); if (GM !== G) return; snd.game(G.g); G.run = false; gmRun(G); }
-function gmClose(){ if (GM) { GM.sc?.end(); snd.game(null); } const el = $('#gm'); if (el) el.remove(); document.body.classList.remove('ingm'); GM = null; ls.del('mmh-gm'); }
+function gmClose(){ if (GM) { GM.sc?.end(); snd.game(null); gcBye(GM); } const el = $('#gm'); if (el) el.remove(); document.body.classList.remove('ingm'); GM = null; ls.del('mmh-gm'); }
+function gcBye(G){ if (G && G.live && G.done && G.v.on) api.gleave(me, G.id).catch(() => {}); }
 function gmLeave(){ const G = GM; if (!G) return; if (!G.done) sure('gleave', [me, G.id]).catch(() => {}); gmClose(); snd.play('tap'); }
 // ״מה חדש״ בלולאה. השרת מחזיק את הבקשה עד שמשהו קורה, ולכן המהלך של השני מגיע כמעט מיד
 async function gmLoop(G){
@@ -2123,7 +2132,10 @@ async function gmLoop(G){
   }
 }
 const gsum = v => v.sig ? v.sig.split('/')[0].split('.').reduce((a, x) => a + Number(x), 0) : -1;
+// רק הצ'ט השתנה? לא מפריעים למשחק
+const gCore = s => String(s || '').split('/').slice(0, 5).join('/');
 function gmIn(v){
+  gcIn(v); if (GM && v.id === GM.id) { GM.chInit = true; if (v.sig && GM.v.sig && gCore(v.sig) === gCore(GM.v.sig) && v.over === GM.v.over && v.n === GM.v.n) { GM.v.sig = v.sig; GM.v.ch = v.ch; return; } }
   const G = GM; if (!G || v.id !== G.id) return; if (gsum(v) < gsum(G.v) || v.sig === G.v.sig && v.over === G.v.over) return;   // תשובה ישנה שהתעכבה
   const was = G.v; G.v = v; if (G.pend !== null && v.n > G.pn) G.pend = null;
   v.lf.forEach((x, i) => { if (x && !was.lf[i] && i !== v.me && v.on && v.ps.length > 2 && !(v.over && v.in.length === 2)) gmBan(gmGoneTxt(v.ps[i])); });
@@ -2213,7 +2225,7 @@ async function gmIntro(G, v){
 function gmFoot(){ const G = GM; if (!G || !G.show.on) return; morph($('#gmft'), (G.slow && !G.done ? '<p class="gms slow">החיבור חלש, מנסה שוב…</p>' : '') + (G.done || G.show.over || !GG[G.g].foot ? '' : GG[G.g].foot(G.show, G) || '')); }
 const gmS = t => `<p class="gms">${t}</p>`, gmWait = v => gmS(`${v.aw?.[1 - v.me] ? `${gname(gopp(v))} נעלם לרגע, מחכים לו` : `מחכים ל${gname(gopp(v))}`}<i class="gdots"><u></u><u></u><u></u></i>`);
 function gmVS(v, mid = '', sub = ['','']){
-  const side = i => `<div class="gp ${!v.over && v.act.includes(i) && !(i === v.me && GM.pend !== null) ? 'on' : ''}" style="--c:${COL[v.ps[i]] || '#fff'}">${ghead(v.ps[i])}<b>${i === v.me ? 'אתה' : gname(v.ps[i])}</b>${sub[i] ? `<small>${sub[i]}</small>` : ''}</div>`;
+  const side = i => `<div data-i="${i}" class="gp ${!v.over && v.act.includes(i) && !(i === v.me && GM.pend !== null) ? 'on' : ''}" style="--c:${COL[v.ps[i]] || '#fff'}">${ghead(v.ps[i])}<b>${i === v.me ? 'אתה' : gname(v.ps[i])}</b>${sub[i] ? `<small>${sub[i]}</small>` : ''}</div>`;
   return `<div class="gvs">${side(v.me)}<div class="gsc">${mid || '<em>נגד</em>'}</div>${side(1 - v.me)}</div>`;
 }
 const gsc = v => `<b>${v.v.sc[v.me]}</b><i>:</i><b>${v.v.sc[1 - v.me]}</b>`;
@@ -2229,7 +2241,7 @@ const gmCard = (cls, html) => { const el = $('#gmov'); if (el) el.innerHTML = `<
 const gmBtn = (again, t = 'סיימנו') => `<div class="gbt">${again ? '<button class="btn" data-act="gmagain"><span>עוד אחד</span></button>' : ''}<button class="btn ${again ? 'ghost' : ''}" data-act="gmdone"><span>${t}</span></button></div>`;
 function gmGone(){ if (!GM) return; GM.done = true; gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>המשחק הזה כבר נגמר</h3>${gmBtn(false, 'סגור')}`); }
 async function gmEnd(G){
-  const v = G.show; G.done = true; ls.del('mmh-gm'); gmFoot(); const quit = v.ps.map((p, i) => i).filter(i => v.lf[i] && i !== v.me);
+  const v = G.show; G.done = true; ls.del('mmh-gm'); gmFoot(); if (v.on && !v.lf.some((x, i) => x && v.in.length === 2)) gcAfter(G); const quit = v.ps.map((p, i) => i).filter(i => v.lf[i] && i !== v.me);
   if (v.lf[v.me]) { snd.play('sad'); return gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>יצאת ליותר מדי זמן</h3><p>המשחק נסגר, והשני חושב ששמת עליו זין.</p>${gmBtn(false, 'סגור')}`); }
   if (!v.on) { snd.play('nope'); return gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>${gname(v.ps[0])} ביטל את ההזמנה</h3>${gmBtn(false, 'סגור')}`); }
   if (quit.length && (v.in.length === 2 || !v.win || !v.win.length)) { snd.play('buzz'); vib([60,50,160]); return gmCard('left', `<i class="gx" aria-hidden="true">✕</i><h3>${esc(gmGoneTxt(v.ps[quit[quit.length - 1]]))}</h3>${gmBtn(false, 'לצאת')}`); }
@@ -2237,7 +2249,7 @@ async function gmEnd(G){
   const w = v.win || [], won = w.includes(v.me), two = v.in.length === 2, h = !w.length ? 'תיקו!' : w.length > 1 ? `${w.map(i => i === v.me ? 'אתה' : gn(i)).join(' ו')} ניצחתם ביחד!`.replace(/^((?!אתה).)*$/, t => t.replace('ניצחתם', 'ניצחו')) : won ? 'ניצחת!' : two ? 'הפסדת' : `${gn(w[0])} ניצח!`;
   if (!D.games.some(x => x.id === v.id)) D.games.push({id:v.id, g:v.g, ps:v.in.map(i => v.ps[i]), w:w.map(i => v.ps[i]), ts:Date.now(), _tmp:true});
   const r = two ? recOf(me, gopp(v)) : null, o = two ? gname(gopp(v)) : '';
-  gmCard(won ? 'win' : w.length ? 'lose' : 'draw', `<div class="gwn">${(w.length ? w : v.in.slice(0, 2)).map(i => `<span>${w.length ? '<i class="gcr" aria-hidden="true">👑</i>' : ''}${ghead(v.ps[i])}</span>`).join('')}</div><h3>${h}</h3>${GG[G.g].tell ? GG[G.g].tell(v) : ''}${r ? `<p class="grec">המאזן שלכם: ${r.a === r.b ? `תיקו <bdi>${r.a}:${r.b}</bdi>` : r.a > r.b ? `<bdi>${r.a}:${r.b}</bdi> לטובתך` : `<bdi>${r.b}:${r.a}</bdi> לטובת ${o}`}</p>` : ''}${gmBtn(two || v.me === 0)}`);
+  gmCard(won ? 'win' : w.length ? 'lose' : 'draw', `<div class="gwn">${(w.length ? w : v.in.slice(0, 2)).map(i => `<span>${w.length ? '<i class="gcr" aria-hidden="true">👑</i>' : ''}${ghead(v.ps[i])}</span>`).join('')}</div><h3>${h}</h3>${GG[G.g].tell ? GG[G.g].tell(v) : ''}${r ? `<p class="grec">המאזן שלכם: ${r.a === r.b ? `תיקו <bdi>${r.a}:${r.b}</bdi>` : r.a > r.b ? `<bdi>${r.a}:${r.b}</bdi> לטובתך` : `<bdi>${r.b}:${r.a}</bdi> לטובת ${o}`}</p>` : ''}${gmBtn(two || v.me === 0)}<button class="gce" data-act="gchat">💬 לכתוב לו משהו<u></u></button>`.replace('לו משהו', two ? 'לו משהו' : 'להם משהו'));
   if (won) { snd.play('fanfare'); confetti(); setTimeout(confetti, 700); vib([40,60,40,60,120]); } else snd.play(w.length ? 'sad' : 'boing');
   sure('gsave', [me, v.id]).then(r => { if (r && r.games) D.games = r.games.concat(D.games.filter(x => x._tmp && !r.games.some(y => y.id === x.id))); }).catch(() => {});
 }
@@ -2248,7 +2260,7 @@ const HMAX = 7, ABC = ['אבגדהוזח','טיכלמנס','עפצקרשת'], SN
 const gship = () => { for (;;) { const all = new Set(), o = []; for (const n of SHIPS) { const d = Math.random() < .5 ? 1 : SN, s = Math.floor(Math.random() * SN * SN), l = Array.from({length:n}, (_, k) => s + k * d); if (l.some(x => x >= SN * SN || all.has(x)) || d === 1 && Math.floor(s / SN) !== Math.floor(l[n - 1] / SN)) break; l.forEach(x => all.add(x)); o.push(l); } if (o.length === SHIPS.length) return o; } };
 const gPips = (n, on, c) => `<span class="gpp">${Array.from({length:n}, (_, i) => `<u class="${i < on ? 'y' : ''}" style="--p:${c}"></u>`).join('')}</span>`;
 // שורת השחקנים כשיש יותר משניים: לפי סדר התורות, מימין לשמאל
-const gRow = (v, cur, sub, out) => { const o = gOrder(v), al = o.filter(i => !out(i)), nx = cur >= 0 && al.length > 2 ? al[(al.indexOf(cur) + 1) % al.length] : -1; return `<div class="gfp n${o.length}">${o.map(i => `<div class="gp ${!v.over && cur === i ? 'on' : ''} ${out(i) ? 'out' : ''}" style="--c:${COL[v.ps[i]]}">${nx === i ? '<em>הבא</em>' : ''}${ghead(v.ps[i])}<b>${i === v.me ? 'אתה' : gname(v.ps[i])}</b><small>${sub(i)}</small></div>`).join('')}</div>`; };
+const gRow = (v, cur, sub, out) => { const o = gOrder(v), al = o.filter(i => !out(i)), nx = cur >= 0 && al.length > 2 ? al[(al.indexOf(cur) + 1) % al.length] : -1; return `<div class="gfp n${o.length}">${o.map(i => `<div data-i="${i}" class="gp ${!v.over && cur === i ? 'on' : ''} ${out(i) ? 'out' : ''}" style="--c:${COL[v.ps[i]]}">${nx === i ? '<em>הבא</em>' : ''}${ghead(v.ps[i])}<b>${i === v.me ? 'אתה' : gname(v.ps[i])}</b><small>${sub(i)}</small></div>`).join('')}</div>`; };
 // מד הכוח בצד, והאצבע שמראה איך זורקים (עד הזריקה הראשונה)
 const gSwipe = (z, mid) => { const c = gcan(); return `<div class="gpw ${GM.show.act.includes(GM.show.me) ? '' : 'hid'}" aria-hidden="true"><b>חזק</b><div><s style="bottom:${z[0]}%;height:${z[1] - z[0]}%"></s>${mid ? '<u></u>' : ''}<i class="${GM.pw ? 'on' : ''}" style="bottom:${(GM.pw ?? .5) * 100}%"></i></div><b>חלש</b></div>${c && !ls.get('mmh-sw') ? '<div class="ghd" aria-hidden="true">👆</div>' : ''}`; };
 const GG = {
@@ -2356,10 +2368,51 @@ const GACTS = {
   ghs(){ const el = $('#gq'), s = (el?.value || '').replace(/\s+/g, ' ').trim(); if (new Set(s.replace(/[^א-ת]/g, '')).size < 3) { snd.play('nope'); toast('צריך לפחות שלוש אותיות שונות בעברית'); el?.focus(); return; } el.blur(); snd.play('whoosh'); gmMove(s); },
   ghl(b){ if (!gcan()) return; snd.play('tap'); vib(8); gmMove(b.dataset.c); },
   gmus(b){ const on = !snd.pref.music; snd.set('music', on); b.setAttribute('aria-pressed', on); if (snd.pref.sfx) snd.play('tap'); },
+  gchat(){ gcToggle(); }, gcx(){ $('#gmq')?.blur(); }, gcq(){ gcQuick(); }, gcs(b){ gcSend(b.dataset.t); gcToggle(false); }, gct(){ const el = $('#gct'), t = (el?.value || '').replace(/\s+/g, ' ').trim(); if (!t) { el?.focus(); return; } el.value = ''; el.focus(); gcSend(t); },
   gm3(){ $('#gmov').innerHTML = ''; const f = GM?.re3; if (f) f(); }
 };
-document.addEventListener('keydown', e => { if (e.target.id === 'gq' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); GACTS[GM.g === 'who' ? 'gwq' : 'ghs'](); } });
+document.addEventListener('keydown', e => { if (e.target.id === 'gmq' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); gcQuick(); } if (e.target.id === 'gct' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); GACTS.gct(); } if (e.target.id === 'gq' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); GACTS[GM.g === 'who' ? 'gwq' : 'ghs'](); } });
 
+/* ---------- צ׳ט בתוך המשחק ----------
+   ההודעות נוסעות עם ״מה חדש״ של המשחק, יושבות רק בזיכרון של השרת, ונמחקות כשיוצאים. כאן: G.ch מה שראינו, בועה מעל מי שכתב, וחלון קטן מלמטה */
+const GCE = ['😂','🤣','😭','😱','😡','🤡','💩','💨','👏','🔥','💪','👑','🙏','🤔','😎','🥱','🖕','❤️'], GCP = ['לך זדיין יטמבל','פישלתי','אכלת אותה','אונס','אני סובל','אני חוגג'];
+const gcBig = t => /^(\p{Extended_Pictographic}|\p{Emoji_Component}|\uFE0F|\u200D|\s){1,14}$/u.test(t) && !/\d/.test(t);
+const gcOpen = () => $('#gcp');
+function gcIn(v){
+  const G = GM; if (!G || !v.ch) return; G.ch ||= []; const nw = [];
+  for (const [i, id, t, ts] of v.ch) { const o = G.ch.find(x => x.id === id); if (o) { o.ts = ts; o.tmp = false; continue; } const m = {i, id, t, ts}; G.ch.push(m); nw.push(m); }
+  G.ch.sort((a, b) => a.ts - b.ts); if (!nw.length) return; const his = nw.filter(m => m.i !== G.v.me);
+  if (G.chInit) his.slice(-3).forEach((m, k) => setTimeout(() => { if (GM === G) gcBub(m); }, k * 700)); if (his.length && !gcOpen()) G.un = (G.un || 0) + his.length; gcPaint();
+}
+// בועה מתחת לפרצוף של מי שכתב. אימוג׳י לבד עף בגדול
+function gcBub(m){
+  const G = GM, el = $('#gm'), p = el && el.querySelector(`#gmvs [data-i="${m.i}"]`); if (!p) return; const a = p.getBoundingClientRect(), b = el.getBoundingClientRect(), x = a.left - b.left + a.width / 2, big = gcBig(m.t); el.querySelectorAll(`.gcb[data-i="${m.i}"]`).forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'gcb' + (big ? ' big' : ''); d.dataset.i = m.i; d.setAttribute('role', 'status'); d.style.setProperty('--c', COL[G.v.ps[m.i]] || '#fff'); { const q = $('#gcm')?.getBoundingClientRect(); d.style.top = (el.classList.contains('ty') && q ? q.bottom : a.bottom) - b.top + 3 + 'px'; }
+  if (big) { const l = [...new Intl.Segmenter().segment(m.t.replace(/\s/g, ''))].map(s => s.segment).slice(0, 3); d.style.left = x + 'px'; d.innerHTML = Array.from({length:motion ? 7 : 1}, (_, i) => `<i style="--x:${i ? Math.round((Math.random() - .5) * 170) : 0}px;--d:${i * 90}ms;--s:${i ? (.45 + Math.random() * .35).toFixed(2) : 1}">${esc(l[i % l.length])}</i>`).join(''); }
+  else { const w = Math.min(250, b.width - 20), l = Math.max(10, Math.min(b.width - 10 - w, x - w / 2)); d.style.left = l + 'px'; d.style.width = w + 'px'; d.innerHTML = `<p style="--t:${Math.round(Math.max(18, Math.min(w - 18, x - l)))}px">${esc(m.t)}</p>`; const q = d.firstChild; q.style.marginInline = x - l < w * .4 ? 'auto 0' : x - l > w * .6 ? '0 auto' : 'auto'; }
+  el.append(d); if (m.i !== G.v.me) { snd.play('pop', big ? 9 : 5); vib(20); } setTimeout(() => d.remove(), big ? 2600 : Math.min(6500, 2800 + m.t.length * 55));
+}
+function gcPaint(){
+  const G = GM; if (!G) return; const b = $('.gcbtn'); if (b) { b.classList.toggle('new', !!G.un); b.querySelector('u').textContent = G.un ? Math.min(9, G.un) : ''; } const e = $('.gce'); if (e) e.classList.toggle('new', !!G.un);
+  const l = $('#gcl'); if (!l) return; const near = l.scrollHeight - l.scrollTop - l.clientHeight < 60; l.innerHTML = (G.ch || []).map(m => { const me_ = m.i === G.v.me; return `<li class="${me_ ? 'me' : ''} ${gcBig(m.t) ? 'big' : ''} ${m.tmp ? 'tmp' : ''} ${m.bad ? 'bad' : ''}" style="--c:${COL[G.v.ps[m.i]] || '#fff'}">${me_ ? '' : ghead(G.v.ps[m.i])}<span>${me_ || G.v.in.length < 3 ? '' : `<b>${gname(G.v.ps[m.i])}</b>`}${esc(m.t)}${m.bad ? '<small>לא נשלח</small>' : ''}</span></li>`; }).join('') || '<li class="nil">רק מי שבמשחק רואה. כשיוצאים, הכול נמחק.</li>'; if (near || !l.dataset.r) l.scrollTop = l.scrollHeight; l.dataset.r = 1;
+}
+function gcToggle(on = !gcOpen()){
+  const o = gcOpen(); if (!on) { if (o) { o.classList.add('bye'); o.id = ''; setTimeout(() => o.remove(), 200); } return; } const G = GM; if (!G || !G.v.on || o) return; G.un = 0;
+  const el = document.createElement('div'); el.id = 'gcp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'צ׳ט של המשחק');
+  el.innerHTML = `<div class="gcv" data-act="gchat"></div><section><header><b>צ׳ט של המשחק</b><button class="x" data-act="gchat" aria-label="לסגור את הצ׳ט">×</button></header><ul id="gcl"></ul><div class="gcq">${GCE.map(e => `<button data-act="gcs" data-t="${e}">${e}</button>`).join('')}</div><div class="gcw">${GCP.map(t => `<button data-act="gcs" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div><div class="cin"><textarea id="gct" rows="1" maxlength="120" placeholder="לרדת עליו…" enterkeyhint="send"></textarea><button class="send" data-act="gct" aria-label="לשלוח">${SENDI}</button></div></section>`;
+  $('#gm').append(el); snd.play('pop', 2); gcPaint();
+}
+// השורה המהירה: נוגעים, כותבים, שולחים, והמקלדת נסגרת. לא פותחים את הצ׳ט
+function gcQuick(){ const el = $('#gmq'), t = (el?.value || '').replace(/\s+/g, ' ').trim(); if (!el) return; el.value = ''; el.blur(); gcType(); if (t) gcSend(t); }
+function gcType(){ const el = $('#gmq'), m = $('#gm'); if (el && m) { m.classList.toggle('ty', document.activeElement === el); m.classList.toggle('has', !!el.value.trim()); } }
+for (const k of ['focusin','focusout','input']) document.addEventListener(k, e => { if (e.target.id === 'gmq') setTimeout(gcType, k === 'focusout' ? 60 : 0); });
+async function gcSend(t){
+  const G = GM; if (!G || !G.v.on || !t) return; const now = Date.now(); if (now - (G.cAt || 0) < 350) return; G.cAt = now; const m = {i:G.v.me, id:(uid() + uid()).replace(/\W/g, '').slice(0, 20), t, ts:now + 1e7, tmp:true}; (G.ch ||= []).push(m); gcPaint(); gcBub(m); snd.play('whoosh');
+  for (let k = 0; GM === G && k < 4; k++) { try { const v = await api.gsay(me, G.id, m.id, t); if (GM === G) { G.done ? gcIn(v) : gmIn(v); } return; } catch(e) { if (msgOf(e).includes('המשחק נגמר')) break; await wait(700 + k * 600); } }
+  if (GM === G) { m.tmp = false; m.bad = true; gcPaint(); }
+}
+// אחרי שהמשחק נגמר מחכים עוד קצת להודעות אחרונות, כל עוד מסך הסיום פתוח
+async function gcAfter(G){ const t = Date.now(); while (GM === G && G.done && Date.now() - t < 18e4) { await wait(2600); if (GM !== G || document.hidden) continue; try { const v = await api.gstate(me, G.id, '-'); if (GM === G) gcIn(v); } catch(e) { if (msgOf(e).includes('המשחק נגמר')) return; } } }
 /* ===== תלת־ממד למשחקים =====
    ספרייה אחת (three.js) נטענת רק כשפותחים משחק. G3.make בונה זירה: אור, צללים, מצלמה שמתיישרת לפי השטח הפנוי בין הלוח למעלה לכפתורים למטה,
    חלקיקים, ודמויות עם הראשים של החבר׳ה. SC[משחק] בונה את הזירה של כל משחק ומנגן בה את מה שקרה */
@@ -2470,7 +2523,7 @@ const G3 = (() => {
     };
     const api = build(s); s.api = api; size(); fit(); R.render(sc, cam);
     // נגיעה בזירה: כל מה שלא כפתור
-    const pt = k => e => { if (e.target.closest('button,textarea,header,.gov,.gban')) { if (k !== 'up') return; } if (api.ptr) api.ptr(k, e); }, L = {pointerdown:pt('down'), pointermove:pt('move'), pointerup:pt('up'), pointercancel:pt('cancel')};
+    const pt = k => e => { if (e.target.closest('button,textarea,header,.gov,.gban,#gcp,.gcv')) { if (k !== 'up') return; } if (api.ptr) api.ptr(k, e); }, L = {pointerdown:pt('down'), pointermove:pt('move'), pointerup:pt('up'), pointercancel:pt('cancel')};
     for (const k in L) el.addEventListener(k, L[k]);
     api.s = s; api.end = () => { if (dead) return; dead = true; cancelAnimationFrame(raf); for (const k in L) el.removeEventListener(k, L[k]); tws.forEach(o => o.res()); tws.clear(); ticks.clear(); R.domElement.remove(); sc.traverse(o => { o.geometry?.dispose?.(); if (o.isLight) o.dispose?.(); [].concat(o.material || []).forEach(m => m.dispose()); }); own.forEach(x => x.dispose()); };
     R.domElement.sc = api; raf = requestAnimationFrame(loop); return api;
@@ -3862,7 +3915,8 @@ const NEWS = [
   ], [
     ['💡','תיבת הצעות','יש לך רעיון למשחק? מצאת באג? כותבים בתיבה, בראש דף החדשות. כולם רואים, מסמנים ‎+1‎ או ‎-1‎, ואפשר להתווכח בצ׳ט.'],
     ['🎩','רק מי שמצביע משפיע','בדיון של מחר, רק מי ששם פתק בכובע משתתף בהגרלה. למחרת רואים מי הצביע לשאלה שיצאה.']
-  ]], small:[['🔨','הוכרע גם במיני גיימז','ענית על כן ולא או על תבחר, והתוצאה כבר לא תשתנה? זה מחכה לך בתיבת הדואר.'],
+  ]], small:[['💬','צ׳ט בתוך המשחקים','שורה קטנה מתחת לשמות: נוגעים, כותבים ושולחים, וזה קופץ לו מהפרצוף שלך. ב־😂 יש אימוג׳ים ומשפטים מוכנים. כשיוצאים מהמשחק, הכול נמחק.'],
+    ['🔨','הוכרע גם במיני גיימז','ענית על כן ולא או על תבחר, והתוצאה כבר לא תשתנה? זה מחכה לך בתיבת הדואר.'],
     ['🙏🏼','תגובה חדשה','גם 🙏🏼 הצטרף לתגובות. לשאלות, להודעות, לאיחולים ולעצות.'],
     ['💬','עצות עם צ׳ט ואימוג׳ים','בדף העצות רואים בכל עצה את ההודעות האחרונות מהצ׳ט, ואפשר להגיב באימוג׳י גם לעצה עצמה וגם לכל הודעה, ישר מהכרטיס. העצה הכי חדשה תמיד למעלה.'],
     ['📊','הדירוג המלא','ב״אתה במספרים״: למי הכי הצבעת, עם מי יש לך הכי הרבה מאצ׳ים ומי המעריץ שלך. נכנסים ורואים את כולם לפי הסדר, ולוחצים על מישהו כדי לראות את השאלות.'],
@@ -4912,7 +4966,7 @@ const inTab = v => () => acts.tab({dataset:{v}});
 function upStep(){
   const lay = $('#layer').innerHTML, v = S.view;
   if ($('#appw')) return null;
-  if (GM) return () => { const o = $('#gmov .gov.ask'); o ? GACTS.gmstay() : GM.done ? gmClose() : GACTS.gmx(); };
+  if (GM) return () => { if (gcOpen()) return gcToggle(false); const o = $('#gmov .gov.ask'); o ? GACTS.gmstay() : GM.done ? gmClose() : GACTS.gmx(); };
   if ($('#show')) return () => ($('#show [data-s=go]') || $('#show .skps'))?.click();
   if (pingShown) return () => hidePing();
   if (lay) return () => { snd.play('tap'); SHB ? SHB() : closeLayer(); };
@@ -4939,7 +4993,7 @@ function depth(){
   else if (v === 'trivia') d = trRunning() || S.gt === 'stat' ? 3 : 2;
   else if (v === 'daily' && S.day) d = 2;
   else if (!['title','empty','play'].includes(v)) d = 1;
-  return d + (lay ? SHB ? 2 : 1 : 0) + (pingShown ? 1 : 0) + ($('#show') ? 1 : 0) + (GM ? $('#gmov .gov.ask') ? 2 : 1 : 0);
+  return d + (lay ? SHB ? 2 : 1 : 0) + (pingShown ? 1 : 0) + ($('#show') ? 1 : 0) + (GM ? ($('#gmov .gov.ask') ? 2 : 1) + (gcOpen() ? 1 : 0) : 0);
 }
 function syncBack(){
   if (HW && Date.now() - HW < 800) return; HW = 0;
