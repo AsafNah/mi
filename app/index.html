@@ -16,7 +16,7 @@
 <meta property="og:title" content="מי מהחבר׳ה – המשחק">
 <meta property="og:description" content="התיבה רעבה. תאכילו אותה שאלות ותגלו מי מהחבר׳ה.">
 <meta property="og:image" content="https://asafnah.github.io/mi/banner.jpg">
-<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "71fc6164c8", "hv": "6cf463a1e5"}</script>
+<script>window.MMH_APP={"api": "https://script.google.com/macros/s/AKfycbzcVVOdrBghfOj_izGaoS_jXC5hSQMU6MAud-jGU9LCv88bl9xzew5opwLR7sgkgbY/exec", "v": "5c4bcf0274", "hv": "6cf463a1e5"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
@@ -939,6 +939,7 @@ img[data-w]{opacity:0;transition:opacity .25s;-webkit-touch-callout:default}img[
 .wcr{position:relative;flex:none;width:clamp(23px,7vw,38px);height:auto;transform:rotate(13deg)}.wcr.f{transform:rotate(-13deg)}
 .clcard .note{margin:0 0 13px}
 @media (max-width:360px){.djump[data-act=wjump]{gap:8px;padding:9px 10px}.djump[data-act=wjump] .tx b{font-size:15px}.djump[data-act=wjump] .jn{padding:3px 7px;font-size:12.5px}}
+.ginv .gnt{display:block;font:600 14px/1.25 Fredoka,Rubik,sans-serif;opacity:.8}
 .olist li{flex-wrap:wrap}.pgrp{order:3;flex:1 0 100%;padding-bottom:4px}.pgrp .pingb{flex:1 1 auto;justify-content:center}
 @media (max-width:420px){.pgrp{gap:6px}.pgrp .pingb{padding-inline:7px;font-size:13.5px}.pgrp .goz svg{width:27px}}@media (max-width:460px){.pgrp{flex-wrap:wrap}.pgrp .pingb{flex:1 1 40%}}
 .pingpop{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));left:50%;width:min(400px,calc(100vw - 24px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:14px 16px;border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 7px 0 var(--line),0 18px 40px rgb(0 0 0/.35);animation:pingin .5s cubic-bezier(.25,1.7,.5,1) both}
@@ -2250,7 +2251,7 @@ const BUL = `<svg viewBox="0 0 72 72" aria-hidden="true" stroke="#1b1130" stroke
 const GOOSE = `<svg viewBox="0 0 220 150" aria-hidden="true" stroke="#1b1130" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g class="gw far"><path d="M128 74C120 44 134 14 160 4c4 12 2 20-2 26 8-4 14-4 20-2-2 14-10 22-18 26 6 0 10 2 14 6-10 12-24 18-46 14z" fill="#d9dde8"/></g><path d="M176 92l26 6-6 5 8 6-30-4z" fill="#ff9d2e"/><path d="M196 66c10-2 16-6 20-10 0 10-2 16-6 20 2 2 2 6 0 8-10 14-32 24-58 24-32 0-54-12-64-28-10-14-26-22-48-20-10 0-16-8-14-18 2-8 10-13 20-12 34 2 52 16 70 24 26 10 56 18 80 12z" fill="#fff"/><path d="M28 36 4 30l4 11-6 9 26 2z" fill="#ff9d2e"/><path d="M8 41h16" fill="none" stroke-width="3"/><circle cx="38" cy="38" r="5" fill="#1b1130" stroke="none"/><circle cx="36.500" cy="36.500" r="1.600" fill="#fff" stroke="none"/><path d="M30 28l14 4" fill="none"/><g class="gw"><path d="M118 72C106 46 116 16 142 2c6 12 4 22 0 28 8-4 16-4 22-2-2 14-10 24-20 28 8 0 12 2 16 6-10 14-28 18-42 10z" fill="#fff"/></g><path d="M92 92c2 14-2 18 2 24 4 5 9 0 8-7-1-6 0-8 1-13M130 104c0 9-3 12 1 17 4 4 8 0 7-5-1-5 0-7 1-11" fill="#ffd45a" stroke-width="3"/></svg>`;
 const pingBtn = id => { const k = PST[id]?.k; return `<button class="pingb ${k || ''}" data-act="nudge" data-p="${esc(id)}" ${k ? 'disabled' : ''}>${k === 'sent' ? 'נשלח…' : k === 'got' ? 'הגיע ✓' : k === 'miss' ? 'לא הגיע' : '👋 פינג'}</button>` + (k ? '' : `<button class="pingb bul" data-act="nudge" data-k="b" data-p="${esc(id)}" aria-label="לשלוח פין">${BUL}פין</button><button class="pingb goz" data-act="nudge" data-k="s" data-p="${esc(id)}" aria-label="לשלוח שמאלץ אווז">${GOOSE}שמאלץ אווז</button><button class="pingb ndb" data-act="nudge" data-k="n" data-p="${esc(id)}" aria-label="לשלוח נוד"><span aria-hidden="true">💨</span>נוד</button><button class="pingb dcb" data-act="dcl" data-p="${esc(id)}" aria-label="למסור הצהרה"><span aria-hidden="true">📣</span>הצהרה</button>`); };
 const onlineList = () => D.players.slice().sort((a,b) => (ONL.has(b.id) || b.id === me) - (ONL.has(a.id) || a.id === me)).map(p => { const on = ONL.has(p.id) || p.id === me;
-  return `<li class="${on ? 'on' : ''}">${av(p,40)}<b>${nameOf(p)}${on ? igTxt(p.id) : ''}</b>${!on ? plzBtn(p.id) : ''}${on && p.id !== me ? `<span class="pgrp">${IGM[p.id] && gamesOn() ? wantBtn(p.id) : gamesOn() ? `<button class="pingb gmb" data-act="gpick" data-p="${esc(p.id)}"><span aria-hidden="true">🎮</span>לשחק נגדו</button>` : ''}${pingBtn(p.id)}</span>` : ''}<span class="st">${p.id === me ? 'זה אתה' : on ? '<em>מחובר</em>' : ONF ? 'לא מחובר' : '…'}</span></li>`; }).join('');
+  return `<li class="${on ? 'on' : ''}">${av(p,40)}<b>${nameOf(p)}${on ? igTxt(p.id) : ''}</b>${!on ? plzBtn(p.id) : ''}${on && p.id !== me ? `<span class="pgrp">${!gamesOn() ? '' : IGM[p.id] && !igWait(p.id) ? wantBtn(p.id) : `<button class="pingb gmb" data-act="gpick" data-p="${esc(p.id)}"><span aria-hidden="true">🎮</span>לשחק נגדו</button>${igWait(p.id)?.many ? wantBtn(p.id) : ''}`}${pingBtn(p.id)}</span>` : ''}<span class="st">${p.id === me ? 'זה אתה' : on ? '<em>מחובר</em>' : ONF ? 'לא מחובר' : '…'}</span></li>`; }).join('');
 function openOnline(tab){ OCT = tab || (OCN ? 'chat' : 'list'); snd.play('pop', 4); sheet(`<div class="sh-h"><h3 style="flex:1">מי מחובר?</h3>${X}</div><div class="seg osg" id="osg" role="group" aria-label="מה להראות"></div><div id="obd"></div>`); ocBody(); ping(); }
 
 /* ===== משחקים עם חבר שמחובר =====
@@ -2300,7 +2301,8 @@ const paintGmany = l => { const el = $('#gmy'); if (el) morph(el, l.map(x => `<b
 /* ---------- פותחים, מחכים, סוגרים ---------- */
 async function gInvite(g, to, d = GDN){
   load3().catch(() => {});
-  if (GM && !GM.done) return; closeLayer(); const id = newId(), ps = [me, ...to];
+  if (GM && !GM.done) return; closeLayer(); document.querySelectorAll('.ginv').forEach(e => { if (!to.includes(e.dataset.p)) return; sure('gjoin', [me, e.dataset.id, 0]).catch(() => {}); e.remove(); });   // הזמין אותי ואני מזמין אותו למשהו אחר: זו התשובה
+  const id = newId(), ps = [me, ...to];
   gmOpen({id, g, ps, me:0, j:ps.map((p, i) => i ? 0 : 1), lf:ps.map(() => 0), in:[], on:0, over:0, n:0, sig:''}); const G = GM; snd.play('whoosh');
   for (let i = 0; i < 4 && GM === G; i++) { try { gmIn(await api.gnew(me, g, to, id, d)); G.live = true; gmLoop(G); return; } catch(e) { if (LOGIC.some(x => msgOf(e).includes(x))) break; await wait(900); } }
   if (GM === G) { gmClose(); snd.play('nope'); toast('ההזמנה לא יצאה, נסו שוב'); }
@@ -2365,19 +2367,22 @@ function gotInv(x){
   if (GM && !GM.done) {
     if (!x.re && !GM.v.rm && !GM.show.on && GM.v.me === 0 && GM.g === x.g && GM.v.ps.length === 2 && gopp(GM.v) === x.p) {   // הזמנו זה את זה באותו רגע: הראשון ברשימה מארח
       if (NAMES.indexOf(me) < NAMES.indexOf(x.p)) return; INV.add(x.id); api.gleave(me, GM.id).catch(() => {}); gJoin(x.id); return; }
-    INV.add(x.id); api.gjoin(me, x.id, -1).catch(() => {}); return;
+    if (GM.show.on) return invBusy(x);
   }
   INV.add(x.id); x.at = Date.now(); showInv(x);
 }
+// רק מי שבאמצע משחק ממש לא רואה הזמנה, והמזמין מקבל ״באמצע משחק אחר״
+const gmLobbyOn = () => GM && !GM.done && !GM.show.on ? GM : null, invBusy = x => { INV.add(x.id); api.gjoin(me, x.id, -1).catch(() => {}); };
 function showInv(x){
-  if (Date.now() - x.at > 6e4) return; if (!inGame() || trRunning() || busy || hold || pingShown || $('#show') || $('.ginv')) { setTimeout(showInv, 1200, x); return; }
-  const el = document.createElement('div'), g = GL[x.g]; el.className = 'pingpop ginv'; el.setAttribute('role', 'alert'); el.dataset.id = x.id; el.style.setProperty('--c', g.c);
-  el.innerHTML = `<div class="pfig">${hd(x.p, 'ph') || av(player(x.p), 64)}<em aria-hidden="true">${g.e}</em></div><div class="ptx"><b>${gname(x.p)}</b><span>${x.re && wtFor(x) ? `צירף אותך ל${g.t}!` : x.re ? `רוצה עוד ${g.t}!` : `מזמין אותך ל${g.t}${x.d ? x.d === 1 ? ', קובייה אחת לכל אחד' : `, ${x.d} לכל אחד` : ''}${x.k > 1 ? ` עם עוד ${x.k - 1}` : ''}`}</span><div class="giv"><button class="btn" data-act="gyes" data-id="${esc(x.id)}"><span>יאללה</span></button><button class="btn ghost" data-act="gno" data-id="${esc(x.id)}"><span>${x.re && !wtFor(x) ? 'לצאת' : 'לא עכשיו'}</span></button></div></div>`;
+  if (Date.now() - x.at > 6e4) return; if (GM && !GM.done && GM.show.on) return invBusy(x); if (!inGame() || !trRunning() && busy || hold || pingShown || $('#show') || $('.ginv')) { setTimeout(showInv, 1200, x); return; }
+  const el = document.createElement('div'), g = GL[x.g], W = gmLobbyOn(), nt = W && !(W.v.ps.length === 2 && W.v.j[1] < 0) ? `${W.v.me === 0 ? 'זה יבטל את' : 'תצא מ'}${W.v.me === 0 ? ' ההזמנה שלך ל' : 'ההמתנה ל'}${GL[W.g].t}` : trRunning() ? 'זה יעצור לך את הטריוויה' : ''; el.className = 'pingpop ginv'; el.setAttribute('role', 'alert'); el.dataset.id = x.id; el.dataset.p = x.p; el.style.setProperty('--c', g.c);
+  el.innerHTML = `<div class="pfig">${hd(x.p, 'ph') || av(player(x.p), 64)}<em aria-hidden="true">${g.e}</em></div><div class="ptx"><b>${gname(x.p)}</b><span>${x.re && wtFor(x) ? `צירף אותך ל${g.t}!` : x.re ? `רוצה עוד ${g.t}!` : `מזמין אותך ל${g.t}${x.d ? x.d === 1 ? ', קובייה אחת לכל אחד' : `, ${x.d} לכל אחד` : ''}${x.k > 1 ? ` עם עוד ${x.k - 1}` : ''}`}</span>${nt ? `<small class="gnt">${nt}</small>` : ''}<div class="giv"><button class="btn" data-act="gyes" data-id="${esc(x.id)}"><span>יאללה</span></button><button class="btn ghost" data-act="gno" data-id="${esc(x.id)}"><span>${x.re && !wtFor(x) ? 'לצאת' : 'לא עכשיו'}</span></button></div></div>`;
   document.body.append(el); vib([50,60,50,60,160]); snd.play('horn'); setTimeout(() => el.remove(), Math.max(4000, 6e4 - (Date.now() - x.at)));
 }
 async function gJoin(id){
   document.querySelectorAll('.ginv').forEach(e => e.remove()); snd.unlock(); snd.play('yay');
-  for (let i = 0; i < 3; i++) try { const v = await api.gjoin(me, id, 1); closeLayer(); gmOpen(v); GM.live = true; if (v.over) { GM.v = {...v, sig:''}; gmIn(v); } else gmLoop(GM); return; } catch(e) { if (msgOf(e).includes('המשחק נגמר')) break; await wait(700); }
+  const W = gmLobbyOn();   // חיכה במשחק אחר? קודם נכנסים לחדש, ואז סוגרים את הישן
+  for (let i = 0; i < 3; i++) try { const v = await api.gjoin(me, id, 1); if (trRunning()) trAbort(); closeLayer(); if (W && W.id !== id && W.live) sure('gleave', [me, W.id, 0]).catch(() => {}); gmOpen(v); GM.live = true; if (v.over) { GM.v = {...v, sig:''}; gmIn(v); } else gmLoop(GM); return; } catch(e) { if (msgOf(e).includes('המשחק נגמר')) break; await wait(700); }
   snd.play('nope'); toast(GM && GM.re === id ? 'התחילו בלעדיך' : 'ההזמנה כבר לא בתוקף');
 }
 
@@ -2385,6 +2390,7 @@ async function gJoin(id){
 const gLob = v => !v.on && !v.over && v.ps.length > 2 && v.j[v.me] === 1, gTalk = G => !!G && (G.v.on || gLob(G.v));
 function gmPaint(){
   const G = GM; if (!G || !$('#gm')) return; const v = G.show, R = GG[G.g];
+  if (v.on && !v.over && !G.done) document.querySelectorAll('.ginv').forEach(e => { const id = e.dataset.id; e.remove(); if (id !== G.id) api.gjoin(me, id, -1).catch(() => {}); });   // המשחק התחיל: מי שהזמין בינתיים שומע ״באמצע משחק אחר״
   $('#gm').classList.toggle('mine', gcan()); $('#gm').classList.toggle('myt', v.on && !v.over && !G.run && gcan() && gKind(v) === 'me');
   $('#gm').classList.toggle('lob', gLob(v)); if (!v.on) { morph($('#gmvs'), ''); morph($('#gmst'), gmLobby(v)); morph($('#gmft'), ''); return; }
   gmTn(v, G); morph($('#gmst'), R.html ? R.html(v, G) : ''); gmFoot(); $('#gm').classList.add('on'); { const st = $('#gmst'); if (st) $('#gm').style.setProperty('--st', st.offsetTop + 'px'); }
@@ -3984,6 +3990,8 @@ GACTS.gwtp = b => { const p = b.dataset.p; gmClose(); snd.play('pop', 4); openGp
 let RCH = new Set(), IGM = {}; const PLZ = {};
 function gotReach(o){ RCH = new Set(o.rc || []); IGM = o.ig || {}; for (const p in PLZ) if (PLZ[p].k === 'ok' && ONL.has(p)) { delete PLZ[p]; snd.play('yay'); toast(`${player(p)?.name || p} התחבר!`); } }
 const plzBtn = p => { const k = PLZ[p]?.k; return !ONF ? '' : k || RCH.has(p) ? `<span class="pgrp"><button class="pingb plz" data-act="plz" data-p="${esc(p)}" ${k ? 'disabled' : ''}>${k === 'go' ? 'שולח…' : k === 'ok' ? 'נשלח ✓ נגיד לך כשיתחבר' : k === 'no' ? 'לא הצלחנו להגיע אליו' : k === 'wait' ? 'כבר ביקשת, תן לו רגע' : '<span aria-hidden="true">🎮</span>פליז תתחבר, בא לי לשחק'}</button></span>` : '<span class="pgrp"><small class="plzn">אי אפשר להודיע לו, ההתראות אצלו כבויות</small></span>'; };
+// מחכה לשחקנים ועוד לא התחיל? אפשר להזמין אותו למשחק אחר
+const igWait = p => { const g = IGM[p]; return g && g[0] === '-' ? GL[g.slice(1)] || null : null; };
 const igTxt = p => { const g = IGM[p]; return !g ? '' : g[0] === '-' ? GL[g.slice(1)] ? `<small class="ign">מחכה לשחקנים ב${GL[g.slice(1)].t}</small>` : '' : GL[g] ? `<small class="ign">משחק עכשיו: ${GL[g].e} ${GL[g].t}</small>` : ''; };
 GACTS.plz = async b => { const p = b.dataset.p; if (PLZ[p]) return; PLZ[p] = {k:'go'}; snd.play('whoosh'); paintOList(); let k = 'no'; try { const r = await api.plz(me, p); k = r.ok || r.on ? 'ok' : r.wait ? 'wait' : 'no'; } catch(e){} if (k === 'ok') { snd.play('ding'); vib(25); } else snd.play('nope'); PLZ[p] = {k}; paintOList(); setTimeout(() => { if (PLZ[p]?.k === k) { delete PLZ[p]; paintOList(); } }, k === 'ok' ? 180000 : 6000); };
 
@@ -5287,7 +5295,7 @@ const NEWS = [
   ], [
     ['💡','תיבת הצעות','יש לך רעיון למשחק? מצאת באג? כותבים בתיבה, בראש דף החדשות. כולם רואים, מסמנים ‎+1‎ או ‎-1‎, ואפשר להתווכח בצ׳ט.'],
     ['🎩','רק מי שמצביע משפיע','בדיון של מחר, רק מי ששם פתק בכובע משתתף בהגרלה. למחרת רואים מי הצביע לשאלה שיצאה.']
-  ]], small:[['🖼️','דפי צביעה: פרסומים','כל ציור שמישהו תולה מופיע עכשיו גם למטה, בעמוד המשחקים, מהחדש לישן. אפשר להגיב עליו באימוג׳י ויש לו צ׳ט משלו. וגם הקירות סודרו מחדש.'],['🎈','איש תלוי: בוחרים דרגת קושי','לפני שכותבים, כל אחד מצביע: קל, בינוני, קשה או רנדום. הגרלה בין שתי ההצבעות קובעת כמה תווים מותר.'],
+  ]], small:[['🙅','לא בא לך? תזמין למשהו אחר','מישהו מחכה לשחקנים במשחק שלא בא לך? אפשר להזמין אותו למשחק אחר, וההזמנה תקפוץ לו גם כשהוא מחכה.'],['🖼️','דפי צביעה: פרסומים','כל ציור שמישהו תולה מופיע עכשיו גם למטה, בעמוד המשחקים, מהחדש לישן. אפשר להגיב עליו באימוג׳י ויש לו צ׳ט משלו. וגם הקירות סודרו מחדש.'],['🎈','איש תלוי: בוחרים דרגת קושי','לפני שכותבים, כל אחד מצביע: קל, בינוני, קשה או רנדום. הגרלה בין שתי ההצבעות קובעת כמה תווים מותר.'],
     ['😇','הנוד לקח את X','בכיסאות מוזיקליים, מי שנפסל בגלל נוד או שמאלץ אווז ששלחו לו ברגע הלא נכון, מקבל פרידה מכובדת. הוא היה כל כך צעיר… נשאר לו עוד לב? רק זימברו אותו.'],
     ['🏰','משחק חדש: חבר׳ה בירדז','טירה מול טירה. גוררים את הראש שלך ברוגטקה ויורים אותו על הטירה של השני. זכוכית, עץ ואבן, ושלושה ראשים קטנים שמתחבאים בפנים. חמש יריות לכל אחד.'],
     ['🏇','משחק חדש: מירוץ סוסים','מהמרים בסתר על סוס, ואז רוכבים עליו. שישה סוסים קבועים לכל משחק, חמישה מירוצים, גזר אחד, בננה אחת, ושוק אפור למי שנגמר לו הכסף. עד שמונה.'],
